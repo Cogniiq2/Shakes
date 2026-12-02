@@ -1,0 +1,226 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Sortiment", () => {
+  test("zeigt 274 Artikel seitenweise und lädt weitere nach", async ({ page }) => {
+    await page.goto("/sortiment/", { waitUntil: "networkidle" });
+    await expect(page.getByRole("status").filter({ hasText: "Artikel" })).toContainText("274");
+    await expect(page.locator("main ul li article")).toHaveCount(24);
+    await page.getByRole("button", { name: /Weitere 24 anzeigen/ }).click();
+    await expect(page.locator("main ul li article")).toHaveCount(48);
+  });
+
+  test("Suche nach Artikelnummer, Marke und Umlaut-Varianten", async ({ page }) => {
+    await page.goto("/sortiment/", { waitUntil: "networkidle" });
+    const search = page.getByRole("searchbox");
+    await search.fill("5425");
+    await expect(page.locator("main article").first()).toContainText("Bayreuther Hell");
+    await expect(page).toHaveURL(/q=5425/);
+    for (const q of ["Mönchshof", "moenchshof", "monchshof"]) {
+      await search.fill(q);
+      await expect(page.locator("main article").first()).toContainText("Mönchshof");
+    }
+    await search.fill("gibtesnichtxyz");
+    await expect(page.getByRole("heading", { name: /Kein Treffer/ })).toBeVisible();
+  });
+
+  test("Filterzustand steht in der URL und überlebt das Neuladen", async ({ page, isMobile }) => {
+    await page.goto("/sortiment/", { waitUntil: "networkidle" });
+    await page.getByRole("navigation", { name: "Kategorien" }).getByRole("button", { name: "Wasser", exact: true }).click();
+    if (isMobile) await page.getByRole("button", { name: /^Filter/ }).click();
+    const scope = isMobile ? page.getByRole("dialog", { name: "Filter" }) : page.getByRole("complementary", { name: "Filter" });
+    await scope.getByRole("button", { name: "Glas / PET" }).click();
+    await scope.getByText("PET", { exact: true }).click();
+    if (isMobile) await scope.getByRole("button", { name: /Artikel anzeigen/ }).click();
+    await expect(page).toHaveURL(/kategorie=wasser/);
+    await expect(page).toHaveURL(/material=pet/);
+    const count = await page.getByRole("status").filter({ hasText: "Artikel" }).innerText();
+    await page.reload();
+    await expect(page.getByRole("status").filter({ hasText: "Artikel" })).toHaveText(count);
+    await expect(page.getByRole("button", { name: /Filter entfernen: PET/ })).toBeVisible();
+  });
+
+  test("geteilter Link öffnet den gefilterten Zustand", async ({ page }) => {
+    await page.goto("/sortiment/?kategorie=bier&sort=preis-auf&alkoholfrei=1");
+    await expect(page.getByRole("navigation", { name: "Kategorien" }).getByRole("button", { name: "Bier", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: /Filter entfernen: Ohne Alkohol/ })).toBeVisible();
+  });
+
+  test("mobiles Filter-Sheet: Fokus, Escape, Fokus-Rückgabe", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "nur mobil");
+    await page.goto("/sortiment/", { waitUntil: "networkidle" });
+    const trigger = page.getByRole("button", { name: /^Filter/ });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Filter" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Filter schließen" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("Preisliste ist als PDF herunterladbar", async ({ page, request }) => {
+    await page.goto("/sortiment/", { waitUntil: "networkidle" });
+    const href = await page.getByRole("link", { name: /Preisliste \(PDF\)/ }).first().getAttribute("href");
+    const res = await request.get(href!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("pdf");
+  });
+});
+
+test.describe("Produktseite", () => {
+  test("zeigt Preis, Pfand, Grundpreis, Artikelnummer und nur Kontakt-CTAs", async ({ page }) => {
+    await page.goto("/sortiment/adelholzener-sanft-12x0-75l/");
+    const main = page.locator("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Adelholzener Sanft");
+    await expect(main).toContainText("12,00 €");
+    await expect(main).toContainText("zzgl. 3,30 € Pfand");
+    await expect(main).toContainText("1,33 € / L");
+    await expect(main).toContainText("1014");
+    await expect(main.getByRole("link", { name: "Telefonisch bestellen" })).toHaveAttribute("href", "tel:+4992180025432");
+    const mail = await main.getByRole("link", { name: "Per E-Mail anfragen" }).first().getAttribute("href");
+    expect(mail).toMatch(/^mailto:info@schakesbier\.de\?subject=/);
+    expect(decodeURIComponent(mail!)).toContain("Art.-Nr. 1014");
+    await expect(page.locator('main button:has-text("Warenkorb")')).toHaveCount(0);
+  });
+  test("Wein ohne ausgewiesenes Pfand zeigt kein 0-€-Pfand", async ({ page }) => {
+    await page.goto("/sortiment/?kategorie=wein-spirituosen");
+    await page.locator("main article a").first().click();
+    await expect(page.locator("main")).toContainText("kein Pfand ausgewiesen");
+    await expect(page.locator("main")).toContainText("Kein Verkauf alkoholischer Getränke an Minderjährige");
+    await expect(page.locator("main")).not.toContainText("0,00 €");
+  });
+  test("Gebinde-Varianten sind verlinkt", async ({ page }) => {
+    await page.goto("/sortiment/bayreuther-hell-20x0-5l/");
+    await page.getByRole("link", { name: /20 × 0,33 L/ }).click();
+    await expect(page).toHaveURL(/bayreuther-hell-20x0-33l/);
+  });
+});
+
+test.describe("Getränke-Karussell", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.locator('section[aria-roledescription="Karussell"]').scrollIntoViewIfNeeded();
+  });
+  const title = (page: import("@playwright/test").Page) => page.locator('section[aria-roledescription="Karussell"] h3');
+
+  test("Buttons, Pfeiltasten, direkte Auswahl und Umlauf", async ({ page }) => {
+    await expect(title(page)).toHaveText("Bayreuther Hell");
+    await page.getByRole("button", { name: "Nächstes Getränk" }).click();
+    await expect(title(page)).toHaveText("Adelholzener Classic");
+    await expect(page.getByRole("tab", { selected: true })).toContainText("Adelholzener Classic");
+    await page.getByRole("tab", { selected: true }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(title(page)).toHaveText("Maisel's Weisse Original");
+    await expect(page.getByRole("tab", { selected: true })).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(title(page)).toHaveText("Adelholzener Classic");
+    await page.keyboard.press("End");
+    await expect(title(page)).toHaveText("Fritz-Kola");
+    await page.getByRole("button", { name: "Nächstes Getränk" }).click();
+    await expect(title(page)).toHaveText("Bayreuther Hell");
+    await page.getByRole("button", { name: "Vorheriges Getränk" }).click();
+    await expect(title(page)).toHaveText("Fritz-Kola");
+  });
+
+  test("Ziehen wechselt das Getränk, ohne die Seite zu verschieben", async ({ page }) => {
+    const stage = page.locator('section[aria-roledescription="Karussell"] .cursor-grab');
+    const box = (await stage.boundingBox())!;
+    const y0 = await page.evaluate(() => window.scrollY);
+    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await expect(title(page)).toHaveText("Adelholzener Classic");
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - y0)).toBeLessThan(4);
+    expect(await stage.evaluate((el) => getComputedStyle(el).touchAction)).toBe("pan-y");
+  });
+
+  test("läuft nicht von allein (kein Autoplay)", async ({ page }) => {
+    await page.waitForTimeout(6000);
+    await expect(title(page)).toHaveText("Bayreuther Hell");
+  });
+
+  test("„Produkt ansehen“ führt zur Produktseite", async ({ page }) => {
+    await page.locator('section[aria-roledescription="Karussell"]').getByRole("link", { name: "Produkt ansehen" }).click();
+    await expect(page).toHaveURL(/\/sortiment\/bayreuther-hell-20x0-5l\/$/);
+  });
+});
+
+test("Karussell bei reduzierter Bewegung: bedienbar, ohne Ziehen", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const section = page.locator('section[aria-roledescription="Karussell"]');
+  await section.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Nächstes Getränk" }).click();
+  await expect(section.locator("h3")).toHaveText("Adelholzener Classic");
+  await ctx.close();
+});
+
+test.describe("Liefergebiet", () => {
+  for (const [plz, text] of [["95444", "regulären Liefergebiet"], ["91257", "festen Terminen"], ["80331", "außerhalb der veröffentlichten Touren"], ["12", "fünfstellige Postleitzahl"]]) {
+    test(`PLZ ${plz} → „${text}“`, async ({ page }) => {
+      await page.goto("/liefergebiet/");
+      await page.getByLabel("Postleitzahl prüfen").fill(plz);
+      await page.getByRole("button", { name: "Prüfen" }).click();
+      await expect(page.locator("main")).toContainText(text);
+      await expect(page.locator("main")).toContainText("Unverbindliche Orientierung");
+    });
+  }
+  test("Karte hat eine Textalternative und hebt den Ort hervor", async ({ page }) => {
+    await page.goto("/liefergebiet/");
+    await expect(page.getByRole("img", { name: /Maßstäbliche Karte des Liefergebiets/ })).toBeVisible();
+    await page.getByRole("button", { name: /Bindlach/ }).click();
+    await expect(page.getByRole("button", { name: /Bindlach/ })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+test.describe("Suche im Kopfbereich", () => {
+  test("öffnet, findet Artikel, schließt mit Escape und gibt den Fokus zurück", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Sortiment durchsuchen" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Sortiment durchsuchen" });
+    await expect(dialog.getByRole("searchbox")).toBeFocused();
+    await dialog.getByRole("searchbox").fill("spezi");
+    await expect(dialog.getByRole("link", { name: /Spezi Original/ }).first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+});
+
+test.describe("Kontakt", () => {
+  test("E-Mail-Assistent erzeugt einen mailto-Entwurf und behauptet keinen Versand", async ({ page }) => {
+    await page.goto("/kontakt/");
+    await page.getByLabel("Name").fill("Erika Muster");
+    await page.getByLabel("Ihre Nachricht").fill("2 Kästen Bayreuther Hell");
+    await expect(page.locator("main")).toContainText("Über diese Website wird nichts gesendet");
+    const requests: string[] = [];
+    page.on("request", (r) => { if (r.method() !== "GET") requests.push(r.url()); });
+    await page.evaluate(() => { document.querySelector("main form:not([role=search])")!.addEventListener("submit", () => ((window as unknown as { submitted: boolean }).submitted = true)); });
+    await page.getByRole("button", { name: "E-Mail-Entwurf öffnen" }).click();
+    await page.waitForTimeout(400);
+    expect(requests).toEqual([]);
+    const text = (await page.locator("main").innerText()).toLowerCase();
+    for (const word of ["gesendet!", "vielen dank", "erfolgreich"]) expect(text).not.toContain(word);
+  });
+  test("Telefon, E-Mail und Zeiten stimmen mit der Preisliste überein", async ({ page }) => {
+    await page.goto("/kontakt/");
+    const main = page.locator("main");
+    await expect(main.locator('a[href="tel:+4992180025432"]').first()).toBeVisible();
+    await expect(main).toContainText("info@schakesbier.de");
+    await expect(main).toContainText("08:00–18:00 Uhr");
+    await expect(main).toContainText("08:00–11:30 Uhr");
+    await expect(main).toContainText("Teichweg 14");
+  });
+});
+
+test("Tastatur: Sprunglink führt zum Inhalt", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Tastaturtest am Desktop");
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Zum Inhalt springen" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+});

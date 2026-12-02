@@ -12,7 +12,12 @@
     "typecheck": "tsc --noEmit",
     "images": "node scripts/prepare-product-images.mjs",
     "catalogue:import": "node scripts/import-pricelist.mjs",
-    "og": "node scripts/generate-og-image.mjs"
+    "og": "node scripts/generate-og-image.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "next build && playwright test",
+    "test:all": "npm run typecheck && npm run lint && npm run test && npm run test:e2e"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -23,18 +28,26 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@opennextjs/cloudflare": "^1.20.19",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "postcss": "^8.5.28",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "wrangler": "^4.170.0"
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }

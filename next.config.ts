@@ -44,7 +44,7 @@ export const securityHeaders = [
 ];
 
 /** Frühere Prototyp-Adressen (/sortiment/<bildname>) → aktuelle Artikelseite */
-const prototypeSlugs = Object.entries(imageMap as Record<string, string>).flatMap(([article, asset]) => {
+const prototypeSlugs = Object.entries(imageMap as Record<string, string>).filter(([k]) => !k.startsWith("_")).flatMap(([article, asset]) => {
   const v = (variants as Array<{ articleNumber: string; slug: string }>).find((x) => x.articleNumber === article);
   return v && v.slug !== asset ? [{ source: `/sortiment/${asset}`, destination: `/sortiment/${v.slug}/`, permanent: true }] : [];
 }).filter((r, i, a) => a.findIndex((x) => x.source === r.source) === i);

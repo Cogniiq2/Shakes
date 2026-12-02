@@ -7,7 +7,7 @@ import { cn } from "@/lib/format";
  */
 export function Logo({ light, compact, className }: { light?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="Schake's Bier – zur Startseite" className={cn("group/logo inline-flex items-center gap-3", className)}>
+    <Link href="/" className={cn("group/logo inline-flex min-h-11 items-center gap-3", className)}>
       <span
         className={cn(
           "font-serif text-[1.85rem] leading-none tracking-[-0.02em] transition-colors duration-500 sm:text-[2.05rem]",
@@ -25,6 +25,7 @@ export function Logo({ light, compact, className }: { light?: boolean; compact?:
           </span>
         )}
       </span>
+      <span className="sr-only"> – zur Startseite</span>
     </Link>
   );
 }

@@ -27,7 +27,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
     ["Inhalt gesamt", formatLitres(product.totalVolumeMl)],
     ["Grundpreis", `${unitPriceLabel(product)} (ohne Pfand)`],
     ["Pfand", product.depositCents === null ? "in der Preisliste nicht ausgewiesen" : formatCents(product.depositCents)],
-    ["Kategorie", sub && sub.name !== category.name ? `${category.name} · ${sub.name}` : category.name],
+    ["Kategorie", sub && sub.name !== category.name && !["biere", "mineralwasser"].includes(sub.slug) ? `${category.name} · ${sub.name}` : category.name],
     ...(product.regionalOrigin ? ([["Region", product.regionalOrigin]] as Array<[string, React.ReactNode]>) : []),
   ];
   const others = family.filter((v) => v.id !== product.id);

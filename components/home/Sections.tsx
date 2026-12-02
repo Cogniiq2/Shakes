@@ -36,7 +36,7 @@ export function ServiceSection() {
         <Stagger as="ol" className="mt-12 grid border-t border-line md:mt-24 md:grid-cols-3" gap={0.12}>
           {steps.map((s, i) => (
             <StaggerItem key={s.n} as="li" className={`group relative grid grid-cols-[4.2rem_1fr] items-start gap-x-4 border-b border-line py-8 md:flex md:flex-col md:border-b-0 md:py-12 ${i > 0 ? "md:border-l md:pl-10" : ""} ${i < 2 ? "md:pr-10" : ""}`}>
-              <span aria-hidden className="row-span-2 font-serif text-[3.6rem] italic leading-[0.85] tracking-[-0.04em] text-amber/80 transition-transform duration-700 ease-[var(--ease-premium)] group-hover:-translate-y-1 md:text-[7rem]">
+              <span aria-hidden className="row-span-2 font-serif text-[3.6rem] italic leading-[0.85] tracking-[-0.04em] text-amber-deep transition-transform duration-700 ease-[var(--ease-premium)] group-hover:-translate-y-1 md:text-[7rem]">
                 {s.n}
               </span>
               <h3 className="pt-1 text-[1.3rem] font-semibold tracking-[-0.025em] md:mt-8 md:pt-0 md:text-[1.45rem]">{s.title}</h3>
@@ -90,7 +90,7 @@ export function RegionalSection() {
   // Regionale Biere mit vorhandenem Originalfoto (Bayreuth zuerst)
   const lineup = pickArticles(["5425", "5661", "5632", "5674"], { withImage: true }).slice(0, 3);
   // Marken mit redaktioneller Herkunftsangabe (siehe scripts/import-pricelist.mjs → REGIONAL)
-  const regional = [...new Map(catalogue.all().filter((v) => v.regionalOrigin && v.category !== "wasser").map((v) => [v.brand, { name: v.brand, origin: v.regionalOrigin! }])).values()];
+  const regional = [...new Map(catalogue.all().filter((v) => v.regionalOrigin && (v.category === "bier" || v.category === "alkoholfrei-malz")).map((v) => [v.brand, { name: v.brand, origin: v.regionalOrigin! }])).values()];
   return (
     <section className="grain relative overflow-hidden bg-bottle py-24 text-ivory md:py-36">
       <div aria-hidden className="absolute right-[-10%] top-[10%] size-[620px] rounded-full bg-amber/15 blur-[130px]" />
@@ -210,7 +210,7 @@ export function AudienceSection() {
         <Reveal>
           <h2 className="display-2 max-w-4xl">
             <span className="block">Für Zuhause.</span>
-            <span className="block text-ink/45">Fürs Team.</span>
+            <span className="block text-ink/65">Fürs Team.</span>
             <span className="serif-accent block text-bottle">Für Ihre Gäste.</span>
           </h2>
         </Reveal>
@@ -268,21 +268,21 @@ export function IndependentSection() {
             <p className="font-serif text-[5rem] italic leading-none tracking-[-0.04em] text-amber-deep">{brands.length}</p>
             <p className="mt-3 max-w-[14rem] text-[0.9rem] leading-relaxed text-muted">Marken in der aktuellen Preisliste.</p>
           </div>
-          <Reveal delay={0.1} className="md:col-span-9">
-            <p className="text-[1.3rem] font-semibold leading-[1.45] tracking-[-0.025em] text-ink/55 sm:text-[1.7rem] lg:text-[1.95rem]">
+          <div className="md:col-span-9">
+            <p className="text-[1.3rem] font-semibold leading-[1.45] tracking-[-0.025em] text-ink/75 sm:text-[1.7rem] lg:text-[1.95rem]">
               {brands.map((b, i) => (
                 <span key={b} className="whitespace-nowrap">
                   <Link href={`/sortiment?marke=${encodeURIComponent(b)}`} className={regionalBrands.has(b) ? "text-bottle transition-colors hover:text-amber-deep" : "transition-colors hover:text-ink"}>
                     {b}
                   </Link>
-                  {i < brands.length - 1 && <span className="px-2 font-serif font-normal italic text-amber/70 sm:px-3">/</span>}{" "}
+                  {i < brands.length - 1 && <span className="px-2 font-serif font-normal italic text-amber-deep sm:px-3">/</span>}{" "}
                 </span>
               ))}
             </p>
             <p className="mt-6 text-[0.82rem] text-muted">
               <span className="font-semibold text-bottle">Dunkelgrün</span> hervorgehoben: Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz.
             </p>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>
@@ -330,7 +330,7 @@ export function AboutSection() {
           </Reveal>
         </div>
         <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-          <p className="lede text-muted">Inhaber {site.owner} und sein Team beliefern Haushalte, Unternehmen und Gastronomie in Bayreuth und Umgebung. Wer anruft, spricht mit Menschen, die das Sortiment kennen.</p>
+          <p className="lede text-muted">Inhaber {site.owner} beliefert Haushalte, Unternehmen und Gastronomie in Bayreuth und Umgebung. Beratung gibt es persönlich am Telefon.</p>
           <div className="mt-7 flex flex-wrap items-center gap-6">
             <ArrowLink href="/ueber-uns">Mehr über uns</ArrowLink>
             <ArrowLink href="/kontakt">Kontakt aufnehmen</ArrowLink>

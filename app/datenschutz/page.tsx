@@ -39,7 +39,7 @@ export default function DatenschutzPage() {
       <h2>2. Das Wichtigste in Kürze</h2>
       <ul>
         <li>Diese Website setzt keine Cookies und nutzt keine Analyse-, Werbe- oder Tracking-Dienste.</li>
-        <li>Es gibt kein Kundenkonto, keinen Warenkorb und keine Online-Bestellung.</li>
+        <li>Es gibt kein Kundenkonto und keine Online-Bestellung.</li>
         <li>Die Website überträgt keine Formulareingaben an uns. Suche, Filter und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
         <li>Schriften, Bilder und die Preisliste werden von derselben Domain geladen, nicht von Drittanbietern.</li>
       </ul>

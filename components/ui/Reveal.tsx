@@ -17,7 +17,7 @@ interface RevealProps {
 }
 
 /** Sanftes Einblenden beim Scrollen. Respektiert prefers-reduced-motion über MotionConfig. */
-export function Reveal({ children, delay = 0, y = 24, className, as = "div", once = true, amount = 0.2 }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 24, className, as = "div", once = true, amount = 0.06 }: RevealProps) {
   const Comp = motion[as];
   return (
     <Comp
@@ -40,7 +40,7 @@ export function Stagger({ children, className, gap = 0.08, delay = 0, as = "div"
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
+      viewport={{ once: true, amount: 0.04, margin: "0px 0px -40px 0px" }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: gap, delayChildren: delay } } }}
     >
       {children}
