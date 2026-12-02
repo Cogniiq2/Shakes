@@ -18,8 +18,11 @@ export function ProductPhoto({
   style,
   imgClassName,
   decorative,
+  sizes,
 }: {
   product: Pick<VariantSummary, "image" | "name" | "volumeMl">;
+  /** Dargestellte Breite für die Bildauswahl (Standard: schmale Flasche) */
+  sizes?: string;
   /** Dekorative Verwendung (Komposition) → leerer Alt-Text */
   decorative?: boolean;
   size?: "sm" | "lg";
@@ -32,7 +35,11 @@ export function ProductPhoto({
   imgClassName?: string;
 }) {
   if (!product.image) return null;
-  const src = size === "sm" ? product.image.sm : product.image.src;
+  const { image } = product;
+  const src = size === "sm" ? image.sm : image.src;
+  // Der Browser wählt die kleinste ausreichende Datei; „sm“ erzwingt die kleine Variante
+  const srcSet = size === "sm" ? undefined : `${image.sm} ${image.smW}w, ${image.md} ${image.mdW}w, ${image.src} ${image.w}w`;
+  const imgSizes = size === "sm" ? undefined : (sizes ?? "(max-width: 640px) 24vw, 220px");
   return (
     <div className={cn("relative h-full", className)} style={{ aspectRatio: String(product.image.aspect), ...style }}>
       {shadow && (
@@ -46,7 +53,7 @@ export function ProductPhoto({
         // Spiegelung auf der Standfläche
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={src}
+          src={image.sm}
           alt=""
           aria-hidden
           draggable={false}
@@ -63,6 +70,8 @@ export function ProductPhoto({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={imgSizes}
         alt={decorative ? "" : `${product.name}, ${formatLitres(product.volumeMl)} – Produktfoto`}
         draggable={false}
         loading={priority ? "eager" : "lazy"}

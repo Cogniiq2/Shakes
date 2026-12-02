@@ -84,6 +84,7 @@ test.describe("Produktseite", () => {
   });
   test("Wein ohne ausgewiesenes Pfand zeigt kein 0-€-Pfand", async ({ page }) => {
     await page.goto("/sortiment/?kategorie=wein-spirituosen");
+    await expect(page.getByRole("status").filter({ hasText: "Artikel" })).toContainText("26 Artikel in Wein & Spirituosen");
     await page.locator("main article a").first().click();
     await expect(page.locator("main")).toContainText("kein Pfand ausgewiesen");
     await expect(page.locator("main")).toContainText("Kein Verkauf alkoholischer Getränke an Minderjährige");

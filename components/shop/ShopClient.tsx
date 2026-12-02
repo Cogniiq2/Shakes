@@ -18,15 +18,24 @@ import { cn } from "@/lib/format";
 const PAGE = 24;
 const tabs = [{ slug: "alle" as const, name: "Alle" }, ...categories.map((c) => ({ slug: c.slug, name: c.name }))];
 
-function ShopClient({ items, initial, external }: { items: VariantSummary[]; initial: Filters; external?: Filters }) {
-  const [filters, setAll] = useState<Filters>(initial);
-  // Externe Navigation (z. B. Footer-Link auf eine Kategorie) übernimmt den Zustand aus der URL
-  const externalKey = external ? paramsFromFilters(external) : null;
-  const [seenKey, setSeenKey] = useState(externalKey);
-  if (external && externalKey !== seenKey) {
-    setSeenKey(externalKey);
-    if (externalKey !== paramsFromFilters(filters)) setAll(external);
-  }
+/** Meldet Änderungen der URL-Parameter, ohne dass der Katalog selbst in einer Suspense-Grenze neu aufgebaut wird */
+function ParamsBridge({ onChange }: { onChange: (qs: string) => void }) {
+  const qs = useSearchParams().toString();
+  useEffect(() => onChange(qs), [qs, onChange]);
+  return null;
+}
+
+export function Shop({ items, brands }: { items: VariantSummary[]; brands: string[] }) {
+  const [filters, setAll] = useState<Filters>(defaultFilters);
+  // Geteilte Links und externe Navigation (z. B. Footer-Link auf eine Kategorie) übernehmen den Zustand aus der URL
+  const fromUrl = useCallback(
+    (qs: string) =>
+      setAll((prev) => {
+        const next = filtersFromParams(new URLSearchParams(qs), { categories: categories.map((c) => c.slug), brands });
+        return paramsFromFilters(next) === paramsFromFilters(prev) ? prev : next;
+      }),
+    [brands],
+  );
   const [visible, setVisible] = useState(PAGE);
   const [sheet, setSheet] = useState(false);
   const indexed = useMemo(() => indexItems(items), [items]);
@@ -106,6 +115,9 @@ function ShopClient({ items, initial, external }: { items: VariantSummary[]; ini
 
   return (
     <>
+      <Suspense fallback={null}>
+        <ParamsBridge onChange={fromUrl} />
+      </Suspense>
       {/* Suche */}
       <div className="container-x">
         <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
@@ -211,6 +223,7 @@ function ShopClient({ items, initial, external }: { items: VariantSummary[]; ini
 
           {results.length > 0 ? (
             <>
+              <h2 className="sr-only">Artikel</h2>
               <ul ref={listRef} className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:gap-5">
                 {shown.map((p, i) => (
                   <li key={p.id}>
@@ -303,19 +316,5 @@ function EmptyResults({ query, onReset }: { query: string; onReset: () => void }
         <Button href={site.phone.href} variant="outline" className="tabular-nums">{site.phone.display}</Button>
       </div>
     </div>
-  );
-}
-
-function ShopFromParams({ items, brands }: { items: VariantSummary[]; brands: string[] }) {
-  const sp = useSearchParams();
-  const initial = filtersFromParams(new URLSearchParams(sp.toString()), { categories: categories.map((c) => c.slug), brands });
-  return <ShopClient items={items} initial={initial} external={initial} />;
-}
-
-export function Shop({ items, brands }: { items: VariantSummary[]; brands: string[] }) {
-  return (
-    <Suspense fallback={<ShopClient items={items} initial={defaultFilters} />}>
-      <ShopFromParams items={items} brands={brands} />
-    </Suspense>
   );
 }

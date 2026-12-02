@@ -18,7 +18,8 @@ const trust = [
 const rise = (delay: number) => ({ className: "hero-rise", style: { animationDelay: `${delay}s` } });
 
 /**
- * Hero: Text wird serverseitig sichtbar gerendert und nur per CSS eingeblendet (kein Warten auf JavaScript → schneller LCP).
+ * Hero: Headline und Einleitung (LCP-Elemente) erscheinen sofort und unanimiert; nur Nebenelemente und
+ * die Flaschen blenden per CSS ein. Kein Warten auf JavaScript.
  * Die Flaschenkomposition nutzt echte Produktfotos, kein WebGL.
  */
 export function Hero({ bottles }: { bottles: VariantSummary[] }) {
@@ -32,13 +33,13 @@ export function Hero({ bottles }: { bottles: VariantSummary[] }) {
           </p>
           <h1 className="display-1 mt-6 text-ink lg:text-[min(5.9vw,5.5rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line block whitespace-nowrap" style={{ animationDelay: "0.08s" }}>Gute Getränke.</span>
+              <span className="block whitespace-nowrap">Gute Getränke.</span>
             </span>
             <span className="block overflow-hidden pb-[0.12em]">
-              <span className="hero-line serif-accent block whitespace-nowrap text-bottle" style={{ animationDelay: "0.18s" }}>Direkt zu Ihnen.</span>
+              <span className="serif-accent block whitespace-nowrap text-bottle">Direkt zu Ihnen.</span>
             </span>
           </h1>
-          <p {...rise(0.32)} className="hero-rise lede mt-7 max-w-[34rem] text-muted">
+          <p className="lede mt-7 max-w-[34rem] text-muted">
             Schake&rsquo;s Bier liefert Mineralwasser, regionale Biere, Erfrischungsgetränke, Säfte und Wein nach Hause, ins Büro und in die Gastronomie – in Bayreuth und Umgebung.
           </p>
           <div {...rise(0.42)} className="hero-rise mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
@@ -130,14 +131,11 @@ function HeroComposition({ bottles }: { bottles: VariantSummary[] }) {
 
       {/* Flaschen */}
       {layers.map((l) => (
-        <HeroBottle key={l.product.slug} layer={l} sx={sx} sy={sy} reduce={!!reduce} />
+        <HeroBottle key={l.product.slug} layer={l} sx={sx} sy={sy} />
       ))}
 
       {/* Detail-Notizen */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 1.1 }}
+      <div
         className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6"
       >
         <div className="rounded-[12px] border border-ivory/10 bg-ink/35 px-4 py-3 text-ivory backdrop-blur-md">
@@ -148,12 +146,12 @@ function HeroComposition({ bottles }: { bottles: VariantSummary[] }) {
           <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ivory/55">Unabhängig</p>
           <p className="mt-1 text-[0.86rem] font-semibold leading-tight">Viele Hersteller.<br />Eine Lieferung.</p>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
 
-function HeroBottle({ layer, sx, sy, reduce }: { layer: Layer; sx: MotionValue<number>; sy: MotionValue<number>; reduce: boolean }) {
+function HeroBottle({ layer, sx, sy }: { layer: Layer; sx: MotionValue<number>; sy: MotionValue<number> }) {
   const p = layer.product;
   const x = useTransform(sx, (v) => v * 26 * layer.depth);
   const y = useTransform(sy, (v) => v * 14 * layer.depth);
@@ -161,20 +159,16 @@ function HeroBottle({ layer, sx, sy, reduce }: { layer: Layer; sx: MotionValue<n
   return (
     <div className="absolute bottom-[21%] -translate-x-1/2" style={{ left: `${layer.x}%`, height: `${h}%`, zIndex: Math.round(layer.depth * 10) }}>
       <motion.div className="h-full" style={{ x, y }}>
-        <motion.div
-          className="h-full"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: layer.delay }}
-        >
+        <div className="hero-rise h-full" style={{ animationDelay: `${layer.delay}s` }}>
           <ProductPhoto
             product={p}
             decorative
             dark
             priority={!layer.back}
+            sizes="(max-width: 1024px) 18vw, 170px"
             imgClassName={layer.back ? "brightness-[0.82] saturate-[0.9]" : "drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)]"}
           />
-        </motion.div>
+        </div>
       </motion.div>
     </div>
   );

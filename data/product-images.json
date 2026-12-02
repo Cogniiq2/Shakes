@@ -1,132 +1,236 @@
 {
   "adelholzener-apfelschorle": {
     "src": "/products/adelholzener-apfelschorle.webp",
+    "md": "/products/adelholzener-apfelschorle-md.webp",
     "sm": "/products/adelholzener-apfelschorle-sm.webp",
-    "aspect": 0.2588
+    "aspect": 0.2588,
+    "w": 414,
+    "mdW": 259,
+    "smW": 155
   },
   "adelholzener-classic-gastro": {
     "src": "/products/adelholzener-classic-gastro.webp",
+    "md": "/products/adelholzener-classic-gastro-md.webp",
     "sm": "/products/adelholzener-classic-gastro-sm.webp",
-    "aspect": 0.2668
+    "aspect": 0.2668,
+    "w": 427,
+    "mdW": 267,
+    "smW": 160
   },
   "adelholzener-classic": {
     "src": "/products/adelholzener-classic.webp",
+    "md": "/products/adelholzener-classic-md.webp",
     "sm": "/products/adelholzener-classic-sm.webp",
-    "aspect": 0.2757
+    "aspect": 0.2757,
+    "w": 274,
+    "mdW": 274,
+    "smW": 165
   },
   "adelholzener-naturell": {
     "src": "/products/adelholzener-naturell.webp",
+    "md": "/products/adelholzener-naturell-md.webp",
     "sm": "/products/adelholzener-naturell-sm.webp",
-    "aspect": 0.2744
+    "aspect": 0.2744,
+    "w": 439,
+    "mdW": 274,
+    "smW": 165
   },
   "adelholzener-sanft": {
     "src": "/products/adelholzener-sanft.webp",
+    "md": "/products/adelholzener-sanft-md.webp",
     "sm": "/products/adelholzener-sanft-sm.webp",
-    "aspect": 0.2768
+    "aspect": 0.2768,
+    "w": 443,
+    "mdW": 277,
+    "smW": 166
   },
   "augustiner-hell": {
     "src": "/products/augustiner-hell.webp",
+    "md": "/products/augustiner-hell-md.webp",
     "sm": "/products/augustiner-hell-sm.webp",
-    "aspect": 0.3004
+    "aspect": 0.3004,
+    "w": 481,
+    "mdW": 301,
+    "smW": 180
   },
   "bayreuther-hell": {
     "src": "/products/bayreuther-hell.webp",
+    "md": "/products/bayreuther-hell-md.webp",
     "sm": "/products/bayreuther-hell-sm.webp",
-    "aspect": 0.3045
+    "aspect": 0.3045,
+    "w": 487,
+    "mdW": 304,
+    "smW": 183
   },
   "bionade-holunder": {
     "src": "/products/bionade-holunder.webp",
+    "md": "/products/bionade-holunder-md.webp",
     "sm": "/products/bionade-holunder-sm.webp",
-    "aspect": 0.2522
+    "aspect": 0.2522,
+    "w": 404,
+    "mdW": 252,
+    "smW": 151
   },
   "coca-cola-zero": {
     "src": "/products/coca-cola-zero.webp",
+    "md": "/products/coca-cola-zero-md.webp",
     "sm": "/products/coca-cola-zero-sm.webp",
-    "aspect": 0.255
+    "aspect": 0.255,
+    "w": 408,
+    "mdW": 255,
+    "smW": 153
   },
   "coca-cola": {
     "src": "/products/coca-cola.webp",
+    "md": "/products/coca-cola-md.webp",
     "sm": "/products/coca-cola-sm.webp",
-    "aspect": 0.255
+    "aspect": 0.255,
+    "w": 408,
+    "mdW": 255,
+    "smW": 153
   },
   "frankenbrunnen-medium": {
     "src": "/products/frankenbrunnen-medium.webp",
+    "md": "/products/frankenbrunnen-medium-md.webp",
     "sm": "/products/frankenbrunnen-medium-sm.webp",
-    "aspect": 0.2693
+    "aspect": 0.2693,
+    "w": 195,
+    "mdW": 195,
+    "smW": 162
   },
   "fritz-kola": {
     "src": "/products/fritz-kola.webp",
+    "md": "/products/fritz-kola-md.webp",
     "sm": "/products/fritz-kola-sm.webp",
-    "aspect": 0.2702
+    "aspect": 0.2702,
+    "w": 432,
+    "mdW": 270,
+    "smW": 162
   },
   "frucade-apfelschorle": {
     "src": "/products/frucade-apfelschorle.webp",
+    "md": "/products/frucade-apfelschorle-md.webp",
     "sm": "/products/frucade-apfelschorle-sm.webp",
-    "aspect": 0.252
+    "aspect": 0.252,
+    "w": 248,
+    "mdW": 248,
+    "smW": 151
   },
   "gerolsteiner-sprudel": {
     "src": "/products/gerolsteiner-sprudel.webp",
+    "md": "/products/gerolsteiner-sprudel-md.webp",
     "sm": "/products/gerolsteiner-sprudel-sm.webp",
-    "aspect": 0.2633
+    "aspect": 0.2633,
+    "w": 421,
+    "mdW": 263,
+    "smW": 158
   },
   "jever-fun": {
     "src": "/products/jever-fun.webp",
+    "md": "/products/jever-fun-md.webp",
     "sm": "/products/jever-fun-sm.webp",
-    "aspect": 0.2552
+    "aspect": 0.2552,
+    "w": 408,
+    "mdW": 255,
+    "smW": 153
   },
   "jever-pils": {
     "src": "/products/jever-pils.webp",
+    "md": "/products/jever-pils-md.webp",
     "sm": "/products/jever-pils-sm.webp",
-    "aspect": 0.2521
+    "aspect": 0.2521,
+    "w": 403,
+    "mdW": 252,
+    "smW": 151
   },
   "kulmbacher-lager-hell": {
     "src": "/products/kulmbacher-lager-hell.webp",
+    "md": "/products/kulmbacher-lager-hell-md.webp",
     "sm": "/products/kulmbacher-lager-hell-sm.webp",
-    "aspect": 0.2627
+    "aspect": 0.2627,
+    "w": 420,
+    "mdW": 262,
+    "smW": 158
   },
   "libella-orange": {
     "src": "/products/libella-orange.webp",
+    "md": "/products/libella-orange-md.webp",
     "sm": "/products/libella-orange-sm.webp",
-    "aspect": 0.2667
+    "aspect": 0.2667,
+    "w": 176,
+    "mdW": 176,
+    "smW": 160
   },
   "maisels-weisse-alkoholfrei": {
     "src": "/products/maisels-weisse-alkoholfrei.webp",
+    "md": "/products/maisels-weisse-alkoholfrei-md.webp",
     "sm": "/products/maisels-weisse-alkoholfrei-sm.webp",
-    "aspect": 0.26
+    "aspect": 0.26,
+    "w": 416,
+    "mdW": 260,
+    "smW": 156
   },
   "maisels-weisse-original": {
     "src": "/products/maisels-weisse-original.webp",
+    "md": "/products/maisels-weisse-original-md.webp",
     "sm": "/products/maisels-weisse-original-sm.webp",
-    "aspect": 0.2536
+    "aspect": 0.2536,
+    "w": 406,
+    "mdW": 254,
+    "smW": 152
   },
   "moenchshof-kellerbier": {
     "src": "/products/moenchshof-kellerbier.webp",
+    "md": "/products/moenchshof-kellerbier-md.webp",
     "sm": "/products/moenchshof-kellerbier-sm.webp",
-    "aspect": 0.2595
+    "aspect": 0.2595,
+    "w": 415,
+    "mdW": 259,
+    "smW": 156
   },
   "moenchshof-natur-radler": {
     "src": "/products/moenchshof-natur-radler.webp",
+    "md": "/products/moenchshof-natur-radler-md.webp",
     "sm": "/products/moenchshof-natur-radler-sm.webp",
-    "aspect": 0.2578
+    "aspect": 0.2578,
+    "w": 413,
+    "mdW": 258,
+    "smW": 155
   },
   "paulaner-spezi": {
     "src": "/products/paulaner-spezi.webp",
+    "md": "/products/paulaner-spezi-md.webp",
     "sm": "/products/paulaner-spezi-sm.webp",
-    "aspect": 0.254
+    "aspect": 0.254,
+    "w": 406,
+    "mdW": 254,
+    "smW": 152
   },
   "plose-naturale": {
     "src": "/products/plose-naturale.webp",
+    "md": "/products/plose-naturale-md.webp",
     "sm": "/products/plose-naturale-sm.webp",
-    "aspect": 0.2609
+    "aspect": 0.2609,
+    "w": 417,
+    "mdW": 261,
+    "smW": 157
   },
   "spezi-original": {
     "src": "/products/spezi-original.webp",
+    "md": "/products/spezi-original-md.webp",
     "sm": "/products/spezi-original-sm.webp",
-    "aspect": 0.2515
+    "aspect": 0.2515,
+    "w": 402,
+    "mdW": 251,
+    "smW": 151
   },
   "volvic-naturelle": {
     "src": "/products/volvic-naturelle.webp",
+    "md": "/products/volvic-naturelle-md.webp",
     "sm": "/products/volvic-naturelle-sm.webp",
-    "aspect": 0.2728
+    "aspect": 0.2728,
+    "w": 436,
+    "mdW": 272,
+    "smW": 164
   }
 }

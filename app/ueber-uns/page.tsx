@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ContactCTA, PageHero } from "@/components/sections/Shared";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { Parallax, Reveal } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { Parallax } from "@/components/ui/Parallax";
 import { ArrowLink } from "@/components/ui/Button";
 import { Scene } from "@/components/visual/Scene";
 import { ProductPhoto } from "@/components/visual/ProductPhoto";

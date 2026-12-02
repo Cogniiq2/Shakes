@@ -71,10 +71,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
-        {/* Ohne JavaScript bleiben per Scroll eingeblendete Inhalte sichtbar */}
-        <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         <JsonLd data={jsonLd} />
         <Providers>
           <main id="main" className="min-h-[60vh]">

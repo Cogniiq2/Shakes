@@ -47,9 +47,14 @@ export interface VariantRecord {
 export interface VariantImage {
   asset: string;
   src: string;
+  md: string;
   sm: string;
   /** Breite / Höhe */
   aspect: number;
+  /** Pixelbreiten der beiden Varianten (für srcset) */
+  w: number;
+  mdW: number;
+  smW: number;
 }
 
 export interface Variant extends VariantRecord {

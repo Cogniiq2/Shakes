@@ -172,9 +172,11 @@ for (const f of files) {
     .toBuffer();
   const base = sharp(cut);
   const lg = Math.min(1600, info.height);
-  await base.clone().resize({ height: lg }).webp({ quality: 88, alphaQuality: 95, effort: 6 }).toFile(path.join(OUT, `${slug}.webp`));
-  await base.clone().resize({ height: 600 }).webp({ quality: 84, alphaQuality: 92, effort: 6 }).toFile(path.join(OUT, `${slug}-sm.webp`));
-  manifest[slug] = { src: `/products/${slug}.webp`, sm: `/products/${slug}-sm.webp`, aspect: +(info.width / info.height).toFixed(4) };
+  const big = await base.clone().resize({ height: lg }).webp({ quality: 88, alphaQuality: 95, effort: 6 }).toFile(path.join(OUT, `${slug}.webp`));
+  const small = await base.clone().resize({ height: 600 }).webp({ quality: 84, alphaQuality: 92, effort: 6 }).toFile(path.join(OUT, `${slug}-sm.webp`));
+  const mid = await base.clone().resize({ height: Math.min(1000, info.height) }).webp({ quality: 86, alphaQuality: 94, effort: 6 }).toFile(path.join(OUT, `${slug}-md.webp`));
+  // w / mdW / smW: Pixelbreiten für srcset
+  manifest[slug] = { src: `/products/${slug}.webp`, md: `/products/${slug}-md.webp`, sm: `/products/${slug}-sm.webp`, aspect: +(info.width / info.height).toFixed(4), w: big.width, mdW: mid.width, smW: small.width };
   console.log(`✓ ${slug}  ${info.width}×${info.height} → ${lg}px`);
 }
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");

@@ -3,7 +3,7 @@ import imageMap from "@/data/catalogue/image-map.json";
 import imageManifest from "@/data/product-images.json";
 import type { CatalogueRepository, CategorySlug, Variant, VariantRecord, VariantSummary } from "./types";
 
-type Manifest = Record<string, { src: string; sm: string; aspect: number }>;
+type Manifest = Record<string, { src: string; md: string; sm: string; aspect: number; w: number; mdW: number; smW: number }>;
 
 /** Typische Flaschenhöhen (cm) – nur für die maßstäbliche Darstellung, keine Produktangabe */
 function bottleHeight(r: VariantRecord): number {

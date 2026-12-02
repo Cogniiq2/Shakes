@@ -45,8 +45,11 @@ export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
   // Nachbarbilder vorladen, damit der Wechsel nie auf das Netzwerk wartet
   useEffect(() => {
     for (const d of [-1, 1]) {
-      const src = slides[(index + d + n) % n].product.image?.src;
-      if (src) new Image().src = src;
+      const image = slides[(index + d + n) % n].product.image;
+      if (!image) continue;
+      const img = new Image();
+      img.sizes = "(max-width: 640px) 30vw, 190px";
+      img.srcset = `${image.sm} ${image.smW}w, ${image.md} ${image.mdW}w, ${image.src} ${image.w}w`;
     }
   }, [index, n, slides]);
 
@@ -169,6 +172,8 @@ export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={p.image.src}
+                    srcSet={`${p.image.sm} ${p.image.smW}w, ${p.image.md} ${p.image.mdW}w, ${p.image.src} ${p.image.w}w`}
+                    sizes="(max-width: 640px) 30vw, 190px"
                     alt={`${p.name} – Produktfoto`}
                     draggable={false}
                     decoding="async"
