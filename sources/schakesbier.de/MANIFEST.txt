@@ -1,0 +1,16 @@
+Archive of official schakesbier.de source documents
+Download date (UTC): 2026-12-02T15:12:25Z
+Price list: Preisliste-0326.pdf — PDF document, version 1.7, 13 page(s)
+
+file	source_url	http_status	size_bytes	sha256
+Preisliste-0326.pdf	https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf	200	369360	11c201aec1fa2607b677ac8c23d1e8bd4e686b642b17a2b74783ad32eea79c0d
+index.html	https://www.schakesbier.de/	200	18854	05f1c1a1e19ba1817be8899a8207294674735b7ac6d59cba7aea5d9831f74e30
+sortiment.html	https://www.schakesbier.de/sortiment/	200	25883	b2030a1acdcd713cd0fe626a90ec45046c76d9ed90ef59301d36b12831459c35
+unser-service.html	https://www.schakesbier.de/unser-service/	200	21328	263fba9094d348e825f2cc0319f9941a9377ad7cb059afea72888a16c792a729
+kontakt-impressum.html	https://www.schakesbier.de/kontakt-impressum/	200	26922	7882d57149642fb5aef413a512a1977209821876541dd4b5d742038fe69a7f09
+sitemap.xml	https://www.schakesbier.de/sitemap.xml	200	1326	b8b9120e7d75a6291dba8f9262c35e4c42ce8d9d8a4a5eb3a7bb1df389c18f65
+oeffnungszeiten.html	https://www.schakesbier.de/kontakt-impressum/%C3%B6ffnungszeiten/	200	21707	eee0fb38ee2289b5e7fdc46b7620f985a0944d182bdf21f4510e2cd23aef8c7f
+links.html	https://www.schakesbier.de/kontakt-impressum/links/	200	22872	600ecd5c1131c302bd82247b864703222583b44d20996111b515dc80b2771847
+impressum-datenschutzhinweis.html	https://www.schakesbier.de/kontakt-impressum/impressum-datenschutzhinweis/	200	33701	dd1c711c29b1207926b2f4ed37a386b7e966c0b78e2318a4f0a454e14ca5dd4d
+impressum.html	https://www.schakesbier.de/kontakt-impressum/impressum-datenschutzhinweis/impressum/	200	23780	6333e88364c0ffe30bc7f0f8486dc6eaad9f84a3611cb5c043025dc3e2a376a1
+sitemap.html	https://www.schakesbier.de/sitemap/	200	16572	6892e42b55926ec959d8b6911070a6ba0e60ecc1ab18bd1f887207e4435f0613
