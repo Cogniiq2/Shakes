@@ -74,7 +74,20 @@ Online ordering and payment (beer shop), event rental and commission, standing o
 offer, reviews with volume (Trusted Shops profile reported, unconfirmed), a physical market, far more
 product photography. These are addressed in `COMPETITIVE-GAP-MATRIX.md` and `COMMERCIAL-OFFER-STRATEGY.md`.
 
-## 6. Rules followed
+## 6. Schake's own published terms (verified on the live site and PDF, 2026-12-02)
+
+| Topic | Website "Unser Service" | Price list 03/2026 |
+| --- | --- | --- |
+| Minimum / fee | "Wir liefern ohne weiteren Aufpreis ab 3 Kästen" | "Preise gelten bei Lieferung ab einem Kasten", "keine Liefergebühr" |
+| Lead time | "innerhalb von 2 bis 3 Werktagen" | "Lieferzeit 1-2 Werktage" |
+| Days | – | "Liefertage: Montag – Freitag 8-16 Uhr" |
+| Empties only | – | 4,95 € |
+
+Even the weaker reading (free from three crates, two to three days) is ahead of the indexed competitor
+terms (free from eight crates, three delivery days, weekly deadline). Which reading applies is the client's
+decision; until then the site states neither.
+
+## 7. Rules followed
 
 No competitor text, image or code was copied. No traffic, ranking, revenue or conversion figure is stated,
 because none could be measured. The site does not name competitors or make comparative claims.

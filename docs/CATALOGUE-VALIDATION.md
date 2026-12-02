@@ -134,9 +134,10 @@ npm test
 The catalogue was reconciled again without changes to the data: 274 rows, article numbers identical to the
 PDF text, six regression rows, 26 null deposits, one duplicate number (4912), unit prices recomputed from
 cents and millilitres, every image mapping resolving to existing files (now three sizes per photo). The
-importer reproduces `variants.json` byte for byte. Whether a price list newer than 03/2026 exists could not
-be checked: the client's website is not reachable from the build environment, and search-index snippets
-show only "Preisliste 0326". Client item C9 stays open.
+importer reproduces `variants.json` byte for byte. A separate session with access to the client's website re-fetched it at 21:03 UTC: the Sortiment page links
+exactly one PDF, "Preisliste 0326", byte-identical to the archived file (sha256 `11c201ae…`). No newer list
+is published. Whether a newer list exists offline remains client item C9.
+Report: `docs/research/client-site-refresh-2026-12-02.md`.
 
 New guards: no article slug may equal a category slug or reserved path; collections may reference only
 existing article numbers.

@@ -16,6 +16,11 @@ only part of the first and third.
 
 Details and URLs: `docs/research/identity-2026-12-02.md`.
 
+Verified on the client's live site the same day (`docs/research/client-site-refresh-2026-12-02.md`): no
+mention of a GmbH, of Volz or of a Bindlach address; register and VAT fields still read "[bitte
+eintragen]"; three name forms and two e-mail addresses are in use; the phone link is malformed
+(`tel:-0921-800-254-32`); no review widget or review link.
+
 ## Google Business Profile
 
 1. **Decide the type first.** If customers can walk in at set hours: storefront or hybrid (address shown,

@@ -89,7 +89,7 @@ Once decided, the answers go into `lib/site.ts` and the FAQ arrays on `/privatku
 | E2 | Official logo as vector file. A typeset word mark is used meanwhile | N |
 | E3 | Photos of the owner, premises and vehicle | N |
 | E4 | Missing product photos: 199 families, shot list in `ASSET-MANIFEST.md` | N |
-| E5 | Instagram `@schakes.bier`: taken from the original brief, not linked from the current website. Official account? | N |
+| E5 | Instagram "schakes.bier" and Facebook "Schake´s Bier Getränkehandel" are named in text on the current website (verified 2026-12-02), without links. The new site links Instagram only. Confirm both profile URLs | N |
 | E6 | Google reviews: a figure of 4.9 from 16 reviews was mentioned but could not be verified, so no rating is shown. If a link to the Google profile is wanted, send the profile URL | N |
 
 ## F. Operations
