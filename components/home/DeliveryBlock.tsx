@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink } from "@/components/ui/Button";
 import { deliveryAreas } from "@/lib/site";
 
-export function DeliveryBlock({ showLink = true, headingLevel = "h2" }: { showLink?: boolean; headingLevel?: "h2" | "h3" }) {
+export function DeliveryBlock({ showLink = true, headingLevel = "h2", checker = true }: { showLink?: boolean; headingLevel?: "h2" | "h3"; checker?: boolean }) {
   const [hl, setHl] = useState<string[]>([]);
   const H = headingLevel;
   const regular = deliveryAreas.filter((a) => a.tier === "regular");
@@ -50,9 +50,11 @@ export function DeliveryBlock({ showLink = true, headingLevel = "h2" }: { showLi
             ))}
           </ul>
         </Reveal>
-        <Reveal delay={0.2}>
-          <DeliveryChecker className="mt-10 max-w-lg" onResult={setHl} />
-        </Reveal>
+        {checker && (
+          <Reveal delay={0.2}>
+            <DeliveryChecker className="mt-10 max-w-lg" onResult={setHl} />
+          </Reveal>
+        )}
         {showLink && (
           <Reveal delay={0.24} className="mt-8">
             <ArrowLink href="/liefergebiet">Liefergebiet ansehen</ArrowLink>

@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-export const ROUTES = ["/", "/sortiment/", "/sortiment/bayreuther-hell-20x0-5l/", "/privatkunden/", "/firmen-gastronomie/", "/liefergebiet/", "/ueber-uns/", "/kontakt/", "/impressum/", "/datenschutz/"];
+export const ROUTES = ["/", "/sortiment/", "/sortiment/bier/", "/sortiment/wein-spirituosen/", "/sortiment/bayreuther-hell-20x0-5l/", "/auswahl/", "/auswahl/fraenkische-klassiker/", "/merkliste/", "/privatkunden/", "/firmen-gastronomie/", "/liefergebiet/", "/ueber-uns/", "/kontakt/", "/impressum/", "/datenschutz/"];
 
 /** Sammelt Konsolenfehler und fehlgeschlagene Anfragen einer Seite */
 export function watchErrors(page: Page) {
@@ -13,7 +13,11 @@ export function watchErrors(page: Page) {
 
 /** Scrollt die Seite einmal durch, damit Scroll-Einblendungen ausgelöst sind */
 export async function scrollThrough(page: Page) {
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < height; y += 400) { await page.mouse.wheel(0, 400); await page.waitForTimeout(60); }
+  // Bis zum tatsächlichen Seitenende scrollen: Mit content-visibility wächst die Dokumenthöhe erst beim Scrollen
+  for (let i = 0; i < 120; i++) {
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(60);
+    if (await page.evaluate(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)) break;
+  }
   await page.waitForTimeout(900);
 }

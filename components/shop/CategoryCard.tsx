@@ -13,7 +13,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
 
   return (
     <Link
-      href={`/sortiment?kategorie=${category.slug}`}
+      href={`/sortiment/${category.slug}`}
       className={cn("group/cat relative isolate flex overflow-hidden rounded-[12px] p-6 sm:p-7", className)}
       style={{ background: category.tone.bg, color: category.tone.fg }}
     >

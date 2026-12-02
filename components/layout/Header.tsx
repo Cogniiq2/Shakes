@@ -7,12 +7,14 @@ import { Menu, Phone, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
+import { ShortlistLink } from "@/components/shortlist/ShortlistLink";
 import { useUI } from "./UIProvider";
 import { mainNav, site } from "@/lib/site";
 import { cn } from "@/lib/format";
 
 /** Seiten mit dunkler Hero-Fläche – Header startet hell */
-const DARK_HERO = ["/firmen-gastronomie"];
+/** Seiten, deren Kopfbereich dunkel ist (helles Logo, solange nicht gescrollt) */
+const DARK_HERO = ["/firmen-gastronomie", "/sortiment/bier", "/sortiment/limonaden-cola", "/sortiment/wein-spirituosen", "/auswahl/fraenkische-klassiker", "/auswahl/fuer-ihre-feier"];
 
 export function Header() {
   const rawPath = usePathname();
@@ -43,7 +45,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [setSearchOpen]);
 
-  const darkHero = DARK_HERO.includes(pathname) && !scrolled && !menuOpen;
+  const darkHero = DARK_HERO.includes(pathname.replace(/\/$/, "")) && !scrolled && !menuOpen;
   const light = darkHero || menuOpen;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -95,6 +97,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-1.5">
+            <ShortlistLink light={light} />
             <IconButton label="Sortiment durchsuchen" light={light} onClick={() => setSearchOpen(true)}>
               <Search className="size-[20px]" strokeWidth={1.8} />
             </IconButton>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Handshake, Layers, Recycle } from "lucide-react";
 import { PageHero } from "@/components/sections/Shared";
-import { EnquiryComposer } from "@/components/sections/EnquiryComposer";
+import { BusinessEnquiry } from "@/components/sections/BusinessEnquiry";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -166,7 +166,7 @@ export default function FirmenGastroPage() {
           </div>
           <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
             <div className="rounded-[14px] border border-line bg-paper p-6 sm:p-10">
-              <EnquiryComposer defaultTopic="Getränke für ein Unternehmen" />
+              <BusinessEnquiry />
             </div>
           </Reveal>
         </div>

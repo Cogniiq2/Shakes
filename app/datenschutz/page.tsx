@@ -4,7 +4,7 @@ import { isProduction, mailto, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
-  description: "Datenschutzhinweise für die Website von Schake's Bier: keine Cookies, kein Tracking, keine Formularübertragung.",
+  description: "Datenschutzhinweise für die Website von Schake's Bier: keine Cookies, kein Tracking, keine Formularübertragung; die Merkliste bleibt lokal in Ihrem Browser.",
   alternates: { canonical: "/datenschutz/" },
 };
 
@@ -40,7 +40,7 @@ export default function DatenschutzPage() {
       <ul>
         <li>Diese Website setzt keine Cookies und nutzt keine Analyse-, Werbe- oder Tracking-Dienste.</li>
         <li>Es gibt kein Kundenkonto und keine Online-Bestellung.</li>
-        <li>Die Website überträgt keine Formulareingaben an uns. Suche, Filter und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
+        <li>Die Website überträgt keine Formulareingaben an uns. Suche, Filter, Vergleich, Merkliste und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
         <li>Schriften, Bilder und die Preisliste werden von derselben Domain geladen, nicht von Drittanbietern.</li>
       </ul>
 
@@ -56,8 +56,12 @@ export default function DatenschutzPage() {
       </p>
       <p>Der E-Mail-Assistent auf dieser Website erstellt lediglich einen Entwurf in Ihrem eigenen E-Mail-Programm. Ihre Eingaben werden dabei nicht an unseren Server übertragen. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Nachricht.</p>
 
-      <h2>5. Speicherung im Browser</h2>
-      <p>Die Website speichert keine Informationen in Ihrem Browser (keine Cookies, kein Local Storage). Eine Einwilligung nach § 25 TDDDG ist deshalb nicht erforderlich.</p>
+      <h2>5. Speicherung im Browser (Merkliste)</h2>
+      <p>Die Website setzt keine Cookies. Beim bloßen Besuch wird nichts in Ihrem Browser gespeichert.</p>
+      <p>
+        Nur wenn Sie selbst einen Artikel auf die Merkliste setzen, speichert Ihr Browser diese Auswahl lokal (Local Storage), damit sie beim nächsten Besuch noch vorhanden ist. Gespeichert werden ausschließlich Artikelkennung, Menge und der Preis zum Zeitpunkt des Merkens. Die Daten verlassen Ihr Gerät nicht, enthalten keine Kennung zu Ihrer Person und werden nicht an uns übertragen. Mit „Merkliste leeren“ auf der Seite Merkliste oder über die Einstellungen Ihres Browsers löschen Sie sie jederzeit vollständig.
+      </p>
+      <p>Diese Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Merklisten-Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligungsabfrage findet deshalb nicht statt.</p>
 
       <h2>6. Externe Links</h2>
       <p>Links zu Instagram und Google Maps sind einfache Verweise. Daten werden erst an diese Anbieter übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise des jeweiligen Anbieters.</p>

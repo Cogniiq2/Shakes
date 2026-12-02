@@ -33,13 +33,15 @@ const SWIPE_VELOCITY = 420;
 export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
   const n = slides.length;
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
+  // Schwung der letzten Geste (1 = normal, bis 1.8 = schneller Wisch): verkürzt Aus- und Einflug, damit die Bewegung zur Hand passt
+  const [energy, setEnergy] = useState(1);
   const reduce = useReducedMotion();
   const id = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const slide = slides[index];
   const p = slide.product;
 
-  const paginate = useCallback((d: number) => setState(([i]) => [(i + d + n) % n, d]), [n]);
+  const paginate = useCallback((d: number, e = 1) => { setEnergy(e); setState(([i]) => [(i + d + n) % n, d]); }, [n]);
   const select = useCallback((to: number) => setState(([i, d]) => (to === i ? [i, d] : [to, to > i ? 1 : -1])), []);
 
   // Nachbarbilder vorladen, damit der Wechsel nie auf das Netzwerk wartet
@@ -57,8 +59,11 @@ export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
   const dragX = useMotionValue(0);
   const tilt = useTransform(dragX, [-220, 0, 220], [-9, 0, 9]);
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY) paginate(1);
-    else if (info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY) paginate(-1);
+    // Überwiegend vertikale Gesten gehören dem Seiten-Scroll und wechseln nie das Getränk
+    if (Math.abs(info.offset.y) > Math.abs(info.offset.x) * 1.2) return;
+    const e = Math.min(1.8, Math.max(1, Math.abs(info.velocity.x) / 700));
+    if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY) paginate(1, e);
+    else if (info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY) paginate(-1, e);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -74,11 +79,11 @@ export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
     enter: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: `${d * 58}%`, rotateY: d * 78, rotateZ: d * 9, scale: 0.86 }),
     center: reduce
       ? { opacity: 1, transition: { duration: 0.3 } }
-      : { opacity: 1, x: "0%", rotateY: 0, rotateZ: 0, scale: 1, transition: { type: "spring" as const, stiffness: 150, damping: 19, mass: 0.9, opacity: { duration: 0.3 } } },
+      : { opacity: 1, x: "0%", rotateY: 0, rotateZ: 0, scale: 1, transition: { type: "spring" as const, stiffness: 150 * energy, damping: 19 + (energy - 1) * 6, mass: 0.9, opacity: { duration: 0.3 } } },
     exit: (d: number) =>
       reduce
         ? { opacity: 0, transition: { duration: 0.3 } }
-        : { opacity: 0, x: `${d * -58}%`, rotateY: d * -78, rotateZ: d * -12, scale: 0.86, transition: { duration: 0.5, ease: [0.5, 0, 0.9, 0.4] as const, opacity: { duration: 0.32, delay: 0.14 } } },
+        : { opacity: 0, x: `${d * -58}%`, rotateY: d * -78, rotateZ: d * -12, scale: 0.86, transition: { duration: 0.5 / energy, ease: [0.5, 0, 0.9, 0.4] as const, opacity: { duration: 0.32 / energy, delay: 0.14 / energy } } },
   };
   const fade = {
     enter: (d: number) => ({ opacity: 0, y: reduce ? 0 : d * 14 }),

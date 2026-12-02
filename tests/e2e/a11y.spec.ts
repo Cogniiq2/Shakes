@@ -47,3 +47,14 @@ test("Tap-Ziele im Kopfbereich sind mindestens 44 px groß", async ({ page, isMo
     expect(Math.min(box.w, box.h), String(box.label)).toBeGreaterThanOrEqual(44);
   }
 });
+
+for (const width of [320, 360, 390, 412, 430, 480]) {
+  test(`Kopfzeile bei ${width} px: alle Bedienelemente liegen im sichtbaren Bereich`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const boxes = await page.locator("header a, header button").evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, label: e.getAttribute("aria-label") ?? e.textContent }; }));
+    for (const b of boxes) { expect(b.l, String(b.label)).toBeGreaterThanOrEqual(0); expect(b.r, String(b.label)).toBeLessThanOrEqual(width); }
+    await ctx.close();
+  });
+}

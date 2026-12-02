@@ -113,7 +113,7 @@ export function SearchOverlay() {
                   <ul className="mt-3 grid grid-cols-1 gap-x-6 xs:grid-cols-2 sm:grid-cols-3">
                     {categories.map((c) => (
                       <li key={c.slug}>
-                        <Link href={`/sortiment?kategorie=${c.slug}`} onClick={close} className="group flex min-h-12 items-center justify-between gap-2 border-b border-line py-3 text-[0.95rem] font-semibold">
+                        <Link href={`/sortiment/${c.slug}`} onClick={close} className="group flex min-h-12 items-center justify-between gap-2 border-b border-line py-3 text-[0.95rem] font-semibold">
                           {c.name}
                           <ArrowRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" aria-hidden />
                         </Link>

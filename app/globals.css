@@ -371,3 +371,8 @@ html[data-reveal] .rv-group > .rv-item:nth-child(12) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Sortiment: bei Aufruf mit Filter-Parametern bleibt die Ergebnisliste unsichtbar, bis der Zustand übernommen ist */
+html[data-shop-pending] [data-shop-results] {
+  visibility: hidden;
+}

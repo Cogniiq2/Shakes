@@ -2,8 +2,8 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
-import { applyFilters, type Filters, type Indexed } from "./filters";
-import { formatLitres } from "@/lib/catalogue/format";
+import { applyFilters, PRICE_STEPS, type Filters, type Indexed } from "./filters";
+import { formatCents, formatLitres } from "@/lib/catalogue/format";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/format";
 
@@ -49,7 +49,23 @@ export function FilterPanel({ items, filters, setFilters, toggle }: { items: Ind
           <Check_ key={m} label={m === "mehrweg" ? "Mehrweg" : "Einweg"} checked={filters.returnType.includes(m)} onChange={() => toggle("returnType", m)} count={rets.get(m) ?? 0} />
         ))}
       </Group>
-      <div className="flex items-center justify-between gap-4 py-5">
+      <Group title="Preis je Gebinde" badge={filters.maxPrice !== null ? 1 : 0}>
+        <div role="radiogroup" aria-label="Höchstpreis je Gebinde" className="flex flex-wrap gap-2 px-1 pt-1">
+          {[null, ...PRICE_STEPS].map((step) => {
+            const active = filters.maxPrice === step;
+            return (
+              <button key={String(step)} type="button" role="radio" aria-checked={active} onClick={() => setFilters({ maxPrice: step })} className={cn("h-11 rounded-full border px-4 text-[0.86rem] font-semibold transition-colors", active ? "border-bottle bg-bottle text-ivory" : "border-line hover:border-ink/50")}>
+                {step === null ? "Alle" : `bis ${formatCents(step).replace(",00", "")}`}
+              </button>
+            );
+          })}
+        </div>
+      </Group>
+      <div className="flex min-h-14 items-center justify-between gap-4 py-3">
+        <span className="text-[0.92rem] font-semibold">Aus der Region</span>
+        <Switch checked={filters.regional} onChange={(v) => setFilters({ regional: v })} label="Nur Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz anzeigen" />
+      </div>
+      <div className="flex min-h-14 items-center justify-between gap-4 py-3">
         <span className="text-[0.92rem] font-semibold">Ohne Alkohol</span>
         <Switch checked={filters.alcoholFree} onChange={(v) => setFilters({ alcoholFree: v })} label="Nur Getränke ohne Alkohol anzeigen" />
       </div>

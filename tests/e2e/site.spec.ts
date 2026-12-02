@@ -81,11 +81,15 @@ test.describe("Sicherheit und Indexierung", () => {
     await page.goto("/");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
-  test("Sitemap listet Startseite und alle 274 Artikel mit kanonischen URLs", async ({ request }) => {
+  test("Sitemap listet nur kanonische Seiten: 274 Artikel, 7 Kategorien, 6 Zusammenstellungen", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.filter((l) => /\/sortiment\/[^/]+\/$/.test(l))).toHaveLength(274);
-    expect(locs.every((l) => l.startsWith("https://www.schakesbier.de/") && l.endsWith("/"))).toBe(true);
+    expect(locs.filter((l) => /\/sortiment\/[^/]+\/$/.test(l))).toHaveLength(274 + 7);
+    expect(locs.filter((l) => /\/auswahl\/[^/]+\/$/.test(l))).toHaveLength(6);
+    expect(locs.some((l) => /merkliste|getraenkeplaner|\?/.test(l))).toBe(false);
+    const origin = new URL(locs[0]).origin;
+    expect(locs.every((l) => l.startsWith(`${origin}/`) && l.endsWith("/"))).toBe(true);
+    expect(new Set(locs).size).toBe(locs.length);
   });
   test("strukturierte Daten enthalten keine Bewertungen", async ({ page }) => {
     for (const route of ["/", "/sortiment/bayreuther-hell-20x0-5l/"]) {
@@ -129,4 +133,56 @@ test("URL-Parameter werden nicht als HTML ausgeführt", async ({ page }) => {
   await expect(page.locator("main img[src='x']")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: /Kein Treffer/ })).toBeVisible();
   expect(dialog).toBe(false);
+});
+
+test.describe("SEO-Architektur", () => {
+  test("jede Sitemap-URL antwortet mit 200, ist selbst-kanonisch und hat einen eindeutigen Titel", async ({ request }) => {
+    test.setTimeout(240_000);
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    const titles = new Map<string, string>();
+    const problems: string[] = [];
+    for (const path of paths) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      if (res.status() !== 200) { problems.push(`${res.status()} ${path}`); continue; }
+      const html = await res.text();
+      const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+      if (!canonical || new URL(canonical).pathname !== path) problems.push(`canonical ${path} → ${canonical}`);
+      const title = /<title>([^<]+)<\/title>/.exec(html)?.[1] ?? "";
+      if (!title) problems.push(`kein Titel ${path}`);
+      if (titles.has(title)) problems.push(`Titel doppelt: ${path} und ${titles.get(title)}`);
+      titles.set(title, path);
+      if (!/<meta name="description" content="[^"]{50,}/.test(html)) problems.push(`Beschreibung fehlt/zu kurz ${path}`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  test("alle 274 Artikel sind ohne JavaScript über Kategorieseiten verlinkt", async ({ request }) => {
+    const found = new Set<string>();
+    for (const cat of ["wasser", "limonaden-cola", "saefte-schorlen", "bier", "alkoholfrei-malz", "wein-spirituosen", "gastro"]) {
+      const html = await (await request.get(`/sortiment/${cat}/`)).text();
+      for (const m of html.matchAll(/href="\/sortiment\/([a-z0-9-]+)\/?"/g)) found.add(m[1]);
+    }
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const products = [...xml.matchAll(/<loc>[^<]+\/sortiment\/([^/<]+)\/<\/loc>/g)].map((m) => m[1]).filter((s) => !["wasser", "limonaden-cola", "saefte-schorlen", "bier", "alkoholfrei-malz", "wein-spirituosen", "gastro"].includes(s));
+    expect(products).toHaveLength(274);
+    expect(products.filter((p) => !found.has(p))).toEqual([]);
+  });
+
+  test("Filter-URLs zeigen kanonisch auf /sortiment/, Merkliste ist noindex, Planer ist deaktiviert", async ({ page, request }) => {
+    await page.goto("/sortiment/?kategorie=bier&marke=Jever");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/sortiment\/$/);
+    await page.goto("/merkliste/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    expect((await request.get("/getraenkeplaner/")).status()).toBe(404);
+  });
+
+  test("Kategorieseite: H1, Einleitung, strukturierte Liste, Links zu Filter und Lieferung", async ({ page }) => {
+    await page.goto("/sortiment/wasser/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mineralwasser liefern lassen in Bayreuth");
+    await expect(page.locator("main")).toContainText("69 Artikel");
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.some((b) => JSON.parse(b)["@type"] === "ItemList" && JSON.parse(b).numberOfItems === 69)).toBe(true);
+    await expect(page.getByRole("link", { name: "Suchen und filtern" })).toHaveAttribute("href", /kategorie=wasser/);
+  });
 });

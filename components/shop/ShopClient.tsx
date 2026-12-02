@@ -1,13 +1,18 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Download, Info, Search, SlidersHorizontal, X } from "lucide-react";
+import { Download, Info, LayoutGrid, List, Scale, Search, SlidersHorizontal, X } from "lucide-react";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { categories } from "@/data/categories";
 import type { VariantSummary } from "@/lib/catalogue/types";
 import { formatLitres } from "@/lib/catalogue/format";
 import { ProductCard } from "./ProductCard";
+import { ProductRow } from "./ProductRow";
+import { CompareDialog } from "./CompareDialog";
+import { ShortlistToggle } from "@/components/shortlist/ShortlistButton";
+import { formatCents } from "@/lib/catalogue/format";
+import { track } from "@/lib/analytics";
 import { FilterPanel, type Toggle } from "./FilterPanel";
 import { activeFilterCount, applyFilters, defaultFilters, filtersFromParams, indexItems, paramsFromFilters, sortItems, sortOptions, type Filters, type SortKey } from "./filters";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +21,8 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/format";
 
 const PAGE = 24;
+const PAGE_LIST = 60;
+const MAX_COMPARE = 4;
 const tabs = [{ slug: "alle" as const, name: "Alle" }, ...categories.map((c) => ({ slug: c.slug, name: c.name }))];
 
 /** Meldet Änderungen der URL-Parameter, ohne dass der Katalog selbst in einer Suspense-Grenze neu aufgebaut wird */
@@ -37,8 +44,12 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
     [brands],
   );
   const [visible, setVisible] = useState(PAGE);
+  const [compare, setCompare] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [synced, setSynced] = useState(false);
   const [sheet, setSheet] = useState(false);
   const indexed = useMemo(() => indexItems(items), [items]);
+  const onUrl = useCallback((qs: string) => { fromUrl(qs); setSynced(true); }, [fromUrl]);
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetTrigger = useRef<HTMLButtonElement>(null);
   const firstNew = useRef<number | null>(null);
@@ -55,11 +66,14 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
       return { ...prev, [key]: arr.includes(value) ? arr.filter((v) => v !== value) : [...arr, value] };
     });
   }, []);
-  const clearFacets = () => setFilters({ brands: [], sizes: [], material: [], returnType: [], alcoholFree: false });
-  const reset = () => setFilters({ ...defaultFilters });
+  const clearFacets = () => setFilters({ brands: [], sizes: [], material: [], returnType: [], alcoholFree: false, regional: false, maxPrice: null });
+  const reset = () => setFilters({ ...defaultFilters, view: filters.view });
 
   const results = useMemo(() => sortItems(applyFilters(indexed, filters), filters.sort, filters.q), [indexed, filters]);
-  const shown = results.slice(0, visible);
+  const page = filters.view === "liste" ? PAGE_LIST : PAGE;
+  const shown = results.slice(0, Math.max(visible, page));
+  const compared = compare.map((id) => indexed.find((v) => v.id === id)).filter((v): v is (typeof indexed)[number] => Boolean(v));
+  const toggleCompare = (id: string) => setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length >= MAX_COMPARE ? c : [...c, id]));
   const activeCount = activeFilterCount(filters);
   const category = categories.find((c) => c.slug === filters.category);
 
@@ -67,8 +81,17 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
   useEffect(() => {
     const qs = paramsFromFilters(filters);
     const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    if (next !== window.location.pathname + window.location.search) window.history.replaceState(window.history.state, "", next);
-  }, [filters]);
+    if (!synced || next === window.location.pathname + window.location.search) return;
+    // Kategoriewechsel erzeugt einen Verlaufseintrag (Zurück-Taste führt zur vorherigen Kategorie), alles andere ersetzt
+    const before = new URLSearchParams(window.location.search).get("kategorie") ?? "alle";
+    if (before !== filters.category) window.history.pushState(window.history.state, "", next);
+    else window.history.replaceState(window.history.state, "", next);
+  }, [filters, synced]);
+
+  // Geteilte Filter-Links: Ergebnisliste erst zeigen, wenn der Zustand aus der URL übernommen ist (kein Aufblitzen)
+  useEffect(() => {
+    if (synced) delete document.documentElement.dataset.shopPending;
+  }, [synced]);
 
   // Mobiles Filter-Sheet: Scroll sperren, Escape schließt, Fokus zurück zum Auslöser
   useEffect(() => {
@@ -105,6 +128,8 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
     ...filters.material.map((v) => ({ key: `m-${v}`, label: v === "glas" ? "Glas" : "PET", remove: () => toggle("material", v) })),
     ...filters.returnType.map((v) => ({ key: `r-${v}`, label: v === "mehrweg" ? "Mehrweg" : "Einweg", remove: () => toggle("returnType", v) })),
     ...(filters.alcoholFree ? [{ key: "af", label: "Ohne Alkohol", remove: () => setFilters({ alcoholFree: false }) }] : []),
+    ...(filters.regional ? [{ key: "rg", label: "Aus der Region", remove: () => setFilters({ regional: false }) }] : []),
+    ...(filters.maxPrice !== null ? [{ key: "mp", label: `bis ${formatCents(filters.maxPrice).replace(",00", "")}`, remove: () => setFilters({ maxPrice: null }) }] : []),
   ];
 
   const sortSelect = (id: string, className: string) => (
@@ -116,8 +141,10 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
   return (
     <>
       <Suspense fallback={null}>
-        <ParamsBridge onChange={fromUrl} />
+        <ParamsBridge onChange={onUrl} />
       </Suspense>
+      {/* Läuft vor dem ersten Zeichnen: markiert Aufrufe mit Filter-Parametern, damit die ungefilterte Liste nicht aufblitzt */}
+      <script dangerouslySetInnerHTML={{ __html: "if(location.search.length>1)document.documentElement.dataset.shopPending='1'" }} />
       {/* Suche */}
       <div className="container-x">
         <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
@@ -161,6 +188,13 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
           <div className="hidden items-center gap-2 lg:flex">
             <label htmlFor="sort" className="text-[0.82rem] text-muted">Sortieren</label>
             {sortSelect("sort", "h-10 cursor-pointer rounded-[8px] border border-line bg-paper px-3 text-[0.88rem] font-semibold")}
+            <div role="group" aria-label="Ansicht" className="inline-flex rounded-[10px] border border-line bg-paper p-0.5">
+              {([["raster", "Raster", LayoutGrid], ["liste", "Liste", List]] as const).map(([value, label, Icon]) => (
+                <button key={value} type="button" aria-pressed={filters.view === value} aria-label={`Ansicht: ${label}`} onClick={() => { setFilters({ view: value }); track("catalogue_view_change", { view: value }); }} className={cn("grid size-10 place-items-center rounded-[8px] transition-colors", filters.view === value ? "bg-bottle text-ivory" : "text-ink/70 hover:text-ink")}>
+                  <Icon className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -193,14 +227,21 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
           )}
 
           {/* Ergebnisleiste */}
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[0.9rem] text-muted" role="status" aria-live="polite">
               <span className="font-semibold tabular-nums text-ink">{results.length}</span> Artikel
               {category && <> in {category.name}</>}
               {filters.q.trim() && <> für „{filters.q.trim()}“</>}
             </p>
             <div className="flex items-center gap-2 lg:hidden">
-              {sortSelect("sort-mobile", "h-11 max-w-[150px] rounded-[10px] border border-line bg-paper px-3 text-[0.85rem] font-semibold")}
+              <div role="group" aria-label="Ansicht" className="inline-flex rounded-[10px] border border-line bg-paper p-0.5">
+              {([["raster", "Raster", LayoutGrid], ["liste", "Liste", List]] as const).map(([value, label, Icon]) => (
+                <button key={value} type="button" aria-pressed={filters.view === value} aria-label={`Ansicht: ${label}`} onClick={() => { setFilters({ view: value }); track("catalogue_view_change", { view: value }); }} className={cn("grid size-10 place-items-center rounded-[8px] transition-colors", filters.view === value ? "bg-bottle text-ivory" : "text-ink/70 hover:text-ink")}>
+                  <Icon className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
+              ))}
+            </div>
+              {sortSelect("sort-mobile", "h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-paper px-3 text-[0.85rem] font-semibold sm:max-w-[170px]")}
               <button ref={sheetTrigger} type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className="relative inline-flex h-11 items-center gap-2 rounded-[10px] border border-line bg-paper px-4 text-[0.88rem] font-semibold active:scale-95">
                 <SlidersHorizontal className="size-4" aria-hidden /> Filter
                 {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-amber text-[0.7rem] font-bold text-ink"><span className="sr-only">aktiv: </span>{activeCount}</span>}
@@ -224,21 +265,42 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
           {results.length > 0 ? (
             <>
               <h2 className="sr-only">Artikel</h2>
-              <ul ref={listRef} className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:gap-5">
-                {shown.map((p, i) => (
-                  <li key={p.id}>
-                    <ProductCard product={p} priority={i < 3} />
-                  </li>
-                ))}
-              </ul>
+              {filters.view === "liste" ? (
+                <ul ref={listRef} className="mt-4 divide-y divide-line border-y border-line" data-shop-results>
+                  {shown.map((p) => (
+                    <li key={p.id}>
+                      <ProductRow
+                        product={p}
+                        actions={
+                          <>
+                            <button type="button" aria-pressed={compare.includes(p.id)} aria-label={`${p.name} ${compare.includes(p.id) ? "aus dem Vergleich entfernen" : "vergleichen"}`} disabled={!compare.includes(p.id) && compare.length >= MAX_COMPARE} onClick={() => toggleCompare(p.id)} className={cn("grid size-11 place-items-center rounded-full border transition-colors disabled:opacity-35", compare.includes(p.id) ? "border-amber-deep bg-amber-soft text-ink" : "border-line bg-paper hover:border-ink/50")}>
+                              <Scale className="size-[18px]" strokeWidth={1.7} aria-hidden />
+                            </button>
+                            <ShortlistToggle product={p} />
+                          </>
+                        }
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul ref={listRef} className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:gap-5" data-shop-results>
+                  {shown.map((p, i) => (
+                    <li key={p.id} className="relative">
+                      <ProductCard product={p} priority={i < 3} />
+                      <ShortlistToggle product={p} className="absolute right-2.5 top-2.5 !size-10 border-transparent bg-paper/90 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)]" />
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-10 flex flex-col items-center gap-4">
                 <p className="text-[0.85rem] tabular-nums text-muted">{shown.length} von {results.length} Artikeln</p>
                 <div className="h-[3px] w-48 overflow-hidden rounded-full bg-line" aria-hidden>
                   <div className="h-full origin-left bg-bottle transition-transform duration-500 ease-[var(--ease-premium)]" style={{ transform: `scaleX(${shown.length / results.length})` }} />
                 </div>
                 {shown.length < results.length && (
-                  <Button variant="outline" size="lg" onClick={() => { firstNew.current = visible; setVisible((v) => v + PAGE); }}>
-                    Weitere {Math.min(PAGE, results.length - shown.length)} anzeigen
+                  <Button variant="outline" size="lg" onClick={() => { firstNew.current = shown.length; setVisible(shown.length + page); }}>
+                    Weitere {Math.min(page, results.length - shown.length)} anzeigen
                   </Button>
                 )}
               </div>
@@ -251,6 +313,20 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
           <ShopNote className="mt-6 lg:hidden" />
         </div>
       </div>
+
+      {/* Vergleich */}
+      {compared.length > 0 && !compareOpen && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+            <p className="text-[0.9rem]" role="status"><span className="font-semibold tabular-nums">{compared.length}</span> von {MAX_COMPARE} zum Vergleich gewählt</p>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => setCompare([])} className="h-11 px-2 text-[0.85rem] font-semibold text-muted underline underline-offset-4">Leeren</button>
+              <Button onClick={() => { setCompareOpen(true); track("compare_open"); }} disabled={compared.length < 2} icon={<Scale />}>Vergleichen</Button>
+            </div>
+          </div>
+        </div>
+      )}
+      {compareOpen && compared.length > 0 && <CompareDialog items={compared} onClose={() => setCompareOpen(false)} onRemove={(id) => setCompare((c) => { const n = c.filter((x) => x !== id); if (n.length === 0) setCompareOpen(false); return n; })} />}
 
       {/* Mobiles Filter-Sheet */}
       <AnimatePresence>

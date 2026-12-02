@@ -12,6 +12,12 @@ import { ProductPhoto } from "@/components/visual/ProductPhoto";
 import { Scene } from "@/components/visual/Scene";
 import { DeliveryBlock } from "./DeliveryBlock";
 import { Showcase, type ShowcaseSlide } from "./Showcase";
+import { CollectionCard } from "./CollectionCard";
+import { collections } from "@/data/collections";
+import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
+import { deliveryTermsFacts, deliveryTermsText } from "@/components/sections/DeliveryTerms";
+import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { formatCents } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
 /* ——— 2 · Service ——— */
@@ -111,7 +117,7 @@ export function RegionalSection() {
             </p>
           </Reveal>
           <Reveal delay={0.18} className="mt-10 flex flex-wrap items-center gap-6">
-            <Button href="/sortiment?kategorie=bier" variant="amber" size="lg" arrow magnetic>
+            <Button href="/sortiment/bier" variant="amber" size="lg" arrow magnetic>
               Regionale Biere
             </Button>
             <ArrowLink href="/ueber-uns" light>
@@ -295,7 +301,7 @@ export function DeliverySection() {
   return (
     <section className="py-24 md:py-36">
       <div className="container-x">
-        <DeliveryBlock />
+        <DeliveryBlock checker={false} />
       </div>
     </section>
   );
@@ -337,6 +343,105 @@ export function AboutSection() {
             <ArrowLink href="/kontakt">Kontakt aufnehmen</ArrowLink>
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ——— Direkt nach dem Hero: Liefern Sie zu mir? ——— */
+export function DeliveryStrip() {
+  const facts = deliveryTermsFacts();
+  return (
+    <section className="border-y border-line bg-paper">
+      <div className="container-x grid gap-8 py-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12">
+        <div className="min-w-0 lg:col-span-5">
+          <h2 className="display-4">Liefern Sie auch zu mir?</h2>
+          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">{deliveryTermsText()}</p>
+          {facts && (
+            <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
+              {facts.map((f) => (
+                <div key={f.label}><dd className="text-[1.25rem] font-semibold tracking-[-0.02em] tabular-nums">{f.value}</dd><dt className="mt-1 text-[0.78rem] text-muted">{f.label}</dt></div>
+              ))}
+            </dl>
+          )}
+        </div>
+        <div className="min-w-0 lg:col-span-6 lg:col-start-7"><DeliveryChecker /></div>
+      </div>
+    </section>
+  );
+}
+
+/* ——— Unsere Auswahl ——— */
+export function CollectionsSection() {
+  const [first, ...rest] = collections;
+  return (
+    <section className="py-24 md:py-32">
+      <div className="container-x">
+        <SectionHeading eyebrow="Unsere Auswahl" title={<>Zusammengestellt <span className="serif-accent text-bottle">für den Anlass.</span></>} lede="Anregungen aus dem Sortiment. Sie merken sich, was passt, und schicken uns die Liste als Anfrage." action={<ArrowLink href="/auswahl">Alle Zusammenstellungen</ArrowLink>} />
+        <Stagger as="ul" className="mt-12 grid gap-4 md:grid-cols-6" gap={0.06}>
+          <StaggerItem as="li" className="md:col-span-6 lg:col-span-4"><CollectionCard collection={first} wide className="h-full md:min-h-[340px]" /></StaggerItem>
+          {rest.slice(0, 4).map((c, i) => (
+            <StaggerItem as="li" key={c.slug} className={i === 0 ? "md:col-span-3 lg:col-span-2" : "md:col-span-3 lg:col-span-2"}><CollectionCard collection={c} className="h-full" /></StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+/* ——— Gründe, belegt aus Preisliste und Website des Betriebs ——— */
+export function ReasonsSection() {
+  const meta = catalogue.meta();
+  const brands = catalogue.brands();
+  const reasons = [
+    { k: `${meta.count}`, t: "Artikel, ein Anruf", c: `Die gesamte Preisliste online: ${brands.length} Marken mit Preis, Pfand und Preis je Liter. Kein Rätselraten vor der Bestellung.` },
+    { k: "frei", t: "Nicht brauereigebunden", c: "Das Sortiment richtet sich nach den Wünschen der Kunden, nicht nach einer einzelnen Brauerei." },
+    { k: "retour", t: "Leergut geht wieder mit", c: `Wir nehmen sämtliches Leergut unseres Sortiments zurück. Eine reine Leergutabholung ohne Lieferung kostet laut Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
+    { k: "direkt", t: "Ein Mensch am Telefon", c: `Bestellt und beraten wird persönlich: ${site.phone.display}, Montag bis Donnerstag 8 bis 18 Uhr, Freitag 8 bis 11:30 Uhr.` },
+  ];
+  return (
+    <section className="relative overflow-hidden py-24 md:py-32">
+      <div className="container-x grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Reveal><Eyebrow>Warum Schake&rsquo;s</Eyebrow></Reveal>
+          <Reveal delay={0.06}><h2 className="display-2 mt-6">Vier Dinge, <span className="serif-accent text-bottle">die feststehen.</span></h2></Reveal>
+          <Reveal delay={0.12}><p className="lede mt-6 max-w-md text-muted">Keine Versprechen, die wir nicht belegen können. Alles hier steht in der Preisliste oder gilt seit jeher für den Betrieb.</p></Reveal>
+        </div>
+        <Stagger as="ol" className="lg:col-span-7" gap={0.08}>
+          {reasons.map((r, i) => (
+            <StaggerItem as="li" key={r.t} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 border-t border-line py-7 last:border-b sm:grid-cols-[8rem_1fr]">
+              <span aria-hidden className="font-serif text-[2.4rem] italic leading-none tracking-[-0.03em] text-amber-deep sm:text-[3.2rem]">{i === 0 ? r.k : `0${i + 1}`}</span>
+              <div>
+                <h3 className="text-[1.3rem] font-semibold tracking-[-0.02em]">{r.t}</h3>
+                <p className="mt-2 max-w-xl text-[0.98rem] leading-relaxed text-muted">{r.c}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+/* ——— Häufige Fragen (nur bestätigte Antworten) ——— */
+export function HomeFaqSection() {
+  const faq = [
+    { q: "Wie bestelle ich?", a: <>Telefonisch unter {site.phone.display} oder per E-Mail. Mit der Merkliste stellen Sie Ihre Auswahl vorher zusammen und schicken sie als Anfrage. Eine Online-Bestellung gibt es derzeit nicht.</> },
+    { q: "Wohin liefern Sie?", a: "Von Montag bis Freitag nach Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir laut Preisliste alle vier Wochen mittwochs an." },
+    { q: "Was kostet die Lieferung und gibt es eine Mindestmenge?", a: deliveryTermsText() },
+    { q: "Nehmen Sie Leergut mit?", a: `Ja, sämtliches Leergut unseres Sortiments. Eine Leergutabholung ohne Lieferung kostet laut Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
+    { q: "Kann ich Kästen mischen?", a: "Nein, geliefert werden nur sortenreine Kästen. Verschiedene Kästen können Sie frei kombinieren." },
+    { q: "Sind die Preise aktuell?", a: `Sie entsprechen der Preisliste, gültig ab ${site.priceList.validFromLabel}. Alle Preise inklusive Mehrwertsteuer, zuzüglich Pfand.` },
+  ];
+  return (
+    <section className="border-t border-line bg-paper py-24 md:py-28">
+      <div className="container-x grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Reveal><Eyebrow>Häufige Fragen</Eyebrow></Reveal>
+          <Reveal delay={0.06}><h2 className="display-3 mt-5">Kurz beantwortet.</h2></Reveal>
+          <Reveal delay={0.1} className="mt-6 flex flex-col gap-3"><ArrowLink href="/liefergebiet">Alles zur Lieferung</ArrowLink><ArrowLink href="/ueber-uns">Über Schake&rsquo;s Bier</ArrowLink></Reveal>
+        </div>
+        <div className="lg:col-span-8"><FAQAccordion items={faq} /></div>
       </div>
     </section>
   );

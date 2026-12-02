@@ -4,6 +4,9 @@ import type { Variant } from "@/lib/catalogue/types";
 import { ALCOHOL_LABEL, depositLabel, formatCents, formatLitres, isAlcoholic, materialLabel, packLabel, toSummary, unitLabel, unitPriceLabel } from "@/lib/catalogue";
 import { getCategory } from "@/data/categories";
 import { ProductGallery } from "./ProductGallery";
+import { ShortlistPanel } from "@/components/shortlist/ShortlistButton";
+import { DeliveryTermsNote } from "@/components/sections/DeliveryTerms";
+import { unitPriceCents } from "@/lib/catalogue/format";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
 import { mailto, site } from "@/lib/site";
@@ -30,8 +33,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
     ["Kategorie", sub && sub.name !== category.name && !["biere", "mineralwasser"].includes(sub.slug) ? `${category.name} · ${sub.name}` : category.name],
     ...(product.regionalOrigin ? ([["Region", product.regionalOrigin]] as Array<[string, React.ReactNode]>) : []),
   ];
-  const others = family.filter((v) => v.id !== product.id);
-
+  
   return (
     <>
       <div className="grid gap-9 lg:grid-cols-12 lg:gap-14">
@@ -66,19 +68,40 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
             <p className="mt-1 text-[0.8rem] text-muted">Preisstand: Preisliste gültig ab {site.priceList.validFromLabel}. Irrtümer und Auslistungen vorbehalten.</p>
           </div>
 
-          {others.length > 0 && (
-            <div className="mt-7">
-              <h2 className="text-[0.82rem] font-semibold text-muted">Weitere Gebinde</h2>
-              <ul className="mt-2.5 flex flex-wrap gap-2">
-                <li><span aria-current="true" className="inline-flex h-11 items-center rounded-[8px] border border-bottle bg-bottle/[0.06] px-3.5 text-[0.86rem] font-semibold tabular-nums text-bottle">{packLabel(product)}{variantHint(product, family)}</span></li>
-                {others.map((v) => (
-                  <li key={v.id}>
-                    <Link href={`/sortiment/${v.slug}`} className="inline-flex h-11 items-center rounded-[8px] border border-line px-3.5 text-[0.86rem] font-semibold tabular-nums transition-colors hover:border-ink/50">
-                      {packLabel(v)}{variantHint(v, family)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-6"><ShortlistPanel product={toSummary(product)} /></div>
+
+          {family.length > 1 && (
+            <div className="mt-8">
+              <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em]">Gebinde im Vergleich</h2>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[21rem] text-left text-[0.88rem] tabular-nums">
+                  <caption className="sr-only">Alle Gebinde von {product.name} mit Preis, Preis je Liter und Pfand</caption>
+                  <thead>
+                    <tr className="text-[0.74rem] uppercase tracking-[0.08em] text-muted">
+                      <th scope="col" className="py-2 pr-3 font-semibold">Gebinde</th>
+                      <th scope="col" className="py-2 pr-3 text-right font-semibold">Preis</th>
+                      <th scope="col" className="py-2 pr-3 text-right font-semibold">je Liter</th>
+                      <th scope="col" className="py-2 text-right font-semibold">Pfand</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {family.map((v) => {
+                      const current = v.id === product.id;
+                      const cheapest = unitPriceCents(v) === Math.min(...family.map(unitPriceCents));
+                      return (
+                        <tr key={v.id} className={cn("border-t border-line", current && "bg-bottle/[0.05]")}>
+                          <th scope="row" className="py-3 pr-3 font-semibold">
+                            {current ? <span aria-current="true">{packLabel(v)}{variantHint(v, family)}</span> : <Link href={`/sortiment/${v.slug}`} className="underline underline-offset-4">{packLabel(v)}{variantHint(v, family)}</Link>}
+                          </th>
+                          <td className="py-3 pr-3 text-right">{formatCents(v.priceCents)}</td>
+                          <td className="py-3 pr-3 text-right"><span className={cn(cheapest && "rounded bg-amber-soft px-1.5 py-0.5 font-semibold")}>{unitPriceLabel(v)}</span></td>
+                          <td className="py-3 text-right">{v.depositCents === null ? "–" : formatCents(v.depositCents)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 
@@ -97,7 +120,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
           <ul className="mt-6 space-y-3 text-[0.9rem] leading-relaxed">
             <li className="flex gap-3">
               <Truck className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
-              <span>Lieferung in Bayreuth und Umgebung. Liefertermin und Mengen stimmen wir bei Ihrer Bestellung mit Ihnen ab. <Link href="/liefergebiet" className="font-semibold underline underline-offset-4">Liefergebiet prüfen</Link></span>
+              <span><DeliveryTermsNote /> <Link href="/liefergebiet" className="font-semibold underline underline-offset-4">Liefergebiet prüfen</Link></span>
             </li>
             <li className="flex gap-3">
               <Recycle className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />

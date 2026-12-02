@@ -22,7 +22,7 @@ const rise = (delay: number) => ({ className: "hero-rise", style: { animationDel
  * die Flaschen blenden per CSS ein. Kein Warten auf JavaScript.
  * Die Flaschenkomposition nutzt echte Produktfotos, kein WebGL.
  */
-export function Hero({ bottles }: { bottles: VariantSummary[] }) {
+export function Hero({ bottles, articleCount, brandCount }: { bottles: VariantSummary[]; articleCount: number; brandCount: number }) {
   return (
     <section className="relative overflow-hidden pt-[92px] lg:pt-[104px]">
       <div className="container-x grid items-center gap-10 pb-14 lg:grid-cols-12 lg:gap-8 lg:pb-20">
@@ -40,7 +40,7 @@ export function Hero({ bottles }: { bottles: VariantSummary[] }) {
             </span>
           </h1>
           <p className="lede mt-7 max-w-[34rem] text-muted">
-            Schake&rsquo;s Bier liefert Mineralwasser, regionale Biere, Erfrischungsgetränke, Säfte und Wein nach Hause, ins Büro und in die Gastronomie – in Bayreuth und Umgebung.
+            Ihr Getränkeheimdienst für Bayreuth, Bindlach und Heinersreuth. {articleCount} Getränke von {brandCount} Marken, als Kasten nach Hause, ins Büro oder in die Gastronomie. Persönlich bestellt, Leergut geht wieder mit.
           </p>
           <div {...rise(0.42)} className="hero-rise mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Button href="/sortiment" size="lg" arrow magnetic className="w-full sm:w-auto">Sortiment entdecken</Button>

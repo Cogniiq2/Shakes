@@ -8,7 +8,7 @@ import { InstagramIcon } from "@/components/ui/SocialIcons";
 const columns = [
   {
     title: "Sortiment",
-    links: categories.map((c) => ({ href: `/sortiment?kategorie=${c.slug}`, label: c.name })),
+    links: categories.map((c) => ({ href: `/sortiment/${c.slug}`, label: c.name })),
   },
   {
     title: "Service",
