@@ -1,0 +1,95 @@
+# Performance report
+
+## How it was measured
+
+- Lighthouse (current release via `npx lighthouse`), headless Chromium, against `next start` on the same
+  machine, built with `NEXT_PUBLIC_SITE_ENV=production`.
+- Mobile runs use Lighthouse defaults: simulated slow 4G and 4× CPU slowdown. Desktop runs use `--preset=desktop`.
+- One run per page and form factor. Scores move by a few points between runs.
+- **These are lab results on a local server.** There is no CDN, no real network and no field data. INP cannot
+  be measured in the lab; Total Blocking Time is reported as its proxy. Core Web Vitals from real visitors
+  will only exist after launch.
+
+## Targets
+
+| Metric | Target |
+| --- | --- |
+| LCP | ≤ 2.5 s |
+| INP | ≤ 200 ms (field) |
+| CLS | ≤ 0.1 |
+| Lighthouse performance | mobile ≥ 90, desktop ≥ 95 |
+| Lighthouse accessibility, best practices, SEO | ≥ 95 |
+
+## Results
+
+| Page | Form factor | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT | Transfer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 120 ms | 663 KB |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 1183 KB |
+| `/sortiment/` | mobile | 96 | 100 | 100 | 100 | 0.9 s | 0 | 220 ms | 865 KB |
+| `/sortiment/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 1043 KB |
+| product page | mobile | 93 | 100 | 100 | 100 | **3.0 s** | 0 | 110 ms | 412 KB |
+| product page | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | 0 ms | 653 KB |
+| `/privatkunden/` | mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 80 ms | 452 KB |
+| `/privatkunden/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 670 KB |
+| `/firmen-gastronomie/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 140 ms | 437 KB |
+| `/firmen-gastronomie/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 20 ms | 633 KB |
+| `/liefergebiet/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 110 ms | 340 KB |
+| `/liefergebiet/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 413 KB |
+| `/ueber-uns/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 100 ms | 526 KB |
+| `/ueber-uns/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 600 KB |
+| `/kontakt/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 90 ms | 335 KB |
+| `/kontakt/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0.003 | 10 ms | 410 KB |
+| `/impressum/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 110 ms | 328 KB |
+| `/impressum/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 407 KB |
+
+Every score target is met on all 18 runs.
+
+### The one miss: LCP on mobile product pages
+
+The simulated LCP is 3.0 s (3.0–3.4 s across runs and products), above the 2.5 s target, although the score
+stays at 88–93. The LCP element is the product photo: 33 KB, in the initial HTML, `fetchpriority="high"`.
+In the unthrottled trace it paints at 0.24 s.
+
+A second measurement with **applied** throttling (`--throttling-method=devtools`, where the network and CPU
+are really slowed instead of modelled) gives:
+
+| Page | Perf | LCP | TBT |
+| --- | --- | --- | --- |
+| product page | 91 | 2.1 s | 310 ms |
+| `/` | 83 | 2.1 s | 550 ms |
+| `/sortiment/` | 86 | 2.2 s | 420 ms |
+
+So with real throttling LCP is inside the target on all three, and the weak spot moves to main-thread time.
+The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
+remaining cost, and neither statement is proven until field data exists.
+
+## What changed the numbers
+
+| Change | Effect |
+| --- | --- |
+| Removed three.js, react-three-fiber and the WebGL story | About 600 KB less JavaScript on the homepage |
+| Removed cart, checkout and account code | Smaller shared bundle |
+| Hero headline and lede no longer animate | Mobile homepage LCP 7.3 s → 4.5 s in the first measurement |
+| Removed the whole-page fade | LCP 4.5 s → 1.0 s. The fade made the browser skip the real LCP element |
+| Scroll reveals as server markup + CSS + one observer | TBT 800 ms → about 200 ms on the homepage |
+| Three image sizes with `srcset` | Homepage transfer 1246 KB → 663 KB on mobile |
+| `content-visibility: auto` below the first section | Less layout and paint work at load; fewer lazy images fetched |
+| Catalogue no longer remounts when URL filters sync | `/sortiment/` mobile LCP 4.8 s → 1.0 s |
+| Header search and its index load on first use | 134 KB not fetched on a normal visit |
+
+First mobile homepage measurement of this release, before these changes: performance 57, LCP 7.3 s, TBT 800 ms.
+
+## Page weight (mobile homepage, transferred)
+
+About 663 KB: images roughly 390 KB, JavaScript 240 KB, fonts 58 KB, HTML 40 KB, CSS 17 KB.
+
+## Remaining opportunities
+
+1. **JavaScript on the homepage.** The header, hero parallax, carousel and delivery checker all hydrate at
+   load. Deferring the carousel until it nears the viewport would cut main-thread time further.
+2. **RSC payload.** The catalogue page ships 274 summaries twice (HTML and hydration data), about 357 KB
+   uncompressed. Server-side filtering would remove it at the cost of a dynamic route.
+3. **Photos.** Several source photos are low resolution; better sources would also compress better.
+4. **After launch.** Enable Cloudflare compression (Brotli) and HTTP/3, check Core Web Vitals in Search
+   Console after four weeks, and re-run this matrix against the deployed staging URL before go-live.

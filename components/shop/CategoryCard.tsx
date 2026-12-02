@@ -6,8 +6,8 @@ import { ProductPhoto } from "@/components/visual/ProductPhoto";
 import { cn } from "@/lib/format";
 
 /** Art-direktierte Kategorie-Kachel. Zeigt ausschließlich echte Produktfotos; ohne Foto eine typografische Fläche. */
-export function CategoryCard({ category, className, size = "md", index }: { category: Category; className?: string; size?: "md" | "lg" | "wide"; index?: number }) {
-  const items = pickArticles(category.heroArticles, { withImage: true }).slice(0, size === "lg" ? 4 : 3);
+export function CategoryCard({ category, className, size = "md", index }: { category: Category; className?: string; size?: "sm" | "md" | "lg"; index?: number }) {
+  const items = pickArticles(category.heroArticles, { withImage: true }).slice(0, size === "lg" ? 4 : size === "sm" ? 2 : 3);
   const count = catalogue.inCategory(category.slug).length;
   const mid = (items.length - 1) / 2;
 
@@ -26,7 +26,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
           </span>
         </div>
         <div className="mt-auto max-w-[62%]">
-          <h3 className={cn("font-semibold tracking-[-0.03em]", size === "lg" ? "text-[2.2rem] leading-[1] sm:text-[2.8rem]" : "text-[1.7rem] leading-[1.02] sm:text-[1.9rem]")}>
+          <h3 className={cn("font-semibold tracking-[-0.03em]", size === "lg" ? "text-[2.2rem] leading-[1] sm:text-[2.8rem]" : size === "sm" ? "text-[1.45rem] leading-[1.05] xl:text-[1.6rem]" : "text-[1.7rem] leading-[1.02] sm:text-[1.9rem]")}>
             {category.name}
           </h3>
           <p className="mt-2 font-serif text-[1.1rem] italic opacity-75">{category.short}</p>
@@ -34,7 +34,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
         </div>
       </div>
       {items.length > 0 ? (
-        <div aria-hidden className="pointer-events-none absolute bottom-[6%] right-5 flex h-[80%] items-end sm:right-7">
+        <div aria-hidden className={cn("pointer-events-none absolute bottom-[6%] flex items-end", size === "sm" ? "right-4 h-[58%]" : "right-5 h-[80%] sm:right-7")}>
           {items.map((p, i) => {
             const offset = i - mid;
             return (

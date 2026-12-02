@@ -78,7 +78,7 @@ export function CategorySection() {
       <Stagger className="container-x mt-14 hidden auto-rows-[280px] grid-cols-12 gap-4 lg:grid" gap={0.06}>
         {ordered.map((c, i) => (
           <StaggerItem key={c.slug} className={layout[c.slug]}>
-            <CategoryCard category={c} index={i} size={c.slug === "bier" ? "lg" : "md"} className="h-full" />
+            <CategoryCard category={c} index={i} size={c.slug === "bier" ? "lg" : layout[c.slug].includes("col-span-3") ? "sm" : "md"} className="h-full" />
           </StaggerItem>
         ))}
       </Stagger>

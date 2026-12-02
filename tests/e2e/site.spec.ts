@@ -119,3 +119,14 @@ test("alle internen Links der Hauptseiten sind erreichbar", async ({ page, reque
   for (const href of seen) { const r = await request.get(href); if (r.status() !== 200) broken.push(`${r.status()} ${href}`); }
   expect(broken).toEqual([]);
 });
+
+test("URL-Parameter werden nicht als HTML ausgeführt", async ({ page }) => {
+  let dialog = false;
+  page.on("dialog", (d) => { dialog = true; void d.dismiss(); });
+  const payload = `"><img src=x onerror=alert(1)><script>alert(2)</script>`;
+  await page.goto(`/sortiment/?q=${encodeURIComponent(payload)}&kategorie=${encodeURIComponent(payload)}&marke=${encodeURIComponent(payload)}&sort=${encodeURIComponent(payload)}`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("searchbox")).toHaveValue(payload.slice(0, 80));
+  await expect(page.locator("main img[src='x']")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Kein Treffer/ })).toBeVisible();
+  expect(dialog).toBe(false);
+});
