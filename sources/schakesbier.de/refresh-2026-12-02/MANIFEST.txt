@@ -1,0 +1,14 @@
+Refresh of official schakesbier.de source documents (read-only re-fetch with curl)
+Fetch date (UTC): 2026-12-02T21:03:12Z
+Note: HTML sha256 differs from the 15:12Z archive only because of a per-request cache-busting timestamp (logstate ...&t=...); visible text is identical.
+
+file	source_url	http_status	size_bytes	sha256
+index.html	https://www.schakesbier.de/	200	18854	a86289b0da7ecafd639787901447f3f4a019ee843c7828d1eef705ac9a0aecc2
+sortiment.html	https://www.schakesbier.de/sortiment/	200	25883	3d3398f5ae670495a0d7cfdffe842a8117d366a93ebbf79d215d0da65d6b664d
+unser-service.html	https://www.schakesbier.de/unser-service/	200	21328	fa6bfdbcc09811121606e87426f482026ce8b58062f3bb72bf81611cfa4e5e55
+kontakt-impressum.html	https://www.schakesbier.de/kontakt-impressum/	200	26922	9d0f29833cc7a5d580c8b6a4bb5cca257b70f89a7fe4dc2df549a31b85d6e6a4
+oeffnungszeiten.html	https://www.schakesbier.de/kontakt-impressum/%C3%B6ffnungszeiten/	200	21707	54039d25e52ed7a1a4aff89f0c38346723eab1b5e9df468f285bd2d78ac59411
+impressum-datenschutzhinweis.html	https://www.schakesbier.de/kontakt-impressum/impressum-datenschutzhinweis/	200	33701	02dabbdb1a0934745c5dd4d5b0cee8ff267a241ededb26a328d8f91d60478804
+impressum.html	https://www.schakesbier.de/kontakt-impressum/impressum-datenschutzhinweis/impressum/	200	23780	9bb35ec5a705fe26205cad7ed51d5d117a47c23d15b52e05d4fb975d83314bd7
+sitemap.xml	https://www.schakesbier.de/sitemap.xml	200	1326	b8b9120e7d75a6291dba8f9262c35e4c42ce8d9d8a4a5eb3a7bb1df389c18f65
+Preisliste-0326.pdf	https://www.schakesbier.de/app/download/12755728/Preisliste+0326.pdf	200	369360	11c201aec1fa2607b677ac8c23d1e8bd4e686b642b17a2b74783ad32eea79c0d
