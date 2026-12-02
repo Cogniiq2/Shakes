@@ -3,13 +3,18 @@
  * Quelle: Preisliste gültig ab 01.03.2026 und schakesbier.de (archiviert unter sources/).
  * Offene Punkte: docs/CLIENT-CONFIRMATION-REQUIRED.md
  */
+import { absoluteUrl, isProduction, siteOrigin } from "./config";
+
+export { absoluteUrl, isProduction };
+
 export const site = {
   name: "Schake's Bier",
   legalName: "Schake's Bier Getränkehandel e.K.",
   descriptor: "Getränkeheimdienst Bayreuth",
   claim: "Regional geliefert. Persönlich betreut.",
   owner: "Achim Schake",
-  url: "https://www.schakesbier.de",
+  /** Öffentlicher Origin – ausschließlich aus lib/config.ts (NEXT_PUBLIC_SITE_URL) */
+  url: siteOrigin,
   address: { street: "Teichweg 14", postalCode: "95448", city: "Bayreuth", region: "Bayern", country: "DE" },
   geo: { lat: 49.9339, lng: 11.5906 },
   phone: { display: "0921 800 254 32", href: "tel:+4992180025432", international: "+49 921 80025432" },
@@ -79,11 +84,9 @@ export function checkPostcode(input: string): PostcodeResult {
 
 export const mainNav = [
   { href: "/sortiment", label: "Sortiment" },
+  { href: "/auswahl", label: "Auswahl" },
   { href: "/privatkunden", label: "Privatkunden" },
   { href: "/firmen-gastronomie", label: "Firmen & Gastronomie" },
   { href: "/liefergebiet", label: "Liefergebiet" },
   { href: "/ueber-uns", label: "Über uns" },
 ] as const;
-
-/** Nur das freigegebene Produktivsystem darf indexiert werden (siehe docs/SEO-MIGRATION.md) */
-export const isProduction = process.env.NEXT_PUBLIC_SITE_ENV === "production";

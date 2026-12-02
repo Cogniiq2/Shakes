@@ -14,7 +14,7 @@ const description = "Schake's Bier liefert Mineralwasser, regionale Biere, Limon
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Schake's Bier | Getränkelieferdienst in Bayreuth",
+    default: "Getränkelieferdienst Bayreuth | Schake's Bier",
     template: "%s | Schake's Bier Bayreuth",
   },
   description,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Schake's Bier",
-    title: "Schake's Bier | Getränkelieferdienst in Bayreuth",
+    title: "Getränkelieferdienst Bayreuth | Schake's Bier",
     description,
     url: "/",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Schake's Bier – Getränkeheimdienst Bayreuth" }],
@@ -72,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
         <JsonLd data={jsonLd} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: "de-DE", publisher: { "@id": `${site.url}/#business` } }} />
         <Providers>
           <main id="main" className="min-h-[60vh]">
             {children}
