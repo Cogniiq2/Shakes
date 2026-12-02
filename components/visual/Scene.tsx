@@ -1,4 +1,4 @@
-import { getProduct, type Product } from "@/data/products";
+import { pickArticles } from "@/lib/catalogue";
 import { ProductPhoto } from "./ProductPhoto";
 import { cn } from "@/lib/format";
 
@@ -11,19 +11,19 @@ import { cn } from "@/lib/format";
 
 type SceneKind = "home" | "office" | "gastro" | "warehouse";
 
-const SCENES: Record<SceneKind, { bg: string; light: string; surface: string; dark?: boolean; slugs: string[]; max: number }> = {
+const SCENES: Record<SceneKind, { bg: string; light: string; surface: string; dark?: boolean; articles: string[]; max: number }> = {
   home: {
     bg: "#EDE5D6",
     light: "radial-gradient(60% 55% at 75% 18%, rgba(255,247,230,0.95), transparent 70%)",
     surface: "#DCCFB8",
-    slugs: ["adelholzener-classic", "plose-naturale", "bayreuther-hell", "kulmbacher-lager-hell", "bionade-holunder", "spezi-original"],
+    articles: ["1013", "1131", "5425", "5632", "3193", "3291"],
     max: 3,
   },
   office: {
     bg: "#DEE4E1",
     light: "radial-gradient(70% 60% at 20% 8%, rgba(255,255,255,0.95), transparent 70%)",
     surface: "#C9D1CD",
-    slugs: ["adelholzener-naturell", "adelholzener-sanft", "adelholzener-apfelschorle", "coca-cola-zero", "plose-naturale"],
+    articles: ["1015", "1014", "4023", "9935", "1131"],
     max: 3,
   },
   gastro: {
@@ -31,24 +31,21 @@ const SCENES: Record<SceneKind, { bg: string; light: string; surface: string; da
     light: "radial-gradient(55% 50% at 50% 28%, rgba(200,138,56,0.42), transparent 70%)",
     surface: "#0D1F1A",
     dark: true,
-    slugs: ["augustiner-hell", "maisels-weisse-original", "bayreuther-hell", "kulmbacher-lager-hell", "fritz-kola"],
+    articles: ["5411", "5661", "5425", "5632", "3421"],
     max: 4,
   },
   warehouse: {
     bg: "#E7E1D6",
     light: "radial-gradient(60% 50% at 30% 8%, rgba(255,250,240,0.9), transparent 70%)",
     surface: "#D1C8B8",
-    slugs: ["bayreuther-hell", "kulmbacher-lager-hell", "maisels-weisse-original", "augustiner-hell", "fritz-kola", "spezi-original", "plose-naturale", "adelholzener-classic"],
+    articles: ["5425", "5632", "5661", "5411", "3421", "3291", "1131", "1013"],
     max: 5,
   },
 };
 
 export function Scene({ kind, className }: { kind: SceneKind; className?: string }) {
   const s = SCENES[kind];
-  const items = s.slugs
-    .map((slug) => getProduct(slug))
-    .filter((p): p is Product => Boolean(p?.image))
-    .slice(0, s.max);
+  const items = pickArticles(s.articles, { withImage: true }).slice(0, s.max);
   const n = items.length;
   const mid = (n - 1) / 2;
 
@@ -71,11 +68,11 @@ export function Scene({ kind, className }: { kind: SceneKind; className?: string
         const x = n === 1 ? 50 : 50 + offset * (70 / Math.max(n - 1, 1));
         return (
           <div
-            key={p.slug}
+            key={p.id}
             className="absolute bottom-[17%] -translate-x-1/2"
             style={{ left: `${x}%`, height: `${70 * (p.heightCm / 31)}%`, zIndex: 10 - Math.round(Math.abs(offset) * 2) }}
           >
-            <ProductPhoto product={p} size="sm" dark={s.dark} />
+            <ProductPhoto product={p} size="sm" decorative dark={s.dark} />
           </div>
         );
       })}

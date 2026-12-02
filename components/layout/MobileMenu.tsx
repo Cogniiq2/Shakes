@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Phone, Search, User } from "lucide-react";
+import { ArrowUpRight, Phone, Search } from "lucide-react";
 import { useEffect } from "react";
-import { useCart } from "@/components/cart/CartProvider";
+import { useUI } from "./UIProvider";
 import { mainNav, site } from "@/lib/site";
 import { EASE } from "@/components/ui/Reveal";
 
 const items = [...mainNav, { href: "/kontakt", label: "Kontakt" }];
 
 export function MobileMenu() {
-  const { menuOpen, setMenuOpen, setSearchOpen } = useCart();
+  const { menuOpen, setMenuOpen, setSearchOpen } = useUI();
 
   useEffect(() => {
     document.documentElement.style.overflow = menuOpen ? "hidden" : "";
@@ -68,7 +68,7 @@ export function MobileMenu() {
                 onClick={() => setMenuOpen(false)}
                 className="flex h-14 w-full items-center justify-center rounded-[12px] bg-amber text-[0.85rem] font-bold uppercase tracking-[0.12em] text-ink transition-transform active:scale-[0.98]"
               >
-                Jetzt bestellen
+                Sortiment entdecken
               </Link>
               <a
                 href={site.phone.href}
@@ -95,9 +95,6 @@ export function MobileMenu() {
                   >
                     <Search className="size-[18px]" strokeWidth={1.8} />
                   </button>
-                  <Link href="/konto" onClick={() => setMenuOpen(false)} aria-label="Kundenkonto" className="grid size-11 place-items-center rounded-full border border-ivory/15 text-ivory active:bg-ivory/10">
-                    <User className="size-[18px]" strokeWidth={1.8} />
-                  </Link>
                 </div>
               </div>
             </motion.div>

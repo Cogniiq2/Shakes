@@ -1,54 +1,74 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/sections/LegalLayout";
-import { site } from "@/lib/site";
+import { isProduction, mailto, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
-  alternates: { canonical: "/datenschutz" },
+  description: "Datenschutzhinweise für die Website von Schake's Bier: keine Cookies, kein Tracking, keine Formularübertragung.",
+  alternates: { canonical: "/datenschutz/" },
 };
 
 /**
- * ENTWURF – nicht anwaltlich geprüft.
- * Vor Veröffentlichung durch die bestehende, rechtlich geprüfte Datenschutzerklärung
- * von Schake's Bier ersetzen bzw. durch eine Fachperson prüfen lassen.
+ * Beschreibt die tatsächliche technische Architektur der Website (Phase 1).
+ * Kein Ersatz für eine rechtliche Prüfung – siehe docs/CLIENT-CONFIRMATION-REQUIRED.md.
  */
 export default function DatenschutzPage() {
   return (
     <LegalLayout
       eyebrow="Rechtliches"
       title="Datenschutz"
-      note={<>Entwurf für die Vorschauversion. Dieser Text ist nicht rechtlich geprüft und wird vor der Veröffentlichung durch die geprüfte Datenschutzerklärung von Schake&rsquo;s Bier ersetzt.</>}
+      note={
+        isProduction ? undefined : (
+          <>
+            <strong>Nur in der Vorschau sichtbar:</strong> Dieser Text beschreibt die Technik der Website zutreffend, ist aber nicht rechtlich geprüft. Vor Veröffentlichung sind der Hosting-Anbieter samt Auftragsverarbeitungsvertrag zu bestätigen und der Text durch eine Fachperson freizugeben.
+          </>
+        )
+      }
     >
       <h2>1. Verantwortlicher</h2>
       <address>
         <p>
-          {site.name}, {site.owner}
+          {site.legalName}, Inhaber {site.owner}
           <br />
           {site.address.street}, {site.address.postalCode} {site.address.city}
           <br />
-          Telefon: <a href={site.phone.href}>{site.phone.display}</a> · E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          Telefon: <a href={site.phone.href}>{site.phone.display}</a> · E-Mail: <a href={mailto("Datenschutz")}>{site.email}</a>
         </p>
       </address>
 
-      <h2>2. Allgemeines</h2>
-      <p>Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung dieser Website, zur Bearbeitung Ihrer Anfragen und zur Abwicklung von Bestellungen erforderlich ist.</p>
+      <h2>2. Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Diese Website setzt keine Cookies und nutzt keine Analyse-, Werbe- oder Tracking-Dienste.</li>
+        <li>Es gibt kein Kundenkonto, keinen Warenkorb und keine Online-Bestellung.</li>
+        <li>Die Website überträgt keine Formulareingaben an uns. Suche, Filter und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
+        <li>Schriften, Bilder und die Preisliste werden von derselben Domain geladen, nicht von Drittanbietern.</li>
+      </ul>
 
-      <h2>3. Kontakt- und Anfrageformulare</h2>
-      <p>Wenn Sie uns über ein Formular, per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse, Telefonnummer, Nachricht), um Ihre Anfrage zu beantworten. In der aktuellen Vorschauversion werden Formulardaten nicht übertragen oder gespeichert.</p>
+      <h2>3. Aufruf der Website (Hosting und Server-Logfiles)</h2>
+      <p>
+        Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge sowie Angaben zu Browser und Betriebssystem. Das ist erforderlich, um die Website auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website.
+      </p>
+      <p>Die Website wird über das Netzwerk von Cloudflare ausgeliefert. Dabei können Daten auch auf Servern außerhalb der Europäischen Union verarbeitet werden. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung einschließlich der EU-Standardvertragsklauseln.</p>
 
-      <h2>4. Bestellungen</h2>
-      <p>Für die Abwicklung einer Bestellung benötigen wir Liefer- und Kontaktdaten. Diese verwenden wir zur Lieferung, zur Terminabstimmung und zur Abrechnung.</p>
+      <h2>4. Kontakt per Telefon oder E-Mail</h2>
+      <p>
+        Wenn Sie uns anrufen oder eine E-Mail schreiben, verarbeiten wir Ihre Angaben (zum Beispiel Name, Telefonnummer, Adresse, Inhalt der Nachricht), um Ihre Anfrage zu beantworten oder Ihre Bestellung auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um eine Bestellung oder deren Vorbereitung geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir speichern diese Daten nur so lange, wie es für die Bearbeitung und aufgrund gesetzlicher Aufbewahrungspflichten erforderlich ist.
+      </p>
+      <p>Der E-Mail-Assistent auf dieser Website erstellt lediglich einen Entwurf in Ihrem eigenen E-Mail-Programm. Ihre Eingaben werden dabei nicht an unseren Server übertragen. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Nachricht.</p>
 
       <h2>5. Speicherung im Browser</h2>
-      <p>Der Inhalt Ihres Warenkorbs wird lokal in Ihrem Browser (Local Storage) gespeichert, damit er beim nächsten Besuch erhalten bleibt. Diese Daten werden nicht an uns übertragen und können jederzeit über die Browsereinstellungen gelöscht werden.</p>
+      <p>Die Website speichert keine Informationen in Ihrem Browser (keine Cookies, kein Local Storage). Eine Einwilligung nach § 25 TDDDG ist deshalb nicht erforderlich.</p>
 
-      <h2>6. Hosting und Server-Logfiles</h2>
-      <p>Angaben zum Hosting-Anbieter und zu technisch notwendigen Server-Logfiles werden mit der Veröffentlichung ergänzt.</p>
+      <h2>6. Externe Links</h2>
+      <p>Links zu Instagram und Google Maps sind einfache Verweise. Daten werden erst an diese Anbieter übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise des jeweiligen Anbieters.</p>
 
       <h2>7. Ihre Rechte</h2>
-      <p>Sie haben im Rahmen der gesetzlichen Vorgaben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Zudem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zu widersprechen (Art. 15 bis 21 DSGVO).</p>
       <p>
-        Für Anliegen zum Datenschutz erreichen Sie uns unter <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für Unternehmen in Bayern ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA) in Ansbach zuständig.
+      </p>
+      <p>
+        Für Anliegen zum Datenschutz erreichen Sie uns unter <a href={mailto("Datenschutz")}>{site.email}</a>.
       </p>
     </LegalLayout>
   );

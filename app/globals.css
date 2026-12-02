@@ -309,3 +309,28 @@
     overflow-wrap: break-word;
   }
 }
+
+/* Hero-Einblendung rein per CSS: Inhalt ist ohne JavaScript sichtbar, LCP wartet nicht auf Hydration */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes hero-line {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.8s var(--ease-premium) backwards;
+}
+.hero-line {
+  animation: hero-line 0.95s var(--ease-premium) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-line {
+    animation: none;
+  }
+}

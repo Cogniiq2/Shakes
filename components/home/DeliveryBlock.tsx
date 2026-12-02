@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DeliveryMap } from "@/components/sections/DeliveryMap";
+import { DeliveryMap, MapLegend } from "@/components/sections/DeliveryMap";
 import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,13 +16,11 @@ export function DeliveryBlock({ showLink = true, headingLevel = "h2" }: { showLi
   return (
     <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <Reveal className="order-2 min-w-0 lg:order-1 lg:col-span-6">
-        <div className="relative overflow-hidden rounded-[20px] border border-line bg-paper p-4 sm:p-8">
-          <DeliveryMap highlight={hl} />
-          <div className="pointer-events-none absolute left-5 top-5 flex flex-col gap-2 text-[0.72rem] font-semibold sm:left-8 sm:top-8">
-            <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-bottle" /> Regelmäßig Mo–Fr</span>
-            <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full border-[1.5px] border-bottle bg-paper" /> Alle vier Wochen mittwochs</span>
-          </div>
-        </div>
+        <figure className="rounded-[14px] border border-line bg-paper p-4 sm:p-7">
+          <MapLegend className="mb-3" />
+          <DeliveryMap highlight={hl} className="mx-auto max-h-[560px] max-w-[440px]" />
+          <figcaption className="mt-3 text-[0.74rem] leading-relaxed text-muted">Maßstäbliche Lage der Orte. Umkreise und Tour sind schematisch und keine Gebietsgrenzen.</figcaption>
+        </figure>
       </Reveal>
       <div className="order-1 min-w-0 lg:order-2 lg:col-span-6">
         <Reveal>
@@ -34,7 +32,7 @@ export function DeliveryBlock({ showLink = true, headingLevel = "h2" }: { showLi
           </H>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="lede mt-6 max-w-[34rem] text-muted">Regelmäßige Lieferung in Bayreuth, Bindlach und Heinersreuth. Weitere Orte werden zu ausgewählten Liefertagen angefahren.</p>
+          <p className="lede mt-6 max-w-[34rem] text-muted">Montag bis Freitag in Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir alle vier Wochen mittwochs an.</p>
         </Reveal>
         <Reveal delay={0.16} className="mt-9">
           <ul className="flex flex-wrap gap-x-7 gap-y-1">

@@ -1,5 +1,6 @@
 import type React from "react";
-import type { Product } from "@/data/products";
+import type { VariantSummary } from "@/lib/catalogue/types";
+import { formatLitres } from "@/lib/catalogue/format";
 import { cn } from "@/lib/format";
 
 /**
@@ -16,8 +17,11 @@ export function ProductPhoto({
   className,
   style,
   imgClassName,
+  decorative,
 }: {
-  product: Product;
+  product: Pick<VariantSummary, "image" | "name" | "volumeMl">;
+  /** Dekorative Verwendung (Komposition) → leerer Alt-Text */
+  decorative?: boolean;
   size?: "sm" | "lg";
   reflection?: boolean;
   shadow?: boolean;
@@ -28,9 +32,9 @@ export function ProductPhoto({
   imgClassName?: string;
 }) {
   if (!product.image) return null;
-  const src = size === "sm" && product.imageSm ? product.imageSm : product.image;
+  const src = size === "sm" ? product.image.sm : product.image.src;
   return (
-    <div className={cn("relative h-full", className)} style={{ aspectRatio: String(product.imageAspect), ...style }}>
+    <div className={cn("relative h-full", className)} style={{ aspectRatio: String(product.image.aspect), ...style }}>
       {shadow && (
         <span
           aria-hidden
@@ -59,7 +63,7 @@ export function ProductPhoto({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
-        alt={`${product.name}, ${product.bottleVolume.toLocaleString("de-DE")} L`}
+        alt={decorative ? "" : `${product.name}, ${formatLitres(product.volumeMl)} – Produktfoto`}
         draggable={false}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}

@@ -1,83 +1,102 @@
-import type { CategorySlug } from "@/data/categories";
-import { products, type Product } from "@/data/products";
-import { formatPack } from "@/lib/format";
+import type { CategorySlug, VariantSummary } from "@/lib/catalogue/types";
+import { haystack, matches, normalize } from "@/lib/catalogue/search";
+import { isAlcoholic, unitPriceCents } from "@/lib/catalogue/format";
 
-export type SortKey = "empfohlen" | "name" | "preis-auf" | "preis-ab";
-export type PriceBand = "bis-15" | "15-25" | "ab-25";
+export type SortKey = "empfohlen" | "name" | "preis-auf" | "preis-ab" | "literpreis";
 
 export interface Filters {
   q: string;
   category: CategorySlug | "alle";
+  sub: string;
   brands: string[];
-  packs: string[];
-  material: Array<"Glas" | "PET">;
-  returnType: Array<"Mehrweg" | "Einweg">;
+  sizes: number[];
+  material: Array<"glas" | "pet">;
+  returnType: Array<"mehrweg" | "einweg">;
   alcoholFree: boolean;
-  price: PriceBand[];
   sort: SortKey;
 }
 
-export const defaultFilters: Filters = {
-  q: "",
-  category: "alle",
-  brands: [],
-  packs: [],
-  material: [],
-  returnType: [],
-  alcoholFree: false,
-  price: [],
-  sort: "empfohlen",
-};
+export const defaultFilters: Filters = { q: "", category: "alle", sub: "", brands: [], sizes: [], material: [], returnType: [], alcoholFree: false, sort: "empfohlen" };
 
 export const sortOptions: Array<{ value: SortKey; label: string }> = [
   { value: "empfohlen", label: "Empfohlen" },
-  { value: "name", label: "Name" },
+  { value: "name", label: "Name A–Z" },
   { value: "preis-auf", label: "Preis aufsteigend" },
   { value: "preis-ab", label: "Preis absteigend" },
+  { value: "literpreis", label: "Literpreis aufsteigend" },
 ];
 
-export const priceBands: Array<{ value: PriceBand; label: string; test: (p: number) => boolean }> = [
-  { value: "bis-15", label: "bis 15 €", test: (p) => p < 15 },
-  { value: "15-25", label: "15 – 25 €", test: (p) => p >= 15 && p <= 25 },
-  { value: "ab-25", label: "über 25 €", test: (p) => p > 25 },
-];
+export interface Indexed extends VariantSummary {
+  _hay: string;
+  _rank: number;
+}
+export const indexItems = (items: VariantSummary[]): Indexed[] => items.map((v, i) => ({ ...v, _hay: haystack(v), _rank: i }));
 
-export const packLabel = (p: Product) => formatPack(p.packQuantity, p.bottleVolume);
-export const allPacks = Array.from(new Set(products.map(packLabel)));
+type Skip = "brands" | "sizes" | "material" | "returnType" | null;
 
-export function applyFilters(list: Product[], f: Filters): Product[] {
-  const q = f.q.trim().toLowerCase();
-  const terms = q ? q.split(/\s+/) : [];
-  const out = list.filter((p) => {
+/** Filtert die Liste; `skip` lässt eine Facette aus (für Treffer-Zähler je Facette). */
+export function applyFilters(list: Indexed[], f: Filters, skip: Skip = null): Indexed[] {
+  const q = normalize(f.q);
+  const numeric = /^\d+$/.test(q);
+  return list.filter((p) => {
     if (f.category !== "alle" && p.category !== f.category) return false;
-    if (terms.length) {
-      const hay = `${p.name} ${p.brand} ${p.variety} ${p.origin ?? ""} ${p.category}`.toLowerCase();
-      if (!terms.every((t) => hay.includes(t))) return false;
+    if (f.sub && p.subcategory !== f.sub) return false;
+    if (q) {
+      if (numeric ? !p.articleNumber.startsWith(q) : !matches(p._hay, f.q)) return false;
     }
-    if (f.brands.length && !f.brands.includes(p.brand)) return false;
-    if (f.packs.length && !f.packs.includes(packLabel(p))) return false;
-    if (f.material.length && !f.material.includes(p.packageType)) return false;
-    if (f.returnType.length && !f.returnType.includes(p.returnType)) return false;
-    if (f.alcoholFree && p.alcoholic) return false;
-    if (f.price.length) {
-      if (p.price === null) return false;
-      if (!priceBands.filter((b) => f.price.includes(b.value)).some((b) => b.test(p.price!))) return false;
-    }
+    if (skip !== "brands" && f.brands.length && !f.brands.includes(p.brand)) return false;
+    if (skip !== "sizes" && f.sizes.length && !f.sizes.includes(p.volumeMl)) return false;
+    if (skip !== "material" && f.material.length && !f.material.includes(p.material)) return false;
+    if (skip !== "returnType" && f.returnType.length && !(p.returnType && f.returnType.includes(p.returnType))) return false;
+    if (f.alcoholFree && isAlcoholic(p)) return false;
     return true;
   });
-  const priceOr = (p: Product, fallback: number) => (p.price === null ? fallback : p.price);
-  switch (f.sort) {
-    case "name":
-      return out.sort((a, b) => a.name.localeCompare(b.name, "de"));
-    case "preis-auf":
-      return out.sort((a, b) => priceOr(a, Infinity) - priceOr(b, Infinity));
-    case "preis-ab":
-      return out.sort((a, b) => priceOr(b, -Infinity) - priceOr(a, -Infinity));
+}
+
+export function sortItems(list: Indexed[], sort: SortKey, q: string): Indexed[] {
+  const out = [...list];
+  const nq = normalize(q);
+  switch (sort) {
+    case "name": return out.sort((a, b) => a.name.localeCompare(b.name, "de") || a.volumeMl - b.volumeMl);
+    case "preis-auf": return out.sort((a, b) => a.priceCents - b.priceCents);
+    case "preis-ab": return out.sort((a, b) => b.priceCents - a.priceCents);
+    case "literpreis": return out.sort((a, b) => unitPriceCents(a) - unitPriceCents(b));
     default:
-      return out.sort((a, b) => Number(!!b.image) - Number(!!a.image) || Number(b.featured) - Number(a.featured) || a.rank - b.rank);
+      // Exakte Artikelnummer zuerst, dann Produkte mit Foto, sonst Reihenfolge der Preisliste
+      return out.sort((a, b) => Number(b.articleNumber === nq) - Number(a.articleNumber === nq) || Number(!!b.image) - Number(!!a.image) || a._rank - b._rank);
   }
 }
 
-export function activeFilterCount(f: Filters): number {
-  return f.brands.length + f.packs.length + f.material.length + f.returnType.length + f.price.length + (f.alcoholFree ? 1 : 0);
+export const activeFilterCount = (f: Filters) => f.brands.length + f.sizes.length + f.material.length + f.returnType.length + (f.alcoholFree ? 1 : 0);
+
+/* ——— URL ↔ Filter (teilbare Zustände) ——— */
+export function filtersFromParams(sp: URLSearchParams, valid: { categories: string[]; brands: string[] }): Filters {
+  const list = (k: string) => (sp.get(k) ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const cat = sp.get("kategorie") ?? "";
+  const sort = sp.get("sort") as SortKey | null;
+  return {
+    q: (sp.get("q") ?? "").slice(0, 80),
+    category: valid.categories.includes(cat) ? (cat as CategorySlug) : "alle",
+    sub: (sp.get("sub") ?? "").replace(/[^a-z-]/g, ""),
+    brands: list("marke").filter((b) => valid.brands.includes(b)),
+    sizes: list("groesse").map(Number).filter((n) => Number.isInteger(n) && n > 0),
+    material: list("material").filter((m): m is "glas" | "pet" => m === "glas" || m === "pet"),
+    returnType: list("pfand").filter((m): m is "mehrweg" | "einweg" => m === "mehrweg" || m === "einweg"),
+    alcoholFree: sp.get("alkoholfrei") === "1",
+    sort: sort && sortOptions.some((o) => o.value === sort) ? sort : "empfohlen",
+  };
+}
+
+export function paramsFromFilters(f: Filters): string {
+  const p = new URLSearchParams();
+  if (f.category !== "alle") p.set("kategorie", f.category);
+  if (f.sub) p.set("sub", f.sub);
+  if (f.q.trim()) p.set("q", f.q.trim());
+  if (f.brands.length) p.set("marke", f.brands.join(","));
+  if (f.sizes.length) p.set("groesse", f.sizes.join(","));
+  if (f.material.length) p.set("material", f.material.join(","));
+  if (f.returnType.length) p.set("pfand", f.returnType.join(","));
+  if (f.alcoholFree) p.set("alkoholfrei", "1");
+  if (f.sort !== "empfohlen") p.set("sort", f.sort);
+  return p.toString();
 }

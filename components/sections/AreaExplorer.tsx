@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-import { DeliveryMap } from "./DeliveryMap";
+import { DeliveryMap, MapLegend } from "./DeliveryMap";
 import { DeliveryChecker } from "./DeliveryChecker";
 import { deliveryAreas } from "@/lib/site";
 import { cn } from "@/lib/format";
@@ -20,8 +20,8 @@ export function AreaExplorer() {
         <button
           type="button"
           onClick={() => setHl([a.name])}
-          onMouseEnter={() => setHl([a.name])}
-          className={cn("flex w-full items-center justify-between gap-4 border-b border-line py-4 text-left transition-colors", active && "text-bottle")}
+          aria-pressed={active}
+          className={cn("flex min-h-14 w-full items-center justify-between gap-4 border-b border-line py-4 text-left transition-colors", active && "text-bottle")}
         >
           <span className="flex items-center gap-3">
             <motion.span animate={{ scale: active ? 1.3 : 1 }} className={cn("size-2.5 rounded-full", a.tier === "regular" ? "bg-bottle" : "border-[1.5px] border-bottle", active && "bg-amber border-amber")} />
@@ -36,14 +36,16 @@ export function AreaExplorer() {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
       <div className="min-w-0 lg:col-span-6">
-        <div className="relative overflow-hidden rounded-[20px] border border-line bg-paper p-4 sm:p-8 lg:sticky lg:top-28">
-          <DeliveryMap highlight={hl} />
-        </div>
+        <figure className="rounded-[14px] border border-line bg-paper p-4 sm:p-7 lg:sticky lg:top-28">
+          <MapLegend className="mb-3" />
+          <DeliveryMap highlight={hl} className="mx-auto max-h-[600px] max-w-[460px]" />
+          <figcaption className="mt-3 text-[0.74rem] leading-relaxed text-muted">Maßstäbliche Lage der Orte. Umkreise und Tour sind schematisch und keine Gebietsgrenzen.</figcaption>
+        </figure>
       </div>
       <div className="min-w-0 lg:col-span-6">
         <DeliveryChecker onResult={setHl} />
         <div className="mt-14">
-          <p className="eyebrow text-amber-deep">Regelmäßige Belieferung · Mo–Fr</p>
+          <h2 className="eyebrow text-amber-deep">Regelmäßige Belieferung · Mo–Fr</h2>
           <ul className="mt-3">
             {regular.map((a) => (
               <Row key={a.name} a={a} />
@@ -51,7 +53,7 @@ export function AreaExplorer() {
           </ul>
         </div>
         <div className="mt-12">
-          <p className="eyebrow text-amber-deep">Zusätzliche Tour · alle vier Wochen mittwochs</p>
+          <h2 className="eyebrow text-amber-deep">Zusätzliche Tour · alle vier Wochen mittwochs</h2>
           <ul className="mt-3">
             {scheduled.map((a) => (
               <Row key={a.name} a={a} />

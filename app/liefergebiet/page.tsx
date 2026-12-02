@@ -5,28 +5,30 @@ import { AreaExplorer } from "@/components/sections/AreaExplorer";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { formatEuro } from "@/lib/format";
+import { formatCents } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Liefergebiet – Getränkelieferung in Bayreuth & Umgebung",
-  description: "Getränkelieferung in Bayreuth, Bindlach und Heinersreuth von Montag bis Freitag. Pegnitz, Zips, Schnabelwaid und Creußen alle vier Wochen mittwochs. PLZ jetzt prüfen.",
-  alternates: { canonical: "/liefergebiet" },
+  description: "Getränkelieferung in Bayreuth, Bindlach und Heinersreuth von Montag bis Freitag. Pegnitz, Zips, Schnabelwaid und Creußen alle vier Wochen mittwochs. Postleitzahl prüfen.",
+  alternates: { canonical: "/liefergebiet/" },
 };
 
 const facts = [
-  { icon: CalendarDays, t: "Montag bis Freitag", c: "Reguläre Belieferung an allen Werktagen." },
-  { icon: Clock, t: "In der Regel 1–2 Werktage", c: "Je nach Liefergebiet und Verfügbarkeit." },
-  { icon: Recycle, t: "Leergut inklusive", c: "Wir nehmen Leergut aus dem Sortiment mit." },
-  { icon: Store, t: "Abholung möglich", c: "Direkt bei uns im Teichweg 14." },
+  { icon: CalendarDays, t: "Montag bis Freitag", c: "Liefertage im regulären Liefergebiet." },
+  { icon: Clock, t: "Termin nach Absprache", c: "Den Liefertermin stimmen wir bei Ihrer Bestellung ab." },
+  { icon: Recycle, t: "Leergut-Rücknahme", c: "Wir nehmen Leergut aus unserem Sortiment zurück." },
+  { icon: Store, t: "Abholung nach Absprache", c: "Bitte vorab telefonisch abstimmen." },
 ];
 
 const faq = [
-  { q: "Wann wird geliefert?", a: "Die reguläre Belieferung erfolgt Montag bis Freitag. Je nach Liefergebiet und Verfügbarkeit erfolgt die Lieferung in der Regel innerhalb von 1–2 Werktagen." },
-  { q: "Welche Orte werden beliefert?", a: "Regelmäßig beliefern wir Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir alle vier Wochen mittwochs an." },
-  { q: "Wird Leergut mitgenommen?", a: "Leergut aus dem geführten Sortiment nehmen wir bei einer Lieferung gerne wieder mit." },
-  { q: "Kann ich nur Leergut abholen lassen?", a: `Für eine reine Leergutabholung ohne neue Lieferung wird laut aktueller Preisliste eine Gebühr von ${formatEuro(site.delivery.emptiesOnlyFee)} berechnet.` },
-  { q: "Kann ich meine Bestellung abholen?", a: "Auch Abholung ist möglich. Abholpreise können von den Lieferpreisen abweichen." },
+  { q: "Welche Orte werden beliefert?", a: "Von Montag bis Freitag Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir laut aktueller Preisliste alle vier Wochen mittwochs an." },
+  { q: "Wann wird geliefert?", a: "Liefertage sind Montag bis Freitag. Den genauen Termin und das Zeitfenster stimmen wir bei Ihrer Bestellung mit Ihnen ab." },
+  { q: "Gibt es eine Mindestmenge oder Liefergebühr?", a: "Mindestmenge und Lieferkonditionen nennen wir Ihnen bei der Bestellung, passend zu Ihrem Lieferort." },
+  { q: "Mein Ort ist nicht dabei. Was nun?", a: "Rufen Sie uns an. Wir sagen Ihnen, ob eine Lieferung zu Ihnen möglich ist." },
+  { q: "Wird Leergut mitgenommen?", a: "Ja, wir nehmen sämtliches Leergut unseres Sortiments zurück." },
+  { q: "Kann ich nur Leergut abholen lassen?", a: `Für eine Leergutabholung ohne Lieferung nennt die aktuelle Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
+  { q: "Kann ich meine Bestellung selbst abholen?", a: "Abholung ist nach Absprache möglich. Bitte stimmen Sie Termin und Preise vorab telefonisch ab." },
 ];
 
 export default function LiefergebietPage() {
@@ -41,7 +43,7 @@ export default function LiefergebietPage() {
             <span className="serif-accent block text-bottle">Direkt für Sie.</span>
           </>
         }
-        lede="Die reguläre Belieferung erfolgt Montag bis Freitag. Je nach Liefergebiet und Verfügbarkeit erfolgt die Lieferung in der Regel innerhalb von 1–2 Werktagen."
+        lede="Schake's Bier liefert von Montag bis Freitag in Bayreuth, Bindlach und Heinersreuth. Vier weitere Orte südlich von Bayreuth werden alle vier Wochen mittwochs angefahren."
       />
 
       <section className="pb-24 md:pb-32">
@@ -54,8 +56,8 @@ export default function LiefergebietPage() {
         <Stagger className="container-x grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(({ icon: Icon, t, c }) => (
             <StaggerItem key={t}>
-              <Icon className="size-7 text-amber-deep" strokeWidth={1.5} />
-              <p className="mt-5 text-[1.12rem] font-semibold tracking-[-0.015em]">{t}</p>
+              <Icon className="size-7 text-amber-deep" strokeWidth={1.5} aria-hidden />
+              <h2 className="mt-5 text-[1.12rem] font-semibold tracking-[-0.015em]">{t}</h2>
               <p className="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{c}</p>
             </StaggerItem>
           ))}
@@ -72,7 +74,7 @@ export default function LiefergebietPage() {
               <h2 className="display-3 mt-5">Rund um die Lieferung.</h2>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-muted">Noch Fragen? Wir sind Mo–Do 08:00–18:00 und Fr 08:00–11:30 für Sie da.</p>
+              <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-muted">Noch Fragen? Sie erreichen uns Mo–Do 8:00–18:00 Uhr und Fr 8:00–11:30 Uhr.</p>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-8">
@@ -81,7 +83,7 @@ export default function LiefergebietPage() {
         </div>
       </section>
 
-      <ContactCTA />
+      <ContactCTA subject="Frage zum Liefergebiet" />
     </>
   );
 }

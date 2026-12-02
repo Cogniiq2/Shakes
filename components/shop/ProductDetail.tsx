@@ -1,196 +1,166 @@
-"use client";
-
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { Check, Clock, Info, Phone, Recycle, ShoppingBag } from "lucide-react";
-import { useState } from "react";
-import type { Product } from "@/data/products";
-import { unitLabel } from "@/data/products";
+import Link from "next/link";
+import { FileText, Info, Mail, Phone, Recycle, Truck } from "lucide-react";
+import type { Variant } from "@/lib/catalogue/types";
+import { ALCOHOL_LABEL, depositLabel, formatCents, formatLitres, isAlcoholic, materialLabel, packLabel, toSummary, unitLabel, unitPriceLabel } from "@/lib/catalogue";
 import { getCategory } from "@/data/categories";
-import { useCart } from "@/components/cart/CartProvider";
-import { CATEGORY_SURFACE, ProductVisual } from "@/components/visual/ProductVisual";
-import { PriceDisplay } from "./PriceDisplay";
-import { QuantitySelector } from "./QuantitySelector";
+import { ProductGallery } from "./ProductGallery";
 import { Button } from "@/components/ui/Button";
-import { EASE } from "@/components/ui/Reveal";
-import { cn, formatEuro, formatPack } from "@/lib/format";
-import { site } from "@/lib/site";
+import { cn } from "@/lib/format";
+import { mailto, site } from "@/lib/site";
 
-export function ProductDetail({ product }: { product: Product }) {
-  const { add } = useCart();
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
+export function enquiryMailto(v: Variant) {
+  return mailto(
+    `Anfrage: ${v.name} ${packLabel(v)} (Art.-Nr. ${v.articleNumber})`,
+    `Guten Tag,\n\nich interessiere mich für folgenden Artikel:\n\n${v.name}, ${packLabel(v)}\nArtikelnummer: ${v.articleNumber}\nGewünschte Menge: \n\nLieferadresse (Straße, PLZ, Ort): \nTelefon für Rückfragen: \n\nVielen Dank und freundliche Grüße\n`,
+  );
+}
+
+/** Produktseite: reine Information + direkter Kontakt. Keine Bestellfunktion in Phase 1. */
+export function ProductDetail({ product, family }: { product: Variant; family: Variant[] }) {
   const category = getCategory(product.category);
-  const unit = unitLabel(product, qty);
-
-  const onAdd = () => {
-    add(product.slug, qty, { openDrawer: true });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
-  };
-
-  const facts: Array<[string, string]> = [
-    ["Gebinde", formatPack(product.packQuantity, product.bottleVolume)],
-    ["Verpackung", `${product.packageType} ${product.returnType}`],
-    ["Kategorie", category.name],
-    ["Sorte", product.variety],
-    ...(product.origin ? ([["Herkunft", product.origin]] as Array<[string, string]>) : []),
-    ["Inhalt gesamt", `${product.totalVolume.toLocaleString("de-DE")} L`],
-    ["Pfand", product.deposit === null ? "je nach Gebinde" : product.deposit === 0 ? "ohne Pfand" : formatEuro(product.deposit)],
+  const sub = category.subcategories.find((s) => s.slug === product.subcategory);
+  const alcoholic = isAlcoholic(product);
+  const facts: Array<[string, React.ReactNode]> = [
+    ["Artikelnummer", product.articleNumber],
+    ["Gebinde", `${packLabel(product)} (${unitLabel(product)})`],
+    ["Verpackung", materialLabel(product)],
+    ["Inhalt gesamt", formatLitres(product.totalVolumeMl)],
+    ["Grundpreis", `${unitPriceLabel(product)} (ohne Pfand)`],
+    ["Pfand", product.depositCents === null ? "in der Preisliste nicht ausgewiesen" : formatCents(product.depositCents)],
+    ["Kategorie", sub && sub.name !== category.name ? `${category.name} · ${sub.name}` : category.name],
+    ...(product.regionalOrigin ? ([["Region", product.regionalOrigin]] as Array<[string, React.ReactNode]>) : []),
   ];
+  const others = family.filter((v) => v.id !== product.id);
 
   return (
     <>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-        {/* Galerie */}
-        <div className="lg:col-span-7">
+      <div className="grid gap-9 lg:grid-cols-12 lg:gap-14">
+        <div className="min-w-0 lg:col-span-7">
           <div className="lg:sticky lg:top-[96px]">
-            <Gallery product={product} />
-            {product.image && <p className="mt-3 text-[0.75rem] text-muted">Abbildung: Originalflasche des Herstellers. Geliefert wird im Kasten.</p>}
+            <ProductGallery product={toSummary(product)} />
+            <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
+              {product.image ? "Abbildung: Einzelflasche, Etikett und Ausstattung können abweichen. Verkauf im angegebenen Gebinde." : "Für diesen Artikel liegt noch kein Produktfoto vor."}
+            </p>
           </div>
         </div>
 
-        {/* Kaufbereich */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <p className="eyebrow text-amber-deep">{product.brand}</p>
-          <h1 className="mt-4 text-[2.4rem] font-semibold leading-[1] tracking-[-0.035em] sm:text-[3.2rem]">{product.name}</h1>
-          <p className="mt-3 text-[1.05rem] text-muted tabular-nums">
-            {formatPack(product.packQuantity, product.bottleVolume)} <span className="px-1.5 text-line">|</span> {product.variety}
-          </p>
+          <h1 className="mt-4 text-[2.1rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[2.9rem]">{product.name}</h1>
+          <p className="mt-3 text-[1.02rem] tabular-nums text-muted">{packLabel(product)} · {materialLabel(product)}</p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Badge>{product.packageType} {product.returnType}</Badge>
-            {product.regional && <Badge tone="amber">Regional · {product.origin}</Badge>}
-            {product.alcoholFree && <Badge>Alkoholfrei</Badge>}
-            {product.gastroOnly && <Badge tone="dark">Gastro-Gebinde · Vorbestellung</Badge>}
+          <div className="mt-5 flex flex-wrap gap-2">
+            {product.regionalOrigin && <Badge tone="amber">Aus {product.regionalOrigin}</Badge>}
+            {ALCOHOL_LABEL[product.alcohol] && <Badge>{ALCOHOL_LABEL[product.alcohol]}</Badge>}
+            {product.preorderOnly && <Badge tone="dark">Nur auf Vorbestellung</Badge>}
           </div>
 
-          <div className="mt-8 border-t border-line pt-8">
-            <PriceDisplay product={product} size="lg" />
-            <p className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-semibold text-success">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/50" />
-                <span className="relative inline-flex size-2 rounded-full bg-success" />
-              </span>
-              {product.gastroOnly ? "Auf Vorbestellung" : "Im Sortiment"}
+          <div className="mt-7 border-t border-line pt-7">
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-[2.5rem] font-semibold leading-none tracking-[-0.035em] tabular-nums">{formatCents(product.priceCents)}</span>
+              <span className="text-[0.95rem] tabular-nums text-muted">{depositLabel(product)}</span>
             </p>
+            <p className="mt-2.5 text-[0.86rem] tabular-nums text-muted">
+              {unitPriceLabel(product)} · inkl. MwSt. · je {unitLabel(product)}
+            </p>
+            <p className="mt-1 text-[0.8rem] text-muted">Preisstand: Preisliste gültig ab {site.priceList.validFromLabel}. Irrtümer und Auslistungen vorbehalten.</p>
           </div>
 
-          <div className="mt-8 flex gap-3">
-            <QuantitySelector value={qty} onChange={setQty} size="lg" label="Anzahl" />
-            <motion.button
-              type="button"
-              onClick={onAdd}
-              whileTap={{ scale: 0.97 }}
-              className={cn("relative flex h-14 flex-1 items-center justify-center gap-2.5 overflow-hidden rounded-[12px] text-base font-semibold transition-colors duration-300", added ? "bg-amber text-ink" : "bg-bottle text-ivory hover:bg-bottle-700")}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {added ? (
-                  <motion.span key="a" className="flex items-center gap-2" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }}>
-                    <Check className="size-5" strokeWidth={2.6} /> Hinzugefügt
-                  </motion.span>
-                ) : (
-                  <motion.span key="b" className="flex items-center gap-2" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }}>
-                    <ShoppingBag className="size-5" strokeWidth={1.8} /> In den Warenkorb
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          </div>
-          <p className="mt-3 text-[0.82rem] text-muted tabular-nums">
-            {qty} {unit}
-            {product.price !== null && <> · {formatEuro(product.price * qty)} zzgl. {formatEuro((product.deposit ?? 0) * qty)} Pfand</>}
-          </p>
+          {others.length > 0 && (
+            <div className="mt-7">
+              <h2 className="text-[0.82rem] font-semibold text-muted">Weitere Gebinde</h2>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                <li><span aria-current="true" className="inline-flex h-11 items-center rounded-[8px] border border-bottle bg-bottle/[0.06] px-3.5 text-[0.86rem] font-semibold tabular-nums text-bottle">{packLabel(product)}{variantHint(product, family)}</span></li>
+                {others.map((v) => (
+                  <li key={v.id}>
+                    <Link href={`/sortiment/${v.slug}`} className="inline-flex h-11 items-center rounded-[8px] border border-line px-3.5 text-[0.86rem] font-semibold tabular-nums transition-colors hover:border-ink/50">
+                      {packLabel(v)}{variantHint(v, family)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          <ul className="mt-8 space-y-3 rounded-[14px] border border-line bg-paper p-5 text-[0.9rem]">
+          <div className="mt-8 rounded-[12px] bg-bottle p-5 text-ivory sm:p-6">
+            <h2 className="text-[1.12rem] font-semibold tracking-[-0.015em]">So bestellen Sie diesen Artikel</h2>
+            <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ivory/70">
+              Bestellungen nimmt Schake&apos;s Bier telefonisch oder per E-Mail entgegen. Nennen Sie einfach die Artikelnummer <span className="font-semibold tabular-nums text-ivory">{product.articleNumber}</span>.
+            </p>
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+              <Button href={site.phone.href} variant="amber" icon={<Phone />} className="w-full tabular-nums sm:w-auto">Telefonisch bestellen</Button>
+              <Button href={enquiryMailto(product)} variant="outline-light" icon={<Mail />} className="w-full sm:w-auto">Per E-Mail anfragen</Button>
+            </div>
+            <p className="mt-4 text-[0.8rem] tabular-nums text-ivory/55">{site.phone.display} · Mo–Do 8–18 Uhr, Fr 8–11:30 Uhr</p>
+          </div>
+
+          <ul className="mt-6 space-y-3 text-[0.9rem] leading-relaxed">
             <li className="flex gap-3">
-              <Clock className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} />
-              <span>Lieferung im regulären Liefergebiet in der Regel innerhalb von 1–2 Werktagen.</span>
+              <Truck className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+              <span>Lieferung in Bayreuth und Umgebung. Liefertermin und Mengen stimmen wir bei Ihrer Bestellung mit Ihnen ab. <Link href="/liefergebiet" className="font-semibold underline underline-offset-4">Liefergebiet prüfen</Link></span>
             </li>
             <li className="flex gap-3">
-              <Recycle className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} />
-              <span>Leergut aus unserem Sortiment nehmen wir bei der Lieferung gerne wieder mit.</span>
+              <Recycle className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+              <span>Leergut aus unserem Sortiment nehmen wir zurück. Nur sortenreine Kästen, keine Mischkästen.</span>
             </li>
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} />
-              <span>
-                Fragen zum Produkt?{" "}
-                <a href={site.phone.href} className="font-semibold tabular-nums link-underline">
-                  {site.phone.display}
-                </a>
-              </span>
-            </li>
+            {product.preorderOnly && (
+              <li className="flex gap-3">
+                <Info className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+                <span>Gastro-Flaschen sind laut Preisliste nur auf Vorbestellung erhältlich.</span>
+              </li>
+            )}
           </ul>
 
-          <div className="mt-10">
-            <h2 className="text-[1.25rem] font-semibold tracking-[-0.02em]">Auf einen Blick</h2>
+          <div className="mt-9">
+            <h2 className="text-[1.2rem] font-semibold tracking-[-0.02em]">Artikeldaten</h2>
             <dl className="mt-4 divide-y divide-line border-y border-line">
               {facts.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-6 py-3.5 text-[0.93rem]">
-                  <dt className="text-muted">{k}</dt>
+                  <dt className="shrink-0 text-muted">{k}</dt>
                   <dd className="text-right font-semibold tabular-nums">{v}</dd>
                 </div>
               ))}
             </dl>
-            {product.alcoholic && (
-              <p className="mt-4 flex gap-2 text-[0.8rem] leading-relaxed text-muted">
-                <Info className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.2} />
-                Alkoholhaltige Getränke geben wir nicht an Minderjährige ab.
+            <p className="mt-4 flex gap-2 text-[0.8rem] leading-relaxed text-muted">
+              <FileText className="mt-0.5 size-3.5 shrink-0" strokeWidth={2} aria-hidden />
+              <span>
+                Quelle: <a href={site.priceList.file} className="underline underline-offset-4">Preisliste gültig ab {site.priceList.validFromLabel}</a>, Seite {product.source.page}. Bezeichnung dort: „{product.officialName}“.
+              </span>
+            </p>
+            {alcoholic && (
+              <p className="mt-3 flex gap-2 text-[0.8rem] leading-relaxed text-muted">
+                <Info className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.2} aria-hidden />
+                Kein Verkauf alkoholischer Getränke an Minderjährige.
               </p>
             )}
           </div>
         </div>
       </div>
 
-      {/* Mobile Kaufleiste */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/92 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+      {/* Mobile Kontaktleiste */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[0.82rem] font-semibold">{product.name}</p>
-            <p className="text-[0.78rem] text-muted tabular-nums">{product.price !== null ? `${formatEuro(product.price)} + Pfand` : "Preis auf Anfrage"}</p>
+            <p className="text-[0.78rem] tabular-nums text-muted">{formatCents(product.priceCents)}{product.depositCents !== null && ` + ${formatCents(product.depositCents)} Pfand`}</p>
           </div>
-          <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={onAdd} className={cn("inline-flex h-12 items-center gap-2 rounded-[10px] px-5 text-[0.92rem] font-semibold transition-colors", added ? "bg-amber text-ink" : "bg-bottle text-ivory")}>
-            {added ? <Check className="size-4" strokeWidth={2.6} /> : <ShoppingBag className="size-4" strokeWidth={1.8} />}
-            In den Warenkorb
-          </motion.button>
+          <a href={enquiryMailto(product)} aria-label="Per E-Mail anfragen" className="grid size-12 shrink-0 place-items-center rounded-[10px] border border-line text-ink"><Mail className="size-[18px]" strokeWidth={1.8} /></a>
+          <a href={site.phone.href} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[10px] bg-bottle px-4 text-[0.9rem] font-semibold text-ivory"><Phone className="size-4" strokeWidth={1.8} aria-hidden />Anrufen</a>
         </div>
       </div>
     </>
   );
 }
 
-function Badge({ children, tone }: { children: React.ReactNode; tone?: "amber" | "dark" }) {
-  return (
-    <span className={cn("inline-flex h-8 items-center rounded-[6px] px-3 text-[0.78rem] font-semibold", tone === "amber" ? "bg-amber-soft text-amber-deep" : tone === "dark" ? "bg-ink text-ivory" : "bg-stone text-ink/80")}>
-      {children}
-    </span>
-  );
+/** Unterscheidet Varianten mit gleichem Gebinde (z. B. Glas vs. PET, Gastro) */
+function variantHint(v: Variant, family: Variant[]) {
+  const same = family.filter((o) => o.quantity === v.quantity && o.volumeMl === v.volumeMl);
+  const parts: string[] = [];
+  if (family.some((o) => o.material !== v.material)) parts.push(v.material === "glas" ? "Glas" : "PET");
+  if (same.length > 1 && v.preorderOnly) parts.push("Gastro");
+  return parts.length ? ` · ${parts.join(" · ")}` : "";
 }
 
-/** Große Produktbühne – Originalfoto mit sanfter Tiefenbewegung zum Cursor */
-function Gallery({ product }: { product: Product }) {
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 90, damping: 18 });
-  const y = useSpring(my, { stiffness: 90, damping: 18 });
-  return (
-    <div
-      className="relative overflow-hidden rounded-[20px]"
-      style={{ background: CATEGORY_SURFACE[product.category] }}
-      onPointerMove={(e) => {
-        if (reduce || e.pointerType !== "mouse") return;
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set(((e.clientX - r.left) / r.width - 0.5) * 14);
-        my.set(((e.clientY - r.top) / r.height - 0.5) * 8);
-      }}
-      onPointerLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-    >
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} style={{ x, y, scale: 1.03 }}>
-        <ProductVisual product={product} variant="detail" priority className="aspect-[4/4.4] sm:aspect-[4/3.9]" />
-      </motion.div>
-    </div>
-  );
+function Badge({ children, tone }: { children: React.ReactNode; tone?: "amber" | "dark" }) {
+  return <span className={cn("inline-flex h-8 items-center rounded-[6px] px-3 text-[0.78rem] font-semibold", tone === "amber" ? "bg-amber-soft text-[#7a4f16]" : tone === "dark" ? "bg-ink text-ivory" : "bg-stone text-ink/85")}>{children}</span>;
 }

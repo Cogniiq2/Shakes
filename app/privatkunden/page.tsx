@@ -7,39 +7,40 @@ import { Parallax, Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Scene } from "@/components/visual/Scene";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { getProduct } from "@/data/products";
+import { formatCents, pickArticles, toSummary } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getränkelieferung für Privatkunden in Bayreuth",
-  description: "Mehr Getränke, weniger Schleppen: Schake's Bier liefert Mineralwasser, Bier, Softdrinks und mehr zu Ihnen nach Hause – in Bayreuth und Umgebung. Leergut nehmen wir mit.",
-  alternates: { canonical: "/privatkunden" },
+  description: "Mehr Getränke, weniger Schleppen: Schake's Bier liefert Mineralwasser, Bier, Limonaden, Säfte und Wein zu Ihnen nach Hause – in Bayreuth und Umgebung. Leergut nehmen wir zurück.",
+  alternates: { canonical: "/privatkunden/" },
 };
 
 const benefits = [
   { icon: PackageOpen, title: "Kein Kistenschleppen", copy: "Ihre Kästen kommen bis zu Ihnen – statt in den Kofferraum und die Treppe hinauf." },
-  { icon: LayoutGrid, title: "Breite Auswahl", copy: "Wasser, regionale Biere, Softdrinks, Säfte und Wein verschiedener Hersteller in einer Lieferung." },
-  { icon: Recycle, title: "Leergut direkt zurück", copy: "Leergut aus unserem Sortiment geben Sie bei der Lieferung einfach wieder mit." },
-  { icon: UserRound, title: "Persönlicher Ansprechpartner", copy: "Bei Fragen oder Sonderwünschen erreichen Sie uns direkt – ohne Hotline-Schleife." },
+  { icon: LayoutGrid, title: "Breite Auswahl", copy: "Wasser, regionale Biere, Limonaden, Säfte und Wein verschiedener Hersteller in einer Lieferung." },
+  { icon: Recycle, title: "Leergut direkt zurück", copy: "Leergut aus unserem Sortiment nehmen wir zurück." },
+  { icon: UserRound, title: "Persönlicher Ansprechpartner", copy: "Bei Fragen oder Sonderwünschen erreichen Sie uns direkt am Telefon." },
 ];
 
 const process = [
-  { t: "Getränke auswählen", c: "Stöbern Sie im Sortiment oder rufen Sie uns an – wir beraten gerne." },
-  { t: "Bestellung aufgeben", c: "Online zusammenstellen oder telefonisch zu unseren Bestellzeiten." },
-  { t: "Lieferung erhalten", c: "Montag bis Freitag, in der Regel innerhalb von 1–2 Werktagen." },
-  { t: "Leergut zurückgeben", c: "Passendes Leergut nehmen wir bei der Lieferung gleich wieder mit." },
+  { t: "Getränke auswählen", c: "Stöbern Sie im Sortiment und notieren Sie Artikel oder Artikelnummern. Wir beraten Sie auch gern am Telefon." },
+  { t: "Bestellung aufgeben", c: "Telefonisch zu unseren Bestellzeiten oder per E-Mail." },
+  { t: "Lieferung erhalten", c: "Wir liefern von Montag bis Freitag. Den Termin stimmen wir bei der Bestellung mit Ihnen ab." },
+  { t: "Leergut zurückgeben", c: "Leergut aus unserem Sortiment nehmen wir wieder mit." },
 ];
 
 const faq = [
-  { q: "Wie kann ich bestellen?", a: <>Stellen Sie Ihre Bestellung bequem online zusammen oder rufen Sie uns an: {site.phone.display} (Mo–Do 08:00–18:00, Fr 08:00–11:30).</> },
-  { q: "Wann wird geliefert?", a: "Wir liefern Montag bis Freitag. Im regulären Liefergebiet erfolgt die Lieferung in der Regel innerhalb von 1–2 Werktagen." },
-  { q: "Kann ich verschiedene Sorten in einem Kasten bestellen?", a: "Aktuell bieten wir ausschließlich sortenreine Kästen an. Sie können aber beliebig viele verschiedene Kästen kombinieren." },
-  { q: "Wie funktioniert die Leergut-Rückgabe?", a: "Leergut aus dem geführten Sortiment nehmen wir bei einer Lieferung gerne wieder mit. Die genaue Verrechnung erfolgt bei der Lieferung." },
-  { q: "Kann ich Hinweise zur Lieferung geben?", a: "Ja. Bei der Bestellung können Sie Angaben zu Etage, Aufzug oder Ablageort machen. Alles Weitere stimmen wir bei Bedarf gerne persönlich mit Ihnen ab." },
+  { q: "Wie kann ich bestellen?", a: <>Telefonisch unter {site.phone.display} (Mo–Do 8:00–18:00 Uhr, Fr 8:00–11:30 Uhr) oder per E-Mail an {site.email}. Eine Online-Bestellung gibt es derzeit nicht.</> },
+  { q: "Wann wird geliefert?", a: "Liefertage sind Montag bis Freitag. Den genauen Termin stimmen wir bei Ihrer Bestellung mit Ihnen ab." },
+  { q: "Gibt es eine Mindestbestellmenge?", a: "Mindestmenge und Lieferkonditionen nennen wir Ihnen bei der Bestellung, passend zu Ihrem Lieferort." },
+  { q: "Kann ich verschiedene Sorten in einem Kasten bestellen?", a: "Nein, wir liefern ausschließlich sortenreine Kästen. Verschiedene Kästen können Sie natürlich kombinieren." },
+  { q: "Wie funktioniert die Leergut-Rückgabe?", a: `Wir nehmen sämtliches Leergut unseres Sortiments zurück. Für eine reine Leergutabholung ohne Lieferung nennt die aktuelle Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
+  { q: "Wie bezahle ich?", a: "Laut aktueller Preisliste zahlen Sie bei Lieferung in bar, sofern nichts anderes vereinbart ist." },
 ];
 
 export default function PrivatkundenPage() {
-  const popular = ["adelholzener-naturell", "bayreuther-hell", "spezi-original", "maisels-weisse-original"].map((s) => getProduct(s)!);
+  const selection = pickArticles(["1015", "5425", "3291", "5661"], { withImage: true }).map(toSummary);
   return (
     <>
       <PageHero
@@ -51,9 +52,9 @@ export default function PrivatkundenPage() {
             <span className="serif-accent block text-bottle">Weniger Schleppen.</span>
           </>
         }
-        lede="Ob Mineralwasser für die Woche, Bier fürs Wochenende oder Getränke für die nächste Feier – Schake's Bier liefert Ihre Auswahl bequem in Bayreuth und Umgebung."
+        lede="Ob Mineralwasser für die Woche, Bier fürs Wochenende oder Getränke für die nächste Feier: Schake's Bier liefert Ihre Auswahl in Bayreuth und Umgebung."
         aside={
-          <div className="overflow-hidden rounded-[20px]">
+          <div className="overflow-hidden rounded-[14px]">
             {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Lieferung an eine Haustür in Bayreuth */}
             <Scene kind="home" className="aspect-[4/4.2]" />
           </div>
@@ -61,10 +62,10 @@ export default function PrivatkundenPage() {
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/sortiment" size="lg" arrow magnetic className="w-full sm:w-auto">
-            Getränke auswählen
+            Sortiment entdecken
           </Button>
           <Button href={site.phone.href} size="lg" variant="outline" className="w-full tabular-nums sm:w-auto">
-            {site.phone.display}
+            Telefonisch bestellen
           </Button>
         </div>
       </PageHero>
@@ -73,7 +74,7 @@ export default function PrivatkundenPage() {
         <Stagger className="container-x grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {benefits.map(({ icon: Icon, title, copy }) => (
             <StaggerItem key={title}>
-              <Icon className="size-7 text-amber-deep" strokeWidth={1.5} />
+              <Icon className="size-7 text-amber-deep" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-5 text-[1.15rem] font-semibold tracking-[-0.015em]">{title}</h2>
               <p className="mt-2 text-[0.94rem] leading-relaxed text-muted">{copy}</p>
             </StaggerItem>
@@ -86,7 +87,7 @@ export default function PrivatkundenPage() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <SectionHeading eyebrow="So einfach geht's" title={<>Ihr Getränkeeinkauf, <span className="serif-accent text-bottle">nur deutlich entspannter.</span></>} />
-              <Reveal delay={0.2} className="mt-10 hidden overflow-hidden rounded-[16px] lg:block">
+              <Reveal delay={0.2} className="mt-10 hidden overflow-hidden rounded-[12px] lg:block">
                 <Parallax range={30}>
                   <Scene kind="warehouse" className="aspect-[4/3]" />
                 </Parallax>
@@ -110,10 +111,10 @@ export default function PrivatkundenPage() {
 
       <section className="bg-stone/60 py-24 md:py-32">
         <div className="container-x">
-          <SectionHeading eyebrow="Für den Alltag" title="Oft im Kühlschrank unserer Kunden." size="3" />
-          <Stagger className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-            {popular.map((p) => (
-              <StaggerItem key={p.slug}>
+          <SectionHeading eyebrow="Für den Alltag" title="Eine Auswahl für zuhause." size="3" />
+          <Stagger as="ul" className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+            {selection.map((p) => (
+              <StaggerItem as="li" key={p.id}>
                 <ProductCard product={p} />
               </StaggerItem>
             ))}
@@ -137,7 +138,7 @@ export default function PrivatkundenPage() {
         </div>
       </section>
 
-      <ContactCTA />
+      <ContactCTA subject="Bestellung / Anfrage Privatkunde" />
     </>
   );
 }

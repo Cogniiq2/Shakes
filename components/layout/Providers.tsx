@@ -1,25 +1,24 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { MotionConfig } from "motion/react";
 import type React from "react";
-import { CartProvider } from "@/components/cart/CartProvider";
+import { UIProvider } from "./UIProvider";
 import { Header } from "./Header";
 import { MobileMenu } from "./MobileMenu";
-import { CartDrawer } from "@/components/cart/CartDrawer";
-import { SearchOverlay } from "./SearchOverlay";
-import { Toast } from "./Toast";
+
+// Die Suche wird erst beim Öffnen geladen (inkl. Katalogindex)
+const SearchOverlay = dynamic(() => import("./SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <CartProvider>
+      <UIProvider>
         <Header />
         <MobileMenu />
         {children}
-        <CartDrawer />
         <SearchOverlay />
-        <Toast />
-      </CartProvider>
+      </UIProvider>
     </MotionConfig>
   );
 }

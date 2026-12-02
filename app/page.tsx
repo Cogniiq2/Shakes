@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { ProductStory } from "@/components/story/ProductStory";
-import { AudienceSection, CategorySection, DeliverySection, FeaturedSection, IndependentSection, RatingSection, RegionalSection, ServiceSection } from "@/components/home/Sections";
+import { AboutSection, AudienceSection, CategorySection, DeliverySection, FeaturedSection, IndependentSection, RegionalSection, ServiceSection, ShowcaseSection } from "@/components/home/Sections";
 import { ContactCTA } from "@/components/sections/Shared";
+import { pickArticles, toSummary } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: { absolute: "Schake's Bier | Getränkelieferdienst in Bayreuth" },
@@ -10,18 +10,20 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  // Hero-Komposition: nur Artikel mit vorhandenem Originalfoto
+  const heroBottles = pickArticles(["1013", "5661", "5425", "1015", "3291"], { withImage: true }).map(toSummary);
   return (
     <>
-      <Hero />
+      <Hero bottles={heroBottles} />
       <ServiceSection />
       <CategorySection />
+      <ShowcaseSection />
       <RegionalSection />
-      <ProductStory />
       <FeaturedSection />
       <AudienceSection />
-      <IndependentSection />
-      <RatingSection />
       <DeliverySection />
+      <IndependentSection />
+      <AboutSection />
       <ContactCTA />
     </>
   );

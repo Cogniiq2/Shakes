@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories } from "@/data/categories";
-import { brands, getFeatured, getProduct } from "@/data/products";
+import { catalogue, pickArticles, toSummary } from "@/lib/catalogue";
 import { CategoryCard } from "@/components/shop/CategoryCard";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,15 +9,15 @@ import { Parallax, Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ArrowLink, Button } from "@/components/ui/Button";
 import { ProductPhoto } from "@/components/visual/ProductPhoto";
 import { Scene } from "@/components/visual/Scene";
-import { RatingDisplay } from "@/components/sections/Shared";
 import { DeliveryBlock } from "./DeliveryBlock";
-import { reviews } from "@/lib/site";
+import { Showcase, type ShowcaseSlide } from "./Showcase";
+import { site } from "@/lib/site";
 
 /* ——— 2 · Service ——— */
 const steps = [
-  { n: "01", title: "Auswählen", copy: "Von Mineralwasser über regionale Biere bis zu Säften, Softdrinks und Wein." },
-  { n: "02", title: "Liefern lassen", copy: "Zuverlässige Getränkelieferung in Bayreuth und ausgewählten Orten der Umgebung." },
-  { n: "03", title: "Leergut zurückgeben", copy: "Passendes Leergut aus unserem Sortiment nehmen wir bei der Lieferung bequem wieder mit." },
+  { n: "01", title: "Auswählen", copy: "Von Mineralwasser über regionale Biere bis zu Säften, Limonaden und Wein." },
+  { n: "02", title: "Bestellen", copy: "Telefonisch oder per E-Mail. Den Liefertermin stimmen wir persönlich mit Ihnen ab." },
+  { n: "03", title: "Leergut zurückgeben", copy: "Leergut aus unserem Sortiment nehmen wir wieder mit." },
 ];
 
 export function ServiceSection() {
@@ -29,7 +29,7 @@ export function ServiceSection() {
             <SectionHeading eyebrow="Getränkeheimdienst in Bayreuth" title={<>Wir bringen den Getränkemarkt <span className="serif-accent text-bottle">zu Ihnen.</span></>} />
           </div>
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p className="lede text-muted">Keine schweren Kästen im Kofferraum. Kein Schleppen bis zur Haustür. Sie wählen Ihre Getränke – wir kümmern uns um den Rest.</p>
+            <p className="lede text-muted">Keine schweren Kästen im Kofferraum, kein Schleppen bis zur Haustür. Sie wählen Ihre Getränke, wir liefern sie.</p>
           </Reveal>
         </div>
 
@@ -53,26 +53,28 @@ export function ServiceSection() {
 const layout: Record<string, string> = {
   bier: "lg:col-span-7 lg:row-span-2",
   wasser: "lg:col-span-5",
-  softdrinks: "lg:col-span-5",
-  "saefte-schorlen": "lg:col-span-6",
-  alkoholfrei: "lg:col-span-6",
+  "limonaden-cola": "lg:col-span-5",
+  "saefte-schorlen": "lg:col-span-3",
+  "alkoholfrei-malz": "lg:col-span-3",
+  "wein-spirituosen": "lg:col-span-3",
+  gastro: "lg:col-span-3",
 };
-const order = ["bier", "wasser", "softdrinks", "saefte-schorlen", "alkoholfrei"];
+const order = ["bier", "wasser", "limonaden-cola", "saefte-schorlen", "alkoholfrei-malz", "wein-spirituosen", "gastro"];
 
 export function CategorySection() {
   const ordered = order.map((s) => categories.find((c) => c.slug === s)!);
   return (
     <section className="bg-paper py-24 md:py-32">
       <div className="container-x">
-        <SectionHeading eyebrow="Das Sortiment" title="Was darf es sein?" action={<ArrowLink href="/sortiment">Gesamtes Sortiment</ArrowLink>} />
+        <SectionHeading eyebrow="Das Sortiment" title="Was darf es sein?" lede={`${catalogue.meta().count} Artikel in sieben Kategorien.`} action={<ArrowLink href="/sortiment">Gesamtes Sortiment</ArrowLink>} />
       </div>
       {/* Mobil: horizontales Blättern */}
       <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 sm:scroll-px-8 sm:px-8 lg:hidden">
         {ordered.map((c, i) => (
-          <CategoryCard key={c.slug} category={c} index={i} className="h-[400px] w-[80vw] max-w-[360px] shrink-0 snap-start" />
+          <CategoryCard key={c.slug} category={c} index={i} className="h-[380px] w-[78vw] max-w-[340px] shrink-0 snap-start" />
         ))}
       </div>
-      <Stagger className="container-x mt-16 hidden auto-rows-[290px] grid-cols-12 gap-4 lg:grid" gap={0.07}>
+      <Stagger className="container-x mt-14 hidden auto-rows-[280px] grid-cols-12 gap-4 lg:grid" gap={0.06}>
         {ordered.map((c, i) => (
           <StaggerItem key={c.slug} className={layout[c.slug]}>
             <CategoryCard category={c} index={i} size={c.slug === "bier" ? "lg" : "md"} className="h-full" />
@@ -84,21 +86,11 @@ export function CategorySection() {
 }
 
 /* ——— 4 · Region ——— */
-const regional = [
-  { name: "Bayreuther", origin: "Bayreuth" },
-  { name: "Maisel's", origin: "Bayreuth" },
-  { name: "Kulmbacher", origin: "Kulmbach" },
-  { name: "Mönchshof", origin: "Kulmbach" },
-  { name: "EKU", origin: "Kulmbach" },
-  { name: "Krug Bräu", origin: "Fränkische Schweiz" },
-];
-
 export function RegionalSection() {
   // Regionale Biere mit vorhandenem Originalfoto (Bayreuth zuerst)
-  const lineup = ["bayreuther-hell", "maisels-weisse-original", "kulmbacher-lager-hell", "moenchshof-kellerbier", "eku-pils"]
-    .map((s) => getProduct(s))
-    .filter((p): p is NonNullable<ReturnType<typeof getProduct>> => Boolean(p?.image))
-    .slice(0, 3);
+  const lineup = pickArticles(["5425", "5661", "5632", "5674"], { withImage: true }).slice(0, 3);
+  // Marken mit redaktioneller Herkunftsangabe (siehe scripts/import-pricelist.mjs → REGIONAL)
+  const regional = [...new Map(catalogue.all().filter((v) => v.regionalOrigin && v.category !== "wasser").map((v) => [v.brand, { name: v.brand, origin: v.regionalOrigin! }])).values()];
   return (
     <section className="grain relative overflow-hidden bg-bottle py-24 text-ivory md:py-36">
       <div aria-hidden className="absolute right-[-10%] top-[10%] size-[620px] rounded-full bg-amber/15 blur-[130px]" />
@@ -114,7 +106,7 @@ export function RegionalSection() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="lede mt-8 max-w-[34rem] text-ivory/70">
-              Regionale Braukultur gehört bei Schake&rsquo;s Bier selbstverständlich ins Sortiment. Entdecken Sie bekannte Biere aus Bayreuth, Kulmbach und Franken – gemeinsam mit Klassikern aus ganz Deutschland.
+              Biere aus Bayreuth, Kulmbach und der Fränkischen Schweiz gehören bei Schake&rsquo;s Bier fest ins Sortiment – neben bekannten Marken aus ganz Deutschland.
             </p>
           </Reveal>
           <Reveal delay={0.18} className="mt-10 flex flex-wrap items-center gap-6">
@@ -131,56 +123,53 @@ export function RegionalSection() {
             <div className="relative mx-auto flex h-[420px] max-w-[460px] items-end justify-center gap-[4%] sm:h-[520px]">
               <div aria-hidden className="absolute inset-x-[4%] bottom-[2%] h-[45%] rounded-full bg-amber/25 blur-[60px]" />
               {lineup.map((p, i) => (
-                <div key={p.slug} className="relative" style={{ height: `${(i === 1 ? 100 : 90) * (p.heightCm / 25.5)}%`, zIndex: i === 1 ? 2 : 1 }}>
-                  <ProductPhoto product={p} dark imgClassName="drop-shadow-[0_34px_40px_rgba(0,0,0,0.5)]" />
+                <div key={p.id} className="relative" style={{ height: `${(i === 1 ? 100 : 90) * (p.heightCm / 25.5)}%`, zIndex: i === 1 ? 2 : 1 }}>
+                  <ProductPhoto product={p} dark decorative imgClassName="drop-shadow-[0_34px_40px_rgba(0,0,0,0.5)]" />
                 </div>
               ))}
             </div>
           </Parallax>
-          <p className="mt-10 text-center text-[0.78rem] text-ivory/45">{lineup.map((p) => p.name).join(" · ")}</p>
+          <p className="mt-10 text-center text-[0.78rem] text-ivory/60">{lineup.map((p) => p.name).join(" · ")}</p>
         </Reveal>
       </div>
 
-      {/* Typografische Marken-Schiene */}
-      <div className="relative z-10 mt-20 border-y border-ivory/10 py-7 md:mt-28" aria-label="Regionale Marken im Sortiment">
-        <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-          <ul className="animate-marquee flex shrink-0 items-center hover:[animation-play-state:paused]">
-            {[...regional, ...regional, ...regional, ...regional].map((b, i) => (
-              <li key={i} aria-hidden={i >= regional.length} className="flex items-center gap-5 px-8 md:px-12">
-                <span className={i % 2 ? "font-serif text-[2.6rem] italic tracking-[-0.02em] md:text-[3.6rem]" : "text-[2.2rem] font-semibold tracking-[-0.04em] md:text-[3.1rem]"}>{b.name}</span>
-                <span className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-amber/80">{b.origin}</span>
-                <span aria-hidden className="ml-7 size-1.5 rounded-full bg-ivory/25 md:ml-12" />
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Typografische Markenliste (statisch – keine Laufschrift) */}
+      <div className="container-x relative z-10 mt-20 md:mt-28">
+        <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-4 border-t border-ivory/15 pt-8 md:gap-x-12" aria-label="Regionale Marken im Sortiment">
+          {regional.map((b, i) => (
+            <li key={b.name}>
+              <Link href={`/sortiment?marke=${encodeURIComponent(b.name)}`} className="group flex items-baseline gap-3">
+                <span className={i % 2 ? "font-serif text-[1.9rem] italic tracking-[-0.02em] md:text-[2.6rem]" : "text-[1.6rem] font-semibold tracking-[-0.04em] md:text-[2.2rem]"}><span className="link-underline">{b.name}</span></span>
+                <span className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-amber">{b.origin}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-[0.75rem] text-ivory/55">Die genannten Marken sind Teil des Sortiments. Alle Markenrechte liegen bei den jeweiligen Herstellern.</p>
       </div>
-      <p className="container-x relative z-10 mt-6 text-[0.75rem] text-ivory/40">
-        Die genannten Marken sind Teil unseres Sortiments. Alle Markenrechte liegen bei den jeweiligen Herstellern.
-      </p>
     </section>
   );
 }
 
 /* ——— 5 · Beliebte Produkte ——— */
 export function FeaturedSection() {
-  const featured = getFeatured();
+  const featured = pickArticles(["5425", "1013", "3291", "5661", "1131", "3421", "5632", "4023"], { withImage: true }).map(toSummary);
   return (
     <section className="py-24 md:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Beliebt im Sortiment"
+          eyebrow="Eine Auswahl"
           title={<>Für Kühlschrank, Büro <span className="serif-accent text-bottle">und Feierabend.</span></>}
-          action={<ArrowLink href="/sortiment">Alle Produkte ansehen</ArrowLink>}
+          action={<ArrowLink href="/sortiment">Alle Artikel ansehen</ArrowLink>}
         />
-        <Stagger className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" gap={0.06}>
-          {featured.map((p, i) => (
-            <StaggerItem key={p.slug}>
-              <ProductCard product={p} priority={i < 4} />
+        <Stagger as="ul" className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" gap={0.05}>
+          {featured.map((p) => (
+            <StaggerItem key={p.id} as="li">
+              <ProductCard product={p} />
             </StaggerItem>
           ))}
         </Stagger>
-        <p className="mt-8 text-[0.8rem] text-muted">Alle Preise inkl. MwSt. zzgl. Pfand, sofern angegeben. Nur sortenreine Kästen.</p>
+        <p className="mt-8 text-[0.8rem] text-muted">Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Nur sortenreine Kästen.</p>
       </div>
     </section>
   );
@@ -192,7 +181,7 @@ const audiences = [
     kind: "home" as const,
     label: "Privat",
     title: "Getränke zuhause, ohne Kistenschleppen.",
-    copy: "Für den Alltag, das Wochenende oder die nächste Feier: Stellen Sie Ihre Getränkebestellung bequem zusammen und lassen Sie sich Ihre Kästen liefern.",
+    copy: "Für den Alltag, das Wochenende oder die nächste Feier: Getränke aussuchen, anrufen, liefern lassen.",
     cta: "Für Privatkunden",
     href: "/privatkunden",
   },
@@ -200,7 +189,7 @@ const audiences = [
     kind: "office" as const,
     label: "Unternehmen",
     title: "Das Büro bleibt versorgt.",
-    copy: "Mineralwasser, Säfte und Erfrischungsgetränke für Unternehmen – persönlich betreut und auf Wunsch regelmäßig geliefert.",
+    copy: "Mineralwasser, Säfte und Erfrischungsgetränke für Unternehmen – persönlich abgestimmt.",
     cta: "Für Unternehmen",
     href: "/firmen-gastronomie#unternehmen",
   },
@@ -208,7 +197,7 @@ const audiences = [
     kind: "gastro" as const,
     label: "Gastronomie",
     title: "Ein Sortiment, das zu Ihren Gästen passt.",
-    copy: "Als unabhängiger Getränkehandel bietet Schake's Bier Gastronomiebetrieben eine breite Auswahl verschiedener Hersteller und persönliche Beratung.",
+    copy: "Nicht brauereigebunden: eine breite Auswahl verschiedener Hersteller und persönliche Beratung für Gastronomiebetriebe.",
     cta: "Für Gastronomie",
     href: "/firmen-gastronomie#gastronomie",
   },
@@ -221,7 +210,7 @@ export function AudienceSection() {
         <Reveal>
           <h2 className="display-2 max-w-4xl">
             <span className="block">Für Zuhause.</span>
-            <span className="block text-muted/60">Fürs Team.</span>
+            <span className="block text-ink/45">Fürs Team.</span>
             <span className="serif-accent block text-bottle">Für Ihre Gäste.</span>
           </h2>
         </Reveal>
@@ -229,7 +218,7 @@ export function AudienceSection() {
           {audiences.map((a, i) => (
             <StaggerItem key={a.kind} as="article" className={i === 1 ? "md:mt-16" : i === 2 ? "md:mt-8" : ""}>
               <Link href={a.href} className="group block">
-                <div className="overflow-hidden rounded-[16px]">
+                <div className="overflow-hidden rounded-[12px]">
                   <Scene kind={a.kind} className="aspect-[4/4.4] transition-transform duration-[1100ms] ease-[var(--ease-premium)] group-hover:scale-[1.035]" />
                 </div>
                 <p className="eyebrow mt-7 text-amber-deep">{a.label}</p>
@@ -237,7 +226,7 @@ export function AudienceSection() {
                 <p className="mt-3 text-[0.98rem] leading-relaxed text-muted">{a.copy}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold">
                   <span className="link-underline">{a.cta}</span>
-                  <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </span>
               </Link>
             </StaggerItem>
@@ -250,7 +239,8 @@ export function AudienceSection() {
 
 /* ——— 7 · Unabhängig ——— */
 export function IndependentSection() {
-  const regionalBrands = new Set(["Bayreuther Bierbrauerei", "Maisel's", "Kulmbacher", "Mönchshof", "EKU", "Frankenbrunnen"]);
+  const brands = catalogue.brands();
+  const regionalBrands = new Set(catalogue.all().filter((v) => v.regionalOrigin).map((v) => v.brand));
   return (
     <section className="relative overflow-hidden py-24 md:py-36">
       <div className="container-x grid gap-14 lg:grid-cols-12">
@@ -267,7 +257,7 @@ export function IndependentSection() {
         </div>
         <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:self-end">
           <p className="lede text-muted">
-            Als unabhängiger Getränkehandel kann Schake&rsquo;s Bier Produkte verschiedener Hersteller anbieten. So entsteht ein Sortiment, das sich an den Wünschen der Kunden orientiert – nicht an einer einzelnen Marke.
+            Schake&rsquo;s Bier ist nicht brauereigebunden und führt Getränke vieler Hersteller. Das Sortiment richtet sich nach den Wünschen der Kunden – nicht nach einer einzelnen Marke.
           </p>
         </Reveal>
       </div>
@@ -276,10 +266,10 @@ export function IndependentSection() {
         <div className="grid gap-10 border-t border-line pt-10 md:grid-cols-12">
           <div className="md:col-span-3">
             <p className="font-serif text-[5rem] italic leading-none tracking-[-0.04em] text-amber-deep">{brands.length}</p>
-            <p className="mt-3 max-w-[14rem] text-[0.9rem] leading-relaxed text-muted">Marken bereits online – und vieles mehr auf Anfrage.</p>
+            <p className="mt-3 max-w-[14rem] text-[0.9rem] leading-relaxed text-muted">Marken in der aktuellen Preisliste.</p>
           </div>
           <Reveal delay={0.1} className="md:col-span-9">
-            <p className="text-[1.6rem] font-semibold leading-[1.35] tracking-[-0.025em] text-ink/25 sm:text-[2rem] lg:text-[2.35rem]">
+            <p className="text-[1.3rem] font-semibold leading-[1.45] tracking-[-0.025em] text-ink/55 sm:text-[1.7rem] lg:text-[1.95rem]">
               {brands.map((b, i) => (
                 <span key={b} className="whitespace-nowrap">
                   <Link href={`/sortiment?marke=${encodeURIComponent(b)}`} className={regionalBrands.has(b) ? "text-bottle transition-colors hover:text-amber-deep" : "transition-colors hover:text-ink"}>
@@ -290,41 +280,8 @@ export function IndependentSection() {
               ))}
             </p>
             <p className="mt-6 text-[0.82rem] text-muted">
-              <span className="font-semibold text-bottle">Grün</span> markiert: Hersteller aus Bayreuth und Franken.
+              <span className="font-semibold text-bottle">Dunkelgrün</span> hervorgehoben: Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz.
             </p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ——— 8 · Bewertungen ——— */
-export function RatingSection() {
-  return (
-    <section className="border-y border-line bg-paper py-20 md:py-28">
-      <div className="container-x grid items-center gap-12 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <p className="font-serif text-[6.5rem] leading-[0.85] tracking-[-0.04em] text-bottle sm:text-[8.5rem]">
-            {reviews.rating.toLocaleString("de-DE")}
-            <span className="text-[0.4em] italic text-muted"> / {reviews.max}</span>
-          </p>
-          <div className="mt-6">
-            <RatingDisplay compact hideScore />
-          </div>
-        </Reveal>
-        <div className="md:col-span-6 md:col-start-7">
-          <Reveal>
-            <p className="eyebrow text-amber-deep">Was Kunden sagen</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h2 className="display-3 mt-5">Persönlicher Service wird vor Ort entschieden.</h2>
-          </Reveal>
-          <Reveal delay={0.14}>
-            <a href={reviews.profileUrl} target="_blank" rel="noopener noreferrer" className="group mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold">
-              <span className="link-underline">Bewertungen auf Google ansehen</span>
-              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
           </Reveal>
         </div>
       </div>
@@ -338,6 +295,47 @@ export function DeliverySection() {
     <section className="py-24 md:py-36">
       <div className="container-x">
         <DeliveryBlock />
+      </div>
+    </section>
+  );
+}
+
+/* ——— Signatur: Getränke-Karussell ——— */
+const SHOWCASE: Array<Omit<ShowcaseSlide, "product" | "line"> & { article: string; line: string }> = [
+  { article: "5425", word: "Hell", line: "Helles aus Bayreuth", bg: "#102A23", fg: "#F6F3ED", accent: "#D9A04E", dark: true, glow: "radial-gradient(48% 52% at 50% 46%, rgba(200,138,56,0.42), transparent 72%)" },
+  { article: "1013", word: "Classic", line: "Mineralwasser mit Kohlensäure", bg: "#DCE7E8", fg: "#132A2E", accent: "#1F5D6B", dark: false, glow: "radial-gradient(50% 52% at 50% 42%, rgba(255,255,255,0.95), transparent 72%)" },
+  { article: "5661", word: "Weisse", line: "Weißbier aus Bayreuth", bg: "#EBDDBB", fg: "#2A1F12", accent: "#8A4B14", dark: false, glow: "radial-gradient(50% 52% at 50% 44%, rgba(255,248,226,0.95), transparent 72%)" },
+  { article: "3291", word: "Spezi", line: "Cola-Mix", bg: "#3A1D12", fg: "#F6F3ED", accent: "#F0A148", dark: true, glow: "radial-gradient(48% 52% at 50% 46%, rgba(226,112,36,0.5), transparent 72%)" },
+  { article: "3421", word: "Kola", line: "Cola aus Hamburg", bg: "#151917", fg: "#F6F3ED", accent: "#D9A04E", dark: true, glow: "radial-gradient(48% 52% at 50% 44%, rgba(246,243,237,0.2), transparent 72%)" },
+];
+
+export function ShowcaseSection() {
+  const slides = SHOWCASE.flatMap(({ article, ...rest }) => {
+    const v = pickArticles([article], { withImage: true })[0];
+    return v ? [{ ...rest, product: toSummary(v) }] : [];
+  });
+  if (slides.length < 2) return null;
+  return <Showcase slides={slides} />;
+}
+
+/* ——— Über uns (Kurzfassung) ——— */
+export function AboutSection() {
+  return (
+    <section className="border-t border-line bg-paper py-24 md:py-32">
+      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <Reveal><Eyebrow>Über Schake&rsquo;s Bier</Eyebrow></Reveal>
+          <Reveal delay={0.06}>
+            <h2 className="display-2 mt-6">Ein Getränkehandel <span className="serif-accent text-bottle">mit Namen.</span></h2>
+          </Reveal>
+        </div>
+        <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+          <p className="lede text-muted">Inhaber {site.owner} und sein Team beliefern Haushalte, Unternehmen und Gastronomie in Bayreuth und Umgebung. Wer anruft, spricht mit Menschen, die das Sortiment kennen.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-6">
+            <ArrowLink href="/ueber-uns">Mehr über uns</ArrowLink>
+            <ArrowLink href="/kontakt">Kontakt aufnehmen</ArrowLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

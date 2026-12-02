@@ -1,19 +1,14 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Logo } from "./Logo";
-import { site } from "@/lib/site";
-import { FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { mailto, site } from "@/lib/site";
+import { categories } from "@/data/categories";
+import { InstagramIcon } from "@/components/ui/SocialIcons";
 
 const columns = [
   {
     title: "Sortiment",
-    links: [
-      { href: "/sortiment?kategorie=wasser", label: "Wasser" },
-      { href: "/sortiment?kategorie=bier", label: "Bier" },
-      { href: "/sortiment?kategorie=softdrinks", label: "Softdrinks" },
-      { href: "/sortiment?kategorie=saefte-schorlen", label: "Säfte" },
-      { href: "/sortiment?kategorie=alkoholfrei", label: "Alkoholfrei" },
-    ],
+    links: categories.map((c) => ({ href: `/sortiment?kategorie=${c.slug}`, label: c.name })),
   },
   {
     title: "Service",
@@ -42,16 +37,13 @@ export function Footer() {
               <a href={site.social.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${site.social.instagram.handle}`} className="grid size-11 place-items-center rounded-full border border-ivory/15 transition-colors hover:border-ivory/40 hover:bg-ivory/5">
                 <InstagramIcon className="size-[18px]" />
               </a>
-              <a href={site.social.facebook.href} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${site.social.facebook.handle}`} className="grid size-11 place-items-center rounded-full border border-ivory/15 transition-colors hover:border-ivory/40 hover:bg-ivory/5">
-                <FacebookIcon className="size-[18px]" />
-              </a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8 lg:gap-8">
             {columns.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <p className="eyebrow text-ivory/45">{col.title}</p>
+                <h2 className="eyebrow text-ivory/65">{col.title}</h2>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
@@ -64,7 +56,7 @@ export function Footer() {
               </nav>
             ))}
             <div>
-              <p className="eyebrow text-ivory/45">Kontakt</p>
+              <h2 className="eyebrow text-ivory/65">Kontakt</h2>
               <address className="mt-5 space-y-3 text-[0.95rem] not-italic text-ivory/80">
                 <p>
                   {site.address.street}
@@ -77,18 +69,18 @@ export function Footer() {
                   </a>
                 </p>
                 <p>
-                  <a href={`mailto:${site.email}`} className="link-underline break-all hover:text-ivory">
+                  <a href={mailto("Anfrage")} className="link-underline break-all hover:text-ivory">
                     {site.email}
                   </a>
                 </p>
               </address>
             </div>
             <div>
-              <p className="eyebrow text-ivory/45">Bestellzeiten</p>
+              <h2 className="eyebrow text-ivory/65">Erreichbar</h2>
               <dl className="mt-5 space-y-3 text-[0.95rem] text-ivory/80">
                 {site.hours.map((h) => (
                   <div key={h.days}>
-                    <dt className="text-ivory/50">{h.label}</dt>
+                    <dt className="text-ivory/65">{h.label}</dt>
                     <dd className="tabular-nums">
                       {h.open}–{h.close} Uhr
                     </dd>
@@ -103,9 +95,15 @@ export function Footer() {
           <p className="whitespace-nowrap font-serif text-[23vw] leading-[0.78] tracking-[-0.04em] text-ivory/[0.06] md:text-[19vw]">Schake&rsquo;s</p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-5 border-t border-ivory/10 pt-7 text-[0.85rem] text-ivory/50 md:flex-row md:items-center md:justify-between">
+        <p className="mt-6 max-w-3xl text-[0.78rem] leading-relaxed text-ivory/60">
+          Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
+        </p>
+        <div className="mt-6 flex flex-col gap-5 border-t border-ivory/10 pt-7 text-[0.85rem] text-ivory/65 md:flex-row md:items-center md:justify-between">
           <p>© {year} Schake&rsquo;s Bier · Getränkeheimdienst Bayreuth</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href={site.priceList.file} download className="inline-flex items-center gap-1.5 hover:text-ivory">
+              <Download className="size-3.5" aria-hidden /> Preisliste (PDF)
+            </a>
             <Link href="/impressum" className="link-underline hover:text-ivory">
               Impressum
             </Link>
@@ -113,10 +111,7 @@ export function Footer() {
               Datenschutz
             </Link>
             <a href={site.social.instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ivory">
-              Instagram <ArrowUpRight className="size-3.5" />
-            </a>
-            <a href={site.social.facebook.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ivory">
-              Facebook <ArrowUpRight className="size-3.5" />
+              Instagram <ArrowUpRight className="size-3.5" aria-hidden />
             </a>
           </div>
         </div>

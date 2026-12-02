@@ -1,31 +1,20 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@/data/categories";
-import { products } from "@/data/products";
+import { catalogue, pickArticles } from "@/lib/catalogue";
 import { ProductPhoto } from "@/components/visual/ProductPhoto";
 import { cn } from "@/lib/format";
 
-/** Art-direktierte Kategorie-Kachel mit individueller Flaschen-Komposition */
-const COMPOSITION: Record<string, string[]> = {
-  wasser: ["adelholzener-sanft", "plose-naturale", "adelholzener-classic", "gerolsteiner-sprudel"],
-  bier: ["kulmbacher-lager-hell", "bayreuther-hell", "maisels-weisse-original", "moenchshof-kellerbier"],
-  softdrinks: ["coca-cola-zero", "spezi-original", "bionade-holunder", "fritz-kola"],
-  "saefte-schorlen": ["adelholzener-apfelschorle", "libella-orange", "frucade-apfelschorle"],
-  alkoholfrei: ["jever-fun", "maisels-weisse-alkoholfrei"],
-};
-
+/** Art-direktierte Kategorie-Kachel. Zeigt ausschließlich echte Produktfotos; ohne Foto eine typografische Fläche. */
 export function CategoryCard({ category, className, size = "md", index }: { category: Category; className?: string; size?: "md" | "lg" | "wide"; index?: number }) {
-  // Nur echte Produktfotos – bevorzugte Reihenfolge, dann weitere fotografierte Produkte der Kategorie
-  const preferred = (COMPOSITION[category.slug] ?? []).map((s) => products.find((p) => p.slug === s)).filter((p) => p?.image);
-  const others = products.filter((p) => p.category === category.slug && p.image && !preferred.includes(p));
-  const items = [...preferred, ...others].filter((p): p is (typeof products)[number] => Boolean(p)).slice(0, size === "lg" ? 4 : 3);
-  const count = products.filter((p) => p.category === category.slug).length;
+  const items = pickArticles(category.heroArticles, { withImage: true }).slice(0, size === "lg" ? 4 : 3);
+  const count = catalogue.inCategory(category.slug).length;
   const mid = (items.length - 1) / 2;
 
   return (
     <Link
       href={`/sortiment?kategorie=${category.slug}`}
-      className={cn("group/cat relative isolate flex overflow-hidden rounded-[16px] p-6 sm:p-7", className)}
+      className={cn("group/cat relative isolate flex overflow-hidden rounded-[12px] p-6 sm:p-7", className)}
       style={{ background: category.tone.bg, color: category.tone.fg }}
     >
       <div aria-hidden className="absolute inset-0 -z-10 opacity-80" style={{ background: `radial-gradient(80% 70% at 70% 80%, ${category.tone.accent}55, transparent 70%)` }} />
@@ -41,7 +30,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
             {category.name}
           </h3>
           <p className="mt-2 font-serif text-[1.1rem] italic opacity-75">{category.short}</p>
-          <p className="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.14em] opacity-55">{count} Produkte online</p>
+          <p className="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.14em] opacity-55">{count} Artikel</p>
         </div>
       </div>
       {items.length > 0 ? (
@@ -50,7 +39,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
             const offset = i - mid;
             return (
               <div
-                key={p.slug}
+                key={p.id}
                 className="-ml-[3%] h-full first:ml-0"
                 style={{ zIndex: 10 - Math.abs(Math.round(offset * 2)) }}
               >
@@ -59,7 +48,7 @@ export function CategoryCard({ category, className, size = "md", index }: { cate
                   style={{ transitionDelay: `${i * 50}ms` }}
                 >
                   <div style={{ height: `${(p.heightCm / 31) * 100 * (1 - Math.abs(offset) * 0.06)}%` }}>
-                    <ProductPhoto product={p} size="sm" dark={category.tone.fg !== "#102A23" && category.tone.fg.toLowerCase().startsWith("#f")} />
+                    <ProductPhoto product={p} size="sm" decorative dark={category.tone.dark} />
                   </div>
                 </div>
               </div>

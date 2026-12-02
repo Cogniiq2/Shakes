@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Menu, Phone, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
-import { useCart } from "@/components/cart/CartProvider";
-import { mainNav } from "@/lib/site";
+import { useUI } from "./UIProvider";
+import { mainNav, site } from "@/lib/site";
 import { cn } from "@/lib/format";
 
 /** Seiten mit dunkler Hero-Fläche – Header startet hell */
@@ -18,7 +18,7 @@ export function Header() {
   const rawPath = usePathname();
   // trailingSlash: "/firmen-gastronomie/" → "/firmen-gastronomie"
   const pathname = rawPath.length > 1 ? rawPath.replace(/\/$/, "") : rawPath;
-  const { count, openDrawer, setSearchOpen, menuOpen, setMenuOpen, bump, ready } = useCart();
+  const { setSearchOpen, menuOpen, setMenuOpen } = useUI();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -95,32 +95,15 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-1.5">
-            <IconButton label="Suche öffnen" light={light} onClick={() => setSearchOpen(true)} className="max-sm:hidden">
+            <IconButton label="Sortiment durchsuchen" light={light} onClick={() => setSearchOpen(true)}>
               <Search className="size-[20px]" strokeWidth={1.8} />
             </IconButton>
-            <IconButton label="Kundenkonto" light={light} href="/konto" className="max-sm:hidden">
-              <User className="size-[20px]" strokeWidth={1.8} />
-            </IconButton>
-            <IconButton label={`Warenkorb, ${count} Artikel`} light={light} onClick={openDrawer}>
-              <ShoppingBag className="size-[20px]" strokeWidth={1.8} />
-              <AnimatePresence>
-                {ready && count > 0 && (
-                  <motion.span
-                    key={bump}
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: [1.35, 1], opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 18 }}
-                    className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[0.66rem] font-bold tabular-nums text-ink"
-                  >
-                    {count}
-                  </motion.span>
-                )}
-              </AnimatePresence>
+            <IconButton label={`Anrufen: ${site.phone.display}`} light={light} href={site.phone.href} className="lg:hidden">
+              <Phone className="size-[19px]" strokeWidth={1.8} />
             </IconButton>
             <div className="ml-2 hidden lg:block">
-              <Button href="/sortiment" variant={light ? "amber" : "primary"} size="sm" className="h-11 px-5 text-[0.78rem] uppercase tracking-[0.06em]" magnetic>
-                Jetzt bestellen
+              <Button href={site.phone.href} variant={light ? "amber" : "primary"} size="sm" icon={<Phone />} className="h-11 px-5 text-[0.88rem] tabular-nums" magnetic>
+                {site.phone.display}
               </Button>
             </div>
             <button
@@ -160,7 +143,11 @@ function IconButton({ children, label, light, onClick, href, className }: { chil
     className,
   );
   if (href)
-    return (
+    return href.startsWith("tel:") ? (
+      <a href={href} aria-label={label} className={cls}>
+        {children}
+      </a>
+    ) : (
       <Link href={href} aria-label={label} className={cls}>
         {children}
       </Link>

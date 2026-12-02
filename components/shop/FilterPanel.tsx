@@ -1,104 +1,87 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { categories } from "@/data/categories";
-import { brands, products } from "@/data/products";
-import { allPacks, packLabel, priceBands, type Filters } from "./filters";
+import { useId, useState } from "react";
+import { applyFilters, type Filters, type Indexed } from "./filters";
+import { formatLitres } from "@/lib/catalogue/format";
+import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/format";
-import { Switch } from "@/components/cart/CartParts";
 
-type Toggle = <K extends "brands" | "packs" | "material" | "returnType" | "price">(key: K, value: Filters[K][number]) => void;
+export type Toggle = <K extends "brands" | "sizes" | "material" | "returnType">(key: K, value: Filters[K][number]) => void;
 
-export function FilterPanel({ filters, setFilters, toggle }: { filters: Filters; setFilters: (f: Partial<Filters>) => void; toggle: Toggle }) {
-  const count = (pred: (p: (typeof products)[number]) => boolean) => products.filter(pred).length;
+/** Facettenfilter mit Trefferzahlen im aktuellen Kontext (Kategorie + Suche + andere Facetten). */
+export function FilterPanel({ items, filters, setFilters, toggle }: { items: Indexed[]; filters: Filters; setFilters: (f: Partial<Filters>) => void; toggle: Toggle }) {
+  const facet = <T extends string | number>(skip: "brands" | "sizes" | "material" | "returnType", get: (p: Indexed) => T | null) => {
+    const counts = new Map<T, number>();
+    for (const p of applyFilters(items, filters, skip)) {
+      const k = get(p);
+      if (k !== null) counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    return counts;
+  };
+  const brands = facet("brands", (p) => p.brand);
+  const sizes = facet("sizes", (p) => p.volumeMl);
+  const mats = facet("material", (p) => p.material);
+  const rets = facet("returnType", (p) => p.returnType);
+
   return (
     <div className="divide-y divide-line">
-      <Group title="Kategorie" defaultOpen>
-        <ul className="space-y-0.5">
-          {[{ slug: "alle" as const, name: "Alle Getränke" }, ...categories].map((c) => {
-            const active = filters.category === c.slug;
-            return (
-              <li key={c.slug}>
-                <button
-                  type="button"
-                  onClick={() => setFilters({ category: c.slug })}
-                  className={cn("flex h-10 w-full items-center justify-between rounded-md px-2 text-left text-[0.92rem] transition-colors", active ? "bg-bottle/[0.06] font-semibold text-bottle" : "text-ink/80 hover:bg-ink/[0.03]")}
-                >
-                  {c.name}
-                  <span className="text-[0.78rem] tabular-nums text-muted">{c.slug === "alle" ? products.length : count((p) => p.category === c.slug)}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </Group>
-      <Group title="Marke" defaultOpen>
-        <div className="max-h-[260px] space-y-0.5 overflow-y-auto pr-1">
-          {brands.map((b) => (
-            <Check_ key={b} label={b} checked={filters.brands.includes(b)} onChange={() => toggle("brands", b)} count={count((p) => p.brand === b)} />
+      <Group title="Marke" defaultOpen badge={filters.brands.length}>
+        <div className="max-h-[300px] space-y-0.5 overflow-y-auto pr-1">
+          {[...brands.keys()].sort((a, b) => a.localeCompare(b, "de")).map((b) => (
+            <Check_ key={b} label={b} checked={filters.brands.includes(b)} onChange={() => toggle("brands", b)} count={brands.get(b)!} />
           ))}
+          {brands.size === 0 && <p className="px-2 py-2 text-[0.85rem] text-muted">Keine Marken im aktuellen Filter.</p>}
         </div>
       </Group>
-      <Group title="Gebinde">
-        {allPacks.map((pk) => (
-          <Check_ key={pk} label={pk} checked={filters.packs.includes(pk)} onChange={() => toggle("packs", pk)} count={count((p) => packLabel(p) === pk)} />
+      <Group title="Flaschengröße" badge={filters.sizes.length}>
+        {[...sizes.keys()].sort((a, b) => a - b).map((ml) => (
+          <Check_ key={ml} label={formatLitres(ml)} checked={filters.sizes.includes(ml)} onChange={() => toggle("sizes", ml)} count={sizes.get(ml)!} />
         ))}
       </Group>
-      <Group title="Glas / PET">
-        {(["Glas", "PET"] as const).map((m) => (
-          <Check_ key={m} label={m} checked={filters.material.includes(m)} onChange={() => toggle("material", m)} count={count((p) => p.packageType === m)} />
+      <Group title="Glas / PET" badge={filters.material.length}>
+        {(["glas", "pet"] as const).map((m) => (
+          <Check_ key={m} label={m === "glas" ? "Glas" : "PET"} checked={filters.material.includes(m)} onChange={() => toggle("material", m)} count={mats.get(m) ?? 0} />
         ))}
       </Group>
-      <Group title="Mehrweg / Einweg">
-        {(["Mehrweg", "Einweg"] as const).map((m) => (
-          <Check_ key={m} label={m} checked={filters.returnType.includes(m)} onChange={() => toggle("returnType", m)} count={count((p) => p.returnType === m)} />
+      <Group title="Mehrweg / Einweg" badge={filters.returnType.length}>
+        {(["mehrweg", "einweg"] as const).map((m) => (
+          <Check_ key={m} label={m === "mehrweg" ? "Mehrweg" : "Einweg"} checked={filters.returnType.includes(m)} onChange={() => toggle("returnType", m)} count={rets.get(m) ?? 0} />
         ))}
       </Group>
-      <div className="flex items-center justify-between py-5">
-        <span className="text-[0.92rem] font-semibold">Nur alkoholfrei</span>
-        <Switch checked={filters.alcoholFree} onChange={(v) => setFilters({ alcoholFree: v })} label="Nur alkoholfreie Getränke" />
+      <div className="flex items-center justify-between gap-4 py-5">
+        <span className="text-[0.92rem] font-semibold">Ohne Alkohol</span>
+        <Switch checked={filters.alcoholFree} onChange={(v) => setFilters({ alcoholFree: v })} label="Nur Getränke ohne Alkohol anzeigen" />
       </div>
-      <Group title="Preis">
-        {priceBands.map((b) => (
-          <Check_ key={b.value} label={b.label} checked={filters.price.includes(b.value)} onChange={() => toggle("price", b.value)} count={count((p) => p.price !== null && b.test(p.price))} />
-        ))}
-        <p className="mt-2 px-2 text-[0.76rem] leading-relaxed text-muted">Artikel mit Preis auf Anfrage werden beim Preisfilter ausgeblendet.</p>
-      </Group>
     </div>
   );
 }
 
-function Group({ title, children, defaultOpen }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+function Group({ title, children, defaultOpen, badge }: { title: string; children: React.ReactNode; defaultOpen?: boolean; badge?: number }) {
   const [open, setOpen] = useState(!!defaultOpen);
+  const id = useId();
   return (
     <div className="py-2">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex h-12 w-full items-center justify-between text-left text-[0.92rem] font-semibold">
-        {title}
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <ChevronDown className="size-4 text-muted" />
-        </motion.span>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="flex h-12 w-full items-center justify-between text-left text-[0.92rem] font-semibold">
+        <span className="flex items-center gap-2">
+          {title}
+          {!!badge && <span className="grid size-5 place-items-center rounded-full bg-amber text-[0.68rem] font-bold text-ink">{badge}</span>}
+        </span>
+        <ChevronDown className={cn("size-4 text-muted transition-transform duration-200", open && "rotate-180")} />
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-            <div className="pb-3">{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id={id} hidden={!open} className="pb-3">
+        {children}
+      </div>
     </div>
   );
 }
 
 function Check_({ label, checked, onChange, count }: { label: string; checked: boolean; onChange: () => void; count: number }) {
   return (
-    <label className="group flex h-10 cursor-pointer items-center gap-3 rounded-md px-2 text-[0.92rem] transition-colors hover:bg-ink/[0.03]">
+    <label className={cn("group flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-[0.92rem] transition-colors hover:bg-ink/[0.03]", count === 0 && !checked && "opacity-45")}>
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
-      <span className={cn("grid size-[18px] shrink-0 place-items-center rounded-[5px] border transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-amber", checked ? "border-bottle bg-bottle text-ivory" : "border-ink/25 bg-paper group-hover:border-ink/50")}>
-        <motion.span initial={false} animate={{ scale: checked ? 1 : 0 }} transition={{ type: "spring", stiffness: 600, damping: 30 }}>
-          <Check className="size-3" strokeWidth={3} />
-        </motion.span>
+      <span className={cn("grid size-[18px] shrink-0 place-items-center rounded-[4px] border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber", checked ? "border-bottle bg-bottle text-ivory" : "border-ink/30 bg-paper group-hover:border-ink/60")}>
+        <Check className={cn("size-3 transition-transform duration-150", checked ? "scale-100" : "scale-0")} strokeWidth={3} />
       </span>
       <span className={cn("flex-1", checked && "font-semibold")}>{label}</span>
       <span className="text-[0.78rem] tabular-nums text-muted">{count}</span>

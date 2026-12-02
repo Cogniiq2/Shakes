@@ -1,81 +1,63 @@
 /**
- * Zentrale Unternehmensdaten (NAP, Öffnungszeiten, Liefergebiet, Bewertungen).
- * Eine einzige Quelle, damit Header, Footer, Kontaktseite und strukturierte Daten
- * immer konsistent bleiben. Später durch CMS / Supabase ersetzbar.
+ * Zentrale Unternehmens- und Lieferkonfiguration – einzige Quelle für NAP, Zeiten, Liefergebiet.
+ * Quelle: Preisliste gültig ab 01.03.2026 und schakesbier.de (archiviert unter sources/).
+ * Offene Punkte: docs/CLIENT-CONFIRMATION-REQUIRED.md
  */
-
 export const site = {
   name: "Schake's Bier",
+  legalName: "Schake's Bier Getränkehandel e.K.",
   descriptor: "Getränkeheimdienst Bayreuth",
   claim: "Regional geliefert. Persönlich betreut.",
   owner: "Achim Schake",
   url: "https://www.schakesbier.de",
-  address: {
-    street: "Teichweg 14",
-    postalCode: "95448",
-    city: "Bayreuth",
-    region: "Bayern",
-    country: "DE",
-  },
-  phone: {
-    display: "0921 800 254 32",
-    href: "tel:+4992180025432",
-    international: "+49 921 80025432",
-  },
+  address: { street: "Teichweg 14", postalCode: "95448", city: "Bayreuth", region: "Bayern", country: "DE" },
+  geo: { lat: 49.9339, lng: 11.5906 },
+  phone: { display: "0921 800 254 32", href: "tel:+4992180025432", international: "+49 921 80025432" },
   email: "info@schakesbier.de",
-  social: {
-    instagram: {
-      handle: "@schakes.bier",
-      href: "https://www.instagram.com/schakes.bier/",
-    },
-    facebook: {
-      handle: "Schake's Bier Getränkehandel",
-      href: "https://www.facebook.com/search/top?q=Schake%27s%20Bier%20Getr%C3%A4nkehandel",
-    },
-  },
-  /** Bestell- und Kontaktzeiten */
+  social: { instagram: { handle: "@schakes.bier", href: "https://www.instagram.com/schakes.bier/" } },
+  /** Telefonische Bestellannahme (Preisliste 03/2026) */
   hours: [
     { days: "Mo–Do", label: "Montag bis Donnerstag", open: "08:00", close: "18:00", schema: ["Monday", "Tuesday", "Wednesday", "Thursday"] },
     { days: "Fr", label: "Freitag", open: "08:00", close: "11:30", schema: ["Friday"] },
   ],
   delivery: {
     days: "Montag bis Freitag",
-    leadTime: "1–2 Werktage",
-    emptiesOnlyFee: 4.95,
+    window: "8–16 Uhr",
+    emptiesOnlyFeeCents: 495,
+  },
+  priceList: {
+    label: "Preisliste, gültig ab 01.03.2026",
+    validFrom: "2026-03-01",
+    validFromLabel: "01.03.2026",
+    file: "/downloads/schakes-bier-preisliste-2026-03.pdf",
   },
 } as const;
 
-/**
- * Google-Bewertungen – aktueller Prototyp-Stand.
- * Später dynamisch über die Google Places API befüllbar.
- */
-export const reviews = {
-  source: "Google-Bewertungen",
-  rating: 4.9,
-  max: 5,
-  count: 16,
-  profileUrl: "https://www.google.com/search?q=Schake%27s+Bier+Bayreuth",
-} as const;
+export const mailto = (subject: string, body?: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
+export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.postalCode} ${site.address.city}`)}`;
 
 export type AreaTier = "regular" | "scheduled";
 
 export interface DeliveryArea {
   name: string;
   tier: AreaTier;
+  /** Postleitzahlen der Gemeinde. Zips ist ein Ortsteil von Pegnitz (gleiche PLZ). */
   postcodes: string[];
-  /** Position auf der stilisierten Karte (viewBox 400 × 500) */
-  map: { x: number; y: number };
+  /** Ortsmitte (WGS84) – Grundlage der maßstäblichen Kartendarstellung */
+  lat: number;
+  lng: number;
   note: string;
 }
 
 export const deliveryAreas: DeliveryArea[] = [
-  { name: "Bayreuth", tier: "regular", postcodes: ["95444", "95445", "95447", "95448"], map: { x: 196, y: 150 }, note: "Regelmäßige Belieferung Montag bis Freitag" },
-  { name: "Bindlach", tier: "regular", postcodes: ["95463"], map: { x: 244, y: 78 }, note: "Regelmäßige Belieferung Montag bis Freitag" },
-  { name: "Heinersreuth", tier: "regular", postcodes: ["95500"], map: { x: 118, y: 96 }, note: "Regelmäßige Belieferung Montag bis Freitag" },
-  { name: "Creußen", tier: "scheduled", postcodes: ["95473"], map: { x: 268, y: 292 }, note: "Alle vier Wochen mittwochs" },
-  { name: "Schnabelwaid", tier: "scheduled", postcodes: ["91289"], map: { x: 214, y: 356 }, note: "Alle vier Wochen mittwochs" },
-  { name: "Zips", tier: "scheduled", postcodes: ["91257"], map: { x: 172, y: 396 }, note: "Alle vier Wochen mittwochs" },
-  { name: "Pegnitz", tier: "scheduled", postcodes: ["91257"], map: { x: 138, y: 444 }, note: "Alle vier Wochen mittwochs" },
+  { name: "Bayreuth", tier: "regular", postcodes: ["95444", "95445", "95447", "95448"], lat: 49.9456, lng: 11.5713, note: "Montag bis Freitag" },
+  { name: "Bindlach", tier: "regular", postcodes: ["95463"], lat: 49.9817, lng: 11.6142, note: "Montag bis Freitag" },
+  { name: "Heinersreuth", tier: "regular", postcodes: ["95500"], lat: 49.9667, lng: 11.5283, note: "Montag bis Freitag" },
+  { name: "Creußen", tier: "scheduled", postcodes: ["95473"], lat: 49.8447, lng: 11.6256, note: "Alle vier Wochen mittwochs" },
+  { name: "Schnabelwaid", tier: "scheduled", postcodes: ["91289"], lat: 49.8114, lng: 11.5825, note: "Alle vier Wochen mittwochs" },
+  { name: "Zips", tier: "scheduled", postcodes: ["91257"], lat: 49.7936, lng: 11.5486, note: "Alle vier Wochen mittwochs" },
+  { name: "Pegnitz", tier: "scheduled", postcodes: ["91257"], lat: 49.7561, lng: 11.5411, note: "Alle vier Wochen mittwochs" },
 ];
 
 export type PostcodeResult =
@@ -84,7 +66,7 @@ export type PostcodeResult =
   | { status: "outside" }
   | { status: "invalid" };
 
-/** Reine Frontend-Logik für den Prototyp – keine Backend-Anbindung. */
+/** PLZ-Abgleich auf Gemeindeebene. Kein verbindliches Lieferversprechen – Details klärt das Telefonat. */
 export function checkPostcode(input: string): PostcodeResult {
   const plz = input.replace(/\D/g, "");
   if (plz.length !== 5) return { status: "invalid" };
@@ -102,3 +84,6 @@ export const mainNav = [
   { href: "/liefergebiet", label: "Liefergebiet" },
   { href: "/ueber-uns", label: "Über uns" },
 ] as const;
+
+/** Nur das freigegebene Produktivsystem darf indexiert werden (siehe docs/SEO-MIGRATION.md) */
+export const isProduction = process.env.NEXT_PUBLIC_SITE_ENV === "production";
