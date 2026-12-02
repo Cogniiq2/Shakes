@@ -11,7 +11,7 @@
 | Data | Validated JSON committed to the repository | No database is justified for a price list that changes a few times a year |
 | Tests | vitest, Playwright, axe-core | `QA-REPORT.md` |
 
-Every page is prerendered at build time: 289 static outputs, of which 274 are product pages. The worker
+Every page is prerendered at build time: about 300 static outputs (274 article pages, 7 category pages, 6 collections, 11 further pages). The worker
 serves them and applies redirects and headers. There is no runtime data fetch, no API route with side
 effects, no cookie, no session.
 
@@ -33,7 +33,13 @@ data/
   categories.ts         Seven categories, tones, tile compositions
   product-images.json   Generated image manifest
 lib/
-  catalogue/            types, repository, formatting, search
+  config.ts             Validated public origin and environment (NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SITE_ENV)
+  features.ts           Feature flags and the slot for confirmed delivery terms
+  catalogue/            types, repository, formatting, search (typo-tolerant)
+  shortlist/            Merkliste model: parsing, totals in cents, text and mailto
+  enquiry.ts            Business enquiry draft
+  planner.ts            Beverage planner logic (feature off)
+  analytics.ts          Event abstraction, no provider, off
   site.ts               Business facts, delivery areas, postcode check, mailto helper
 scripts/                import-pricelist.mjs, prepare-product-images.mjs, generate-og-image.mjs
 sources/schakesbier.de/ Archived official pages and the price list PDF
@@ -79,6 +85,7 @@ line and no component changes. Client components never import the full data set;
 | Variable | Effect |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_ENV=production` | Opens `robots.txt`, removes `noindex` meta and `X-Robots-Tag`, hides preview-only notes on legal pages. Anything else is treated as staging |
+| `NEXT_PUBLIC_SITE_URL` | The confirmed public origin, for example `https://www.example.de`. **Required for production**: the build fails without it or with an invalid value. Optional on previews (defaults to `http://localhost:3000`); set it to the preview URL if social previews should work there |
 | `NEXT_STATIC_EXPORT=1` | Optional static export to `/out` (`npm run build:static`). Redirects and headers from `next.config.ts` do not apply there |
 
 There are no secrets. Nothing needs a `.env` file.
@@ -103,10 +110,22 @@ npm run images            # rebuild product images
 npm run og                # rebuild the social preview image
 ```
 
+## Module boundaries
+
+| Module | May import | Must not |
+| --- | --- | --- |
+| `lib/catalogue`, `lib/shortlist`, `lib/enquiry`, `lib/planner` | each other, `data/` | React, browser APIs (pure, unit-tested) |
+| `lib/config`, `lib/features`, `lib/site` | – | anything request-dependent |
+| `components/*` | `lib/*`, `data/*` | the raw catalogue JSON (only through `lib/catalogue`) |
+| Client components | `VariantSummary` props or `/search-index.json` | the full repository |
+
+Client-side storage: one key, `schakes-merkliste:v1`, written only after the visitor saves an article.
+View mode, filters and comparison live in the URL or in memory.
+
 ## Known trade-offs
 
-- **Deep links to filtered catalogue views** render the full list first and apply the filter on hydration,
-  because the page is static. A server-rendered variant would remove that flash at the cost of a dynamic route.
-- **CSP uses `'unsafe-inline'`** for scripts and styles, see `SECURITY-AUDIT.md`.
+- **Deep links to filtered catalogue views**: the page is static, so the filter is applied on hydration. A
+  small inline script hides the result list until then, so the unfiltered list never shows (tested).
+- **CSP uses `'unsafe-inline'` for scripts** (not for style elements any more), see `SECURITY-AUDIT.md`.
 - **Catalogue changes need a deploy.** That is intended for Phase 1 and is what Phase 2 replaces.
 - **RSC payload duplicates content in the HTML**: the homepage document is about 400 KB uncompressed, 39 KB gzipped.

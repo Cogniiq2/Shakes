@@ -5,7 +5,7 @@ The complete range of the official price list (274 articles, valid from 01.03.20
 and unit prices, a delivery-area check, and contact by phone or e-mail.
 
 **Phase 1 has no cart, no checkout, no account and no form that submits.** Orders are placed by phone or
-e-mail. The ordering platform and admin are planned as Phase 2 (`docs/PHASE-2-ADMIN-BLUEPRINT.md`).
+e-mail. Visitors can save articles to a local Merkliste, compare them and send the list as an e-mail draft. The ordering platform and admin are planned as Phase 2 (`docs/PHASE-2-ADMIN-BLUEPRINT.md`).
 
 ## Getting started
 
@@ -20,8 +20,8 @@ npm run dev          # http://localhost:3000
 | --- | --- |
 | `npm run build` / `npm start` | Production build and local server |
 | `npm run typecheck`, `npm run lint` | Static checks |
-| `npm test` | 44 unit and catalogue validation tests |
-| `npm run test:e2e` | Build, then 150+ browser, redirect, security and accessibility tests |
+| `npm test` | 71 unit and catalogue validation tests |
+| `npm run test:e2e` | Build, then about 230 browser, SEO, security and accessibility tests |
 | `npm run test:all` | Everything above |
 | `npm run cf:build` | OpenNext build for Cloudflare Workers |
 | `npm run preview` | OpenNext build and local worker runtime |
@@ -40,6 +40,7 @@ Configuration: `wrangler.jsonc` and `open-next.config.ts`. The worker is named *
 | Deploy command | `npx opennextjs-cloudflare deploy` |
 | Node version | 22 |
 | `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only. Every other build is served `noindex` |
+| `NEXT_PUBLIC_SITE_URL` | Confirmed public origin, e.g. `https://www.example.de`. Required for production: the build fails without it |
 
 All pages are prerendered. No database, no R2 cache, no secrets.
 
@@ -50,6 +51,10 @@ All pages are prerendered. No database, no R2 cache, no secrets.
 | Need | Location |
 | --- | --- |
 | Business facts (address, hours, delivery areas, postcodes) | `lib/site.ts` |
+| Public domain and environment | `lib/config.ts` (from `NEXT_PUBLIC_SITE_URL`) |
+| Feature switches and confirmed delivery terms | `lib/features.ts` |
+| Editorial collections | `data/collections.ts` |
+| Merkliste logic | `lib/shortlist/model.ts` |
 | Catalogue data | `data/catalogue/variants.json` (generated, do not edit by hand) |
 | Photo ↔ article mapping | `data/catalogue/image-map.json` |
 | Categories and their colours | `data/categories.ts` |
@@ -62,6 +67,12 @@ All pages are prerendered. No database, no R2 cache, no secrets.
 | Document | Content |
 | --- | --- |
 | `docs/PROJECT-SCOPE.md` | What Phase 1 is and is not |
+| `docs/COMPETITIVE-INTELLIGENCE.md`, `COMPETITIVE-GAP-MATRIX.md` | Competitor findings and gaps (evidence in `docs/research/`) |
+| `docs/CONVERSION-STRATEGY.md`, `COMMERCIAL-OFFER-STRATEGY.md` | Customer paths, offer proposals for the client |
+| `docs/SEO-KEYWORD-MAP.md`, `SEO-ARCHITECTURE.md`, `LOCAL-SEO-GROWTH-PLAN.md` | Keyword-to-page map, indexing rules, local plan |
+| `docs/ANALYTICS-STRATEGY.md` | Measurement design (switched off) |
+| `docs/PHOTOGRAPHY-ART-DIRECTION.md` | Shot list and specifications |
+| `docs/PHASE-2-INTEGRATION-ROADMAP.md` | How ordering and admin attach to this code |
 | `docs/BASELINE-AUDIT.md` | State of the prototype before this release |
 | `docs/CREATIVE-DIRECTION.md` | Palette, type, imagery, voice |
 | `docs/MOTION-SYSTEM.md` | Animation inventory and rules |
@@ -82,12 +93,13 @@ All pages are prerendered. No database, no R2 cache, no secrets.
 | Branch | Content |
 | --- | --- |
 | `phase1-production` | This release |
+| `phase1-baseline-2026-12-02` | State before the second round |
 | `prototype-baseline` | The earlier prototype with simulated shop. Reference only, never deploy |
 | `source-documents` | Archived official pages and price list |
 
 ## Status
 
 Technically ready for a staging deployment. **Not ready for public launch** until the items marked as
-blockers in `docs/CLIENT-CONFIRMATION-REQUIRED.md` are resolved: legal data for the Impressum, the
+blockers in `docs/CLIENT-CONFIRMATION-REQUIRED.md` are resolved: the legal entity and domain questions, legal data for the Impressum, the
 contradiction between price list and service page on delivery terms, usage rights for product photos, and
 approval of the German copy.

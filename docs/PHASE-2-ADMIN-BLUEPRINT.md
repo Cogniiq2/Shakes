@@ -1,6 +1,8 @@
 # Phase 2 blueprint: ordering platform and admin (target early 2027)
 
-Design document only. Nothing here is implemented.
+Design document only. Nothing here is implemented. How it attaches to the existing code: `PHASE-2-INTEGRATION-ROADMAP.md`.
+
+Additions since the first version: `collections` and `collection_items` (editorial selections, later approved bundles), `enquiry_selections` (a customer's Merkliste, explicitly not an order), `recurring_orders` (customer, items, rhythm, next date), `vat_rates` per product, `deposit_ledger` (charged, returned, balance per customer), `roles` and `permissions`, `notification_events`. Orders store immutable snapshots of name, pack, price, deposit and VAT rate per line.
 
 ## Goal
 

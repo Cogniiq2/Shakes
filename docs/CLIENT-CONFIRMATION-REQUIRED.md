@@ -15,6 +15,22 @@ Questions only Achim Schake can answer. Until then the site uses the neutral wor
 | A6 | Supervisory authority | "[bitte eintragen]" | Whether any applies | N |
 | A7 | Privacy policy | Rewritten to describe the new site truthfully (no cookies, no tracking, no forms) | Review by a lawyer or data-protection adviser; confirm the hosting provider and its data-processing agreement | L |
 
+## A2. Company identity (new findings, launch blockers)
+
+Reported by commercial-register aggregators on 2026-12-02; **not verified against an official extract**
+(`docs/research/identity-2026-12-02.md`). The site keeps the existing identity until you decide.
+
+| # | Item | What was found | Needed | |
+| --- | --- | --- | --- | --- |
+| A8 | Legal entity | "Getränke Service Schake & Volz GmbH", AG Bayreuth HRB 8755, Esbachgraben 3, 95463 Bindlach, first entry reported 17.08.2026, spin-off from the e.K. reported 18.09.2026 | Which entity operates the delivery service today? Official register extract | L |
+| A9 | Sole proprietorship | Registered as "Schake´s Bier Getränkeheimdienst e. K.", HRA 4615 (the website says "Getränkehandel e.K.") | Does it still exist? Exact name | L |
+| A10 | Brand | Site says "Schake's Bier" | Does the consumer brand stay, or change with the GmbH? | L |
+| A11 | Address | Teichweg 14, Bayreuth on every listing; Bindlach only in the register data | Legal seat, operating location, and whether customers may visit either | L |
+| A12 | New domain | Reported as bought; neither spelling resolves to a site | Exact domain, registrar account, and whether the old domain stays under your control | L |
+| A13 | Old domain | schakesbier.de on Jimdo | Who can change its DNS and redirects | L |
+| A14 | Google Business Profile | Not visible from here | Does one exist, under which name and login? | L for local SEO |
+| A15 | Opening vs. contact hours | Published as "Öffnungszeiten" | Are these walk-in hours or phone hours? | N |
+
 ## B. Conflicts between official sources
 
 | # | Topic | Price list 03/2026 | Website "Unser Service" | Site wording now | |
@@ -38,6 +54,20 @@ Once decided, the answers go into `lib/site.ts` and the FAQ arrays on `/privatku
 | C7 | Only single-variety crates, no mixed crates | N |
 | C8 | Gastro bottles only on pre-order | N |
 | C9 | The price list of 01.03.2026 is still the current one | L |
+
+## C2. Commercial features built but switched off until approved
+
+| # | Feature | Switch | Decision needed |
+| --- | --- | --- | --- |
+| C10 | Delivery terms as figures (from X crates, fee, lead time) | `confirmedDeliveryTerms` in `lib/features.ts` | B1–B3 |
+| C11 | Beverage planner for parties | `features.planner` | Do you offer event supply? Return of unopened crates? |
+| C12 | Review link or display | `features.reviews` | Which profile is official (Google, ProvenExpert)? |
+| C13 | Usage measurement | `features.analytics` | Yes or no, and which provider |
+| C14 | Recurring delivery for households and offices | not built as an offer; the business enquiry asks for a preferred rhythm | Do you offer standing orders? |
+| C15 | Upper floors, lift, carrying service | not stated | Any restriction? |
+| C16 | Equipment rental, goods on commission | not stated | Offered? |
+| C17 | First-order or referral incentive | not shown | See `COMMERCIAL-OFFER-STRATEGY.md` |
+| C18 | Most-ordered articles | collections say "Unsere Auswahl" | A list of real top sellers, if you want them featured |
 
 ## D. Catalogue
 

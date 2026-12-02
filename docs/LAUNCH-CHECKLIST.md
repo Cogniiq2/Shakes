@@ -14,6 +14,8 @@ client's domain requires the project owner's explicit approval.
 - [ ] Usage rights for all product photos (E1)
 - [ ] German copy approved (F4)
 - [ ] Domain, DNS and mail hosting details; Cloudflare account (F1, F2)
+- [ ] Legal entity, brand, address and domain decisions (A8–A13)
+- [ ] Google Business Profile access (A14)
 
 References are to `CLIENT-CONFIRMATION-REQUIRED.md`.
 
@@ -49,7 +51,8 @@ References are to `CLIENT-CONFIRMATION-REQUIRED.md`.
 
 ## 5. Go-live
 
-- [ ] Set `NEXT_PUBLIC_SITE_ENV=production` in the production environment and rebuild
+- [ ] Set `NEXT_PUBLIC_SITE_ENV=production` **and** `NEXT_PUBLIC_SITE_URL=https://<confirmed domain>` in the production environment and rebuild. The build fails if the URL is missing or invalid
+- [ ] Put the preview hostname behind Cloudflare Access so staging is not publicly reachable
 - [ ] Attach `www.schakesbier.de`; redirect the apex to `www` (canonical host)
 - [ ] TLS: full (strict), "Always use HTTPS", minimum TLS 1.2
 - [ ] Verify: `/robots.txt` allows crawling, no `X-Robots-Tag: noindex`, `/sitemap.xml` loads

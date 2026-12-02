@@ -26,6 +26,13 @@ Explicitly **not** in Phase 1, and removed from the prototype:
 
 Requests to `/warenkorb`, `/bestellen`, `/konto` are permanently redirected (see `next.config.ts`).
 
+### Added in the second round
+
+Merkliste (local, non-binding), list view, comparison, price and regional filters, typo-tolerant search,
+seven category pages, six editorial collections, business enquiry draft, centrally configured origin,
+feature switches. Built but switched off: beverage planner, review display, analytics, delivery terms as
+figures.
+
 ## Phase 2 (planned for early 2027): ordering platform and admin
 
 Documentation only in this release, see `PHASE-2-ADMIN-BLUEPRINT.md`. No database, no auth, no payment code

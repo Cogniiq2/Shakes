@@ -58,6 +58,7 @@ test.describe("Sicherheit und Indexierung", () => {
     expect(h["content-security-policy"]).toContain("default-src 'self'");
     expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
     expect(h["content-security-policy"]).toContain("object-src 'none'");
+    expect(h["content-security-policy"]).toMatch(/style-src 'self';/);
     expect(h["strict-transport-security"]).toBe("max-age=15552000");
     expect(h["strict-transport-security"]).not.toMatch(/preload|includeSubDomains/i);
     expect(h["x-content-type-options"]).toBe("nosniff");

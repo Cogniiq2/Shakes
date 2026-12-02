@@ -53,3 +53,21 @@ says what happens instead ("Den Termin stimmen wir bei Ihrer Bestellung ab").
 
 Gradient-mesh SaaS backgrounds, glass cards everywhere, emoji, fake metrics, auto-playing sliders, marquee
 tickers (the prototype had one; it is now a static list), fade-in on every element, WebGL for its own sake.
+
+## Second-round review
+
+What was kept: palette, type pairing, real-bottle compositions, the carousel, small radii.
+
+What was changed and why:
+
+| Before | Problem | Now |
+| --- | --- | --- |
+| Three-step "so geht's" row and a product grid on the homepage | Generic pattern, pushed the delivery answer down | Postcode check under the hero, editorial collections, four numbered reasons as a typographic list |
+| Brand names as a moving ticker, later as two brand walls | Repetition | One regional brand list |
+| White text on the amber beer tile used as a page hero | Contrast below 4.5:1 for body text | Beer page uses bottle green; amber stays for the tile with large type only |
+| Catalogue only as photo grid | 199 monogram tiles look unfinished | Compact list view where a missing photo does not matter; category pages are lists by design |
+| Logo with tagline on phones | Pushed the menu off-screen at 400–480 px | Tagline from 640 px, word mark only below 400 px |
+
+Still weak, stated plainly: audience and about sections rely on compositions of the same product photos
+because no real business photography exists. That is the largest remaining visual gap and cannot be solved
+in code.

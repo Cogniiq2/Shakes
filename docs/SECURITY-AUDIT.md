@@ -34,7 +34,7 @@ HTML responses (`next.config.ts`), verified in `wrangler dev`:
 
 | Header | Value |
 | --- | --- |
-| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests` |
+| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests` |
 | Strict-Transport-Security | `max-age=15552000` |
 | X-Content-Type-Options | `nosniff` |
 | X-Frame-Options | `DENY` |
@@ -49,8 +49,11 @@ Static assets (`public/_headers`): `nosniff`, `X-Frame-Options`, `Referrer-Polic
 
 ### Residual risks, stated plainly
 
-- **`'unsafe-inline'` in `script-src` and `style-src`.** Next.js emits inline bootstrap scripts on
-  prerendered pages, and nonces would force every page to render dynamically. With no user-generated
+- **`'unsafe-inline'` in `script-src`.** Next.js emits inline bootstrap scripts on prerendered pages whose
+  content differs per page. Nonces would force every page to render dynamically; hashes would need one
+  header per page, generated at build time, which the worker's static routing does not support today.
+  **Styles were tightened in this round:** inline `<style>` elements are now forbidden (`style-src 'self'`);
+  only style attributes remain allowed, which the animation library needs and which cannot run script. With no user-generated
   content, no third-party origin allowed and no form target, the practical exposure is small, but the CSP
   does not stop an inline-script injection if one were found. Phase 2 moves to nonces.
 - **HSTS has no `includeSubDomains` and no `preload`.** Deliberate: sub-domains and the mail setup of
@@ -58,10 +61,28 @@ Static assets (`public/_headers`): `nosniff`, `X-Frame-Options`, `Referrer-Polic
 - **Header behaviour on Cloudflare was verified locally, not on a deployed worker.** Re-check with
   `curl -I` on the staging URL (`LAUNCH-CHECKLIST.md`).
 
+## Second review (after Merkliste, comparison, category pages)
+
+| # | Area | Finding | Status |
+| --- | --- | --- | --- |
+| S13 | Local storage | The Merkliste reads data a user or another script could have altered | **Mitigated.** `parseStored` accepts only ids matching `^[a-z0-9-]{1,80}$`, clamps quantities to 1–99, caps 60 entries and 20 kB, drops duplicates and unknown shapes. Values are rendered as text by React. Unit and browser tests include a script payload |
+| S14 | `mailto:` construction | User text flows into subject and body | **Mitigated.** Both are `encodeURIComponent`-encoded; line breaks are stripped from subjects; a test asserts no `cc`/`bcc`/`to` parameter can be injected. The recipient is fixed |
+| S15 | Open redirects | New routes and the origin setting | **None.** All redirect targets are fixed internal paths; the origin is never taken from the request; `absoluteUrl` rejects anything that is not an internal path |
+| S16 | Domain configuration | A wrong or preview domain could become canonical | **Mitigated.** Build-time validation, tested with nine invalid values |
+| S17 | Inline script for filter links | One new inline script (`dataset.shopPending`) | Static string, no user input. Covered by the existing `script-src` |
+| S18 | Exposed files | `.env`, `.git`, `package.json`, `wrangler.jsonc`, data and source folders, source maps | **Not served** (404). No source maps are emitted |
+| S19 | Build-tool advisories | 7 remain (wrangler, miniflare, @opennextjs/cloudflare, @opennextjs/aws, terser, @node-minify/terser, ws) | **Open.** Assessed, not dismissed: they affect the local dev server and build machine (a malicious page or network peer could attack `wrangler dev`; terser can leak source through source maps, which are not emitted here). None of this code is in the deployed worker. Mitigation: do not expose `wrangler dev` to a network, build in CI, update when fixed versions exist. `npm audit fix --force` would downgrade the toolchain and is not applied |
+| S20 | Third parties | Analytics abstraction added | No provider, no request. Test still asserts zero third-party requests and zero cookies |
+| S21 | Clipboard | "Copy" buttons | Write-only, user-initiated; nothing is read from the clipboard |
+
+Reference used for the checklist: OWASP Top 10 categories (injection, security misconfiguration, vulnerable
+components, integrity failures) as far as they apply to a static site without authentication.
+
 ## Privacy-relevant behaviour (verified by test)
 
 - No request to any other origin on `/`, `/sortiment/`, `/kontakt/`.
-- No cookies, nothing in `localStorage` or `sessionStorage`.
+- No cookies. Nothing in `localStorage` or `sessionStorage` on a normal visit; one key appears only after the
+  visitor saves an article to the Merkliste and is removed by "Merkliste leeren".
 - The postcode check, the search and the e-mail composer run entirely in the browser.
 
 ## Recommendations before launch

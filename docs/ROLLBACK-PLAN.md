@@ -15,6 +15,7 @@
 | Prototype before this release | Branch `prototype-baseline` (commit `79211c0`) |
 | Earlier default branch | `claude/elegant-dirac-jcdl13`, untouched by this work |
 | Official source documents | Branch `source-documents`, merged into `phase1-production` |
+| State before the second round (Merkliste, categories, SEO) | Branch `phase1-baseline-2026-12-02` (commit `ae55fe1`) |
 | This release | Branch `phase1-production` |
 
 No history was rewritten and no branch was deleted or force-pushed.

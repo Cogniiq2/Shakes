@@ -12,14 +12,17 @@ const dev = process.env.NODE_ENV === "development";
 
 /**
  * Content-Security-Policy.
- * 'unsafe-inline' bei script-src/style-src ist ein dokumentiertes Restrisiko: Next.js bettet auf
+ * 'unsafe-inline' bei script-src ist ein dokumentiertes Restrisiko: Next.js bettet auf
  * vorgerenderten Seiten Inline-Skripte ein, Nonces würden dynamisches Rendern jeder Seite erzwingen.
  * Es gibt keine Drittanbieter-Quellen, keine Formularziele und kein Framing. Siehe docs/SECURITY-AUDIT.md.
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
+  // Stylesheets nur von der eigenen Domain; Inline-<style>-Elemente sind verboten. Erlaubt bleiben style-Attribute,
+  // die die Animationsbibliothek setzt (kein Skript-Risiko, nur Darstellung).
+  `style-src 'self'${dev ? " 'unsafe-inline'" : ""}`,
+  "style-src-attr 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws:" : ""}`,

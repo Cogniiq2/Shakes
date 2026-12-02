@@ -56,3 +56,20 @@ scroll distance and said nothing the hero and carousel do not say with photograp
 It ran a second product showcase next to the hero and the catalogue, needed WebGL for a first impression,
 and took control of a long scroll distance. The carousel keeps the idea (one bottle, one mood at a time) and
 puts the visitor in control.
+
+## Second-round changes
+
+- **Carousel gesture energy.** The speed of the swipe sets spring stiffness and exit duration (factor 1 to
+  1.8), so a fast flick resolves faster than a slow drag. Mostly vertical gestures never change the slide.
+- **Background word** no longer uses `popLayout`, which injected a `<style>` element; both words now share
+  one grid cell. This allowed a stricter CSP.
+- **Interrupted and repeated gestures** are handled by one state `[index, direction]`; a new input during a
+  transition simply retargets. Covered by the rapid-input test.
+- **Not adopted:** shared-element view transitions between catalogue and product page. The Motion view
+  API depends on the browser View Transitions API, which is not available in every engine the site must
+  support, and the site could not be tested outside Chromium. Revisit after a cross-browser pass.
+- **References:** the two studio case studies named in the brief could not be opened from the build
+  environment and are not in the search index; nothing is claimed about them. Motion's drag,
+  AnimatePresence and layout documentation was consulted through index snippets
+  (`docs/research/seo-guidance-2026-12-02.md`).
+- GSAP and WebGL remain unused: nothing here needs a timeline scrubber or 3D.

@@ -110,15 +110,15 @@ export function Showcase({ slides }: { slides: ShowcaseSlide[] }) {
       </AnimatePresence>
 
       {/* Hintergrund-Typografie */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[13%] -z-10 flex justify-center overflow-hidden lg:top-[9%]">
-        <AnimatePresence initial={false} custom={dir} mode="popLayout">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[13%] -z-10 grid justify-items-center overflow-hidden lg:top-[9%]">
+        <AnimatePresence initial={false} custom={dir}>
           <motion.span
             key={index}
             custom={dir}
             initial={reduce ? { opacity: 0 } : { opacity: 0, x: `${dir * 12}%` }}
             animate={{ opacity: 1, x: "0%", transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: `${dir * -12}%`, transition: { duration: 0.4 } }}
-            className="select-none whitespace-nowrap font-serif text-[clamp(6.5rem,27vw,22rem)] italic leading-none tracking-[-0.04em]"
+            className="col-start-1 row-start-1 select-none whitespace-nowrap font-serif text-[clamp(6.5rem,27vw,22rem)] italic leading-none tracking-[-0.04em]"
             style={{ color: slide.fg, opacity: 1, WebkitTextFillColor: "transparent", WebkitTextStroke: `1px ${hair}` }}
           >
             {slide.word}

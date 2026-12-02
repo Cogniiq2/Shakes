@@ -129,6 +129,18 @@ npm test
    and update `site.priceList` in `lib/site.ts`.
 5. Slugs are derived from name and pack. If a product is renamed, add a redirect in `next.config.ts`.
 
+## Re-verification on 2026-12-02
+
+The catalogue was reconciled again without changes to the data: 274 rows, article numbers identical to the
+PDF text, six regression rows, 26 null deposits, one duplicate number (4912), unit prices recomputed from
+cents and millilitres, every image mapping resolving to existing files (now three sizes per photo). The
+importer reproduces `variants.json` byte for byte. Whether a price list newer than 03/2026 exists could not
+be checked: the client's website is not reachable from the build environment, and search-index snippets
+show only "Preisliste 0326". Client item C9 stays open.
+
+New guards: no article slug may equal a category slug or reserved path; collections may reference only
+existing article numbers.
+
 ## Limits
 
 The import is as correct as the PDF text layer. It has been cross-checked by count and by article number,

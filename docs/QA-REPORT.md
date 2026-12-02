@@ -2,21 +2,40 @@
 
 State: branch `phase1-production`, staging build (`npm run build`), Chromium via Playwright 1.63.
 
-## Automated results
+## Automated results (second round, 2026-12-02)
 
 | Suite | Command | Result |
 | --- | --- | --- |
 | Type check | `npm run typecheck` | Pass |
-| Lint (ESLint, `eslint-config-next`) | `npm run lint` | Pass, 0 warnings |
-| Unit and data validation | `npm test` | 44 of 44 pass |
-| Browser, desktop 1440×900 and mobile (Pixel 7) | `npm run test:e2e` | 155 pass, 3 skipped, 0 fail |
-| Production build | `npm run build` | 289 static pages |
-| Cloudflare build | `npm run cf:build`, `wrangler deploy --dry-run` | Pass |
+| Lint | `npm run lint` | Pass, 0 warnings |
+| Unit and data validation | `npm test` | 71 of 71 pass |
+| Browser, desktop 1440×900 and mobile (Pixel 7) | `npm run test:e2e` | 229 pass, 3 skipped, 0 fail |
+| Production build | `npm run build` | about 300 static pages |
+| Production guard | build with `NEXT_PUBLIC_SITE_ENV=production` and no URL | Fails as intended |
 
-The three skips are intentional and conditional: two tests apply only to mobile and one only to desktop.
-No test was weakened, disabled or stubbed to obtain a pass. Two tests were corrected during the work because
-the test itself was wrong (it typed before the page was interactive, and it counted PDF rows with a pattern
-that spanned line breaks); both are described in the commit history.
+First round for comparison: 44 unit, 155 browser tests.
+
+The three skips are intentional and conditional (viewport-specific). No test was weakened, disabled or
+stubbed. Tests corrected because the test itself was wrong are named in the commit history; in this round:
+the scroll helper stopped before the real page end once sections rendered lazily, and a Punycode literal
+in a new test was mistyped.
+
+**Defects the new tests found and that were fixed:** eight article pages shared a title with their Glas/PET
+or Gastro twin; the menu button left the screen on phones 400–480 px wide after the Merkliste icon was
+added (and again below 360 px); a URL-sync callback reset catalogue filters after every change.
+
+### Added coverage in this round
+
+| Area | Checks |
+| --- | --- |
+| Merkliste | Nothing stored before saving; add, quantity, totals in cents (goods and deposit separately), notice text, mail draft content, clearing removes the storage key; tampered storage ignored; removed articles and changed prices reported; long lists fall back to copy |
+| Catalogue | List view in the URL, comparison dialog with all rows and highlighted litre price, shared filter link never shows unfiltered results, back button restores the category, typo search |
+| SEO | Every sitemap URL: 200, self-canonical, unique title, description; all 274 articles linked from category pages without JavaScript; filter URLs canonical to the catalogue; Merkliste noindex; planner 404 |
+| Config | Nine invalid production origins rejected, IDN to Punycode, staging defaults |
+| Security | Storage payloads, mailto header injection, URL parameter payload, stricter style CSP |
+| Header | All controls inside the viewport at 320, 360, 390, 412, 430, 480 px |
+| Carousel | Rapid overlapping inputs, vertical gesture does not change the slide |
+| Flags | Planner, reviews, analytics off; delivery terms neutral while unconfirmed |
 
 ### What the browser tests cover
 
@@ -86,9 +105,11 @@ No remote deployment was made: this environment has no Cloudflare credentials, b
 | # | Item | Severity |
 | --- | --- | --- |
 | Q1 | Simulated LCP on mobile product pages is 3.0 s (target 2.5 s); 2.1 s with applied throttling | Low |
-| Q2 | A shared link to a filtered catalogue view shows the unfiltered list until the page hydrates | Low |
+| Q2 | Fixed in the second round: shared filter links no longer show unfiltered results | – |
 | Q3 | 199 of 224 product families have no photo | Content |
 | Q4 | Safari, Firefox and real devices untested | Medium, before launch |
 | Q5 | No screen-reader test | Medium, before launch |
 | Q6 | Legal data incomplete, source conflicts open, image rights unverified | Launch blockers, see `CLIENT-CONFIRMATION-REQUIRED.md` |
 | Q7 | German copy not yet approved by the client | Before launch |
+| Q8 | Competitor sites, Google documentation and the client's live site could not be opened from the build environment; research is search-index level | Medium, verify by hand |
+| Q9 | Structured data not run through Google's Rich Results Test (needs a public URL) | Before launch |

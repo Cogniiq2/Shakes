@@ -125,3 +125,6 @@ Suggested order: first the 38 beer families without a photo (most visible catego
 - **Veldensteiner** (3): Landbier (5312); Weißbier Hell (5314); Pils (5316)
 - **Vita Malz** (1): Vita Malz (6810)
 - **Volvic** (4): Touch Rote Früchte (2183); Touch Kirsche (2184); Tee Pfirsich (8181); Tee Zitrone (8182)
+
+Coverage re-verified 2026-12-02: 25 of 224 families, unchanged. No photo was added in this round because no
+rights-cleared material was available. Shooting guide: `PHOTOGRAPHY-ART-DIRECTION.md`.

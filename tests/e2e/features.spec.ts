@@ -136,6 +136,28 @@ test.describe("Getränke-Karussell", () => {
     expect(await stage.evaluate((el) => getComputedStyle(el).touchAction)).toBe("pan-y");
   });
 
+  test("schnelle, sich überholende Eingaben enden im richtigen Zustand", async ({ page }) => {
+    const next = page.getByRole("button", { name: "Nächstes Getränk" });
+    await next.click(); await next.click(); await next.click();
+    await page.getByRole("button", { name: "Vorheriges Getränk" }).click();
+    await expect(title(page)).toHaveText("Maisel's Weisse Original");
+    await expect(page.getByRole("tab", { selected: true })).toContainText("Maisel's Weisse Original");
+    // Nach Abschluss der Übergänge steht genau eine Flasche auf der Bühne
+    await page.waitForTimeout(1400);
+    await expect(page.locator('section[aria-roledescription="Karussell"] .cursor-grab img')).toHaveCount(1);
+  });
+
+  test("überwiegend vertikale Geste wechselt das Getränk nicht", async ({ page }) => {
+    const stage = page.locator('section[aria-roledescription="Karussell"] .cursor-grab');
+    const box = (await stage.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.3);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 - 70, box.y + box.height * 0.3 + 160, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+    await expect(title(page)).toHaveText("Bayreuther Hell");
+  });
+
   test("läuft nicht von allein (kein Autoplay)", async ({ page }) => {
     await page.waitForTimeout(6000);
     await expect(title(page)).toHaveText("Bayreuther Hell");

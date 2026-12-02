@@ -64,6 +64,31 @@ So with real throttling LCP is inside the target on all three, and the weak spot
 The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
 remaining cost, and neither statement is proven until field data exists.
 
+## Second round (after Merkliste, list view, comparison, category and collection pages)
+
+Same method, one run each, production-mode build with a placeholder origin.
+
+| Page | Form factor | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT | Transfer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 99 | 100 | 100 | 100 | 1.0 s | 0 | 130 ms | 710 KB |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 1205 KB |
+| `/sortiment/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 90 ms | 826 KB |
+| `/sortiment/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 1072 KB |
+| `/sortiment/bier/` (category) | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 100 ms | 544 KB |
+| `/sortiment/bier/` | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | 0 ms | 685 KB |
+| article page | mobile | 93 | 100 | 100 | 100 | **3.2 s** | 0 | 80 ms | 468 KB |
+| `/auswahl/fuer-zuhause/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 110 ms | 527 KB |
+| `/firmen-gastronomie/` | mobile | 99 | 100 | 100 | 100 | 0.9 s | 0 | 130 ms | 453 KB |
+| `/liefergebiet/` | mobile | 97 | 100 | 100 | 100 | 0.9 s | 0 | 200 ms | 355 KB |
+| `/merkliste/` | mobile | not measured (run aborted twice with a Lighthouse navigation error) | 100 | 100 | 66 (noindex by design) | – | – | – | 454 KB |
+
+The new features did not cost performance: homepage transfer rose by about 50 KB. The article-page LCP
+finding from the first round is unchanged and still open (simulated 3.0–3.4 s, 2.1 s with applied
+throttling).
+
+**Budgets to hold** (mobile, transferred): homepage ≤ 800 KB, catalogue ≤ 900 KB, article page ≤ 500 KB,
+JavaScript per page ≤ 260 KB, CLS 0, Lighthouse mobile performance ≥ 90.
+
 ## What changed the numbers
 
 | Change | Effect |

@@ -4,11 +4,11 @@
 
 | Item | Implementation |
 | --- | --- |
-| Titles | Unique per page, template `%s | Schake's Bier Bayreuth`; product pages "Name Gebinde" |
+| Titles | Unique per page (tested), homepage "Getränkelieferdienst Bayreuth | Schake's Bier", template `%s | Schake's Bier Bayreuth` |
 | Descriptions | Unique per page; product pages include price, deposit and article number |
-| Canonicals | Every page, with trailing slash, on `https://www.schakesbier.de` |
+| Canonicals | Every page, with trailing slash, on the configured origin |
 | Headings | Exactly one `h1` per page (tested), ordered headings |
-| Sitemap | `/sitemap.xml`: 9 pages + 274 product pages |
+| Sitemap | `/sitemap.xml`: 10 core pages, 7 categories, 6 collections, 274 articles (see `SEO-ARCHITECTURE.md`) |
 | robots.txt | Production: allow all, sitemap listed. Staging: `Disallow: /` |
 | Open Graph / Twitter | Site-wide image `/og.jpg` (1200×630); product pages use the product photo when one exists |
 | Language | `lang="de"`, `og:locale de_DE` |
@@ -48,6 +48,44 @@ Source URLs were taken from the archived sitemap in `sources/schakesbier.de/`.
 
 Also redirected: the prototype's product URLs (`/sortiment/<photo-name>/`) and the removed commerce routes.
 All redirects are covered by `tests/e2e/site.spec.ts`.
+
+## Domain: nothing is assumed
+
+The new domain is unconfirmed. Neither `getränke-bayreuth.de` nor `getraenke-bayreuth.de` could be shown
+to belong to the client (no website, no search-index entry, registry not queried). The code contains no
+domain: the origin comes from `NEXT_PUBLIC_SITE_URL`, validated in `lib/config.ts`.
+
+| Rule | Implementation |
+| --- | --- |
+| One place | Canonicals, sitemap, robots, JSON-LD ids and URLs, Open Graph all read `siteOrigin` |
+| No guessing | A production build without the variable fails; non-https, paths, credentials, ports, `workers.dev` and placeholder TLDs are rejected |
+| Never from the request | The Host header is not used anywhere |
+| Umlaut domains | May be entered in Unicode; the Punycode form is used technically. Google treats both as equivalent. Pick one host (with or without `www`) and redirect the other |
+
+An exact-match domain is not a ranking advantage by itself. The reason to move would be branding and
+memorability, weighed against the risk below.
+
+## Two scenarios
+
+**A. Stay on schakesbier.de.** Lowest risk. Only the URL map below applies. Recommended unless the business
+is really being renamed.
+
+**B. Move to the new domain.** Needs control of the old domain's DNS. Then:
+
+1. Launch the new site on the new domain with the redirects from this repository.
+2. On the old domain, 301 every old URL to its **specific** new equivalent (table below), not to the homepage.
+   One hop only: old URL → final new URL.
+3. Keep the old domain registered and redirecting for at least a year, preferably permanently.
+4. Search Console: verify both domains as Domain properties in the same account, submit the new sitemap,
+   then use the Change of Address tool (domain-level moves only; needs the homepage redirect in place).
+5. Update Google Business Profile website URL, directory listings and social profiles to the new domain.
+6. Do not touch MX, SPF, DKIM or DMARC of the old domain while mail still runs on it.
+
+If the client does **not** control the old domain: no redirects are possible. Then keep the old site online
+with a visible link to the new one for as long as possible, update every citation by hand, and expect the
+new domain to start without inherited signals.
+
+Rankings normally fluctuate for some weeks after a domain change even when everything is done correctly.
 
 ## Migration steps
 
