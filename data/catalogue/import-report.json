@@ -1,0 +1,68 @@
+{
+  "source": {
+    "pdf": "sources/schakesbier.de/Preisliste-0326.pdf",
+    "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf",
+    "version": "2026-03",
+    "validFrom": "2026-03-01",
+    "pages": 13
+  },
+  "sourceRows": 274,
+  "importedVariants": 274,
+  "productFamilies": 224,
+  "brands": 52,
+  "byCategory": {
+    "alkoholfrei-malz": 13,
+    "bier": 49,
+    "gastro": 17,
+    "limonaden-cola": 61,
+    "saefte-schorlen": 39,
+    "wasser": 69,
+    "wein-spirituosen": 26
+  },
+  "bySubcategory": {
+    "biere": 44,
+    "biermischgetraenke": 5,
+    "gastro-flaschen": 17,
+    "leicht-alkoholfrei-malz": 13,
+    "limonaden-cola": 61,
+    "mineralwasser": 62,
+    "rotwein-rose": 6,
+    "saefte-schorlen": 36,
+    "spezialitaeten": 9,
+    "teegetraenke": 3,
+    "wasser-mit-geschmack": 7,
+    "weisswein": 11
+  },
+  "bySourceCategory": {
+    "Biere": 44,
+    "Biermischgetränke": 5,
+    "Gastro-Flaschen (nur auf Vorbestellung erhältlich)": 17,
+    "Leichte und Alkoholfreie Biere, Malzgetränke": 13,
+    "Limonaden, Cola, Cola-Mix": 61,
+    "Privat-Weingut Schmitt – Rotweine": 6,
+    "Privat-Weingut Schmitt – Spezialitäten": 9,
+    "Privat-Weingut Schmitt – Weißweine": 11,
+    "Säfte, ACE-Getränke, Schorlen, Sportschorlen": 36,
+    "Teegetränke": 3,
+    "Wasser mit Geschmack": 7,
+    "Wasser": 62
+  },
+  "byPackCode": {
+    "Glas": 26,
+    "Glas-MW": 176,
+    "PET-EW": 30,
+    "PET-MW": 42
+  },
+  "duplicateArticleNumbers": [
+    {
+      "articleNumber": "4912",
+      "entries": [
+        "Plassenburg Johannisbeer schwarz 6x1,0",
+        "Plassenburg Traube Rot/Weiß 6x1,0"
+      ]
+    }
+  ],
+  "depositNotListed": 26,
+  "unparsed": [],
+  "problems": []
+}

@@ -1,0 +1,657 @@
+Schake´s Bier Getränkeheimdienst Preisliste
+Gültig ab 01.03.2026                   MW=MEHRWEG;        EW=EINWEG
+
+Art.Nr. Produkt                                      Preis in €    Pfand in €   Flaschen
+
+         Wasser:
+
+   1013 Adelholzener Classic 12x0,75                       12,00         3,30   Glas-MW
+
+   1014 Adelholzener Sanft 12x0,75                         12,00         3,30   Glas-MW
+
+   1015 Adelholzener Naturell 12x0,75                      12,00         3,30   Glas-MW
+
+   1991 Alasia Perle Spritzig 12x1,0                       11,00         3,30   PET-MW
+
+   1992 Alasia Perle Medium 12x1,0                         11,00         3,30   PET-MW
+
+   1041 Bad Brambacher Spritzig 9x1.0                      11,00         3,75    PET-EW
+
+   1042 Bad Brambacher Medium 9x1.0                        11,00         3,75    PET-EW
+
+   1043 Bad Brambacher Naturell 9x1,0                      11,00         3,75    PET-EW
+
+   1044 Bad Brambacher Spritzig 20x0,5                     13,00         6,50    PET-EW
+
+   1045 Bad Brambacher Medium 20x0,5                       13,00         6,50    PET-EW
+
+   1046 Bad Brambacher Naturell 20x0,5                     13,00         6,50    PET-EW
+
+   1047 Bad Brambacher Spritzig 12x0,7                     11,00         3,30   Glas-MW
+
+   1048 Bad Brambacher Medium 12x0,7                       11,00         3,30   Glas-MW
+
+   1040 Bad Brambacher Sanft 12x0,7                        11,00         3,30   Glas-MW
+
+   1049 Bad Brambacher Naturell 12x0,7                     11,00         3,30   Glas-MW
+
+   1331 Basinus Aktiv 12x1,0                               10,00         3,30   PET-MW
+
+   1332 Basinus Medium 12x1,0                              10,00         3,30   PET-MW
+
+   1079 Frankenbrunnen Spritzig 11x0,5                      9,50         3,15   PET-MW
+
+   1070 Frankenbrunnen Medium 11x0,5                        9,50         3,15   PET-MW
+
+   1910 Frankenbrunnen Naturell 11x0,5                      9,50         3,15   PET-MW
+
+
+                                                                                           1
+1071 Frankenbrunnen Spritzig 12x0,7      11,00   3,30   Glas-MW
+
+1072 Frankenbrunnen Medium 12x0,7        11,00   3,30   Glas-MW
+
+1073 Frankenbrunnen Sanft 12x0,7         11,00   3,30   Glas-MW
+
+1074 Frankenbrunnen Naturelle 12x0,7     11,00   3,30   Glas-MW
+
+1075 Frankenbrunnen Spritzig 12x1,0      13,00   3,30   PET-MW
+
+1076 Frankenbrunnen Medium 12x1,0        13,00   3,30   PET-MW
+
+1077 Frankenbrunnen Sanft 12x1,0         13,00   3,30   PET-MW
+
+1078 Frankenbrunnen Naturelle 12x1,0     13,00   3,30   PET-MW
+
+1091 Gerolsteiner Sprudel 12x1,0         15,00   3,30   PET-MW
+
+1092 Gerolsteiner Medium 12x1,0          15,00   3,30   PET-MW
+
+1096 Gerolsteiner Naturell 12x1,0        15,00   3,30   PET-MW
+
+1097 Gerolsteiner Sprudel 12x0,75        15,00   3,30   Glas-MW
+
+1098 Gerolsteiner Medium 12x0,75         15,00   3,30   Glas-MW
+
+1191 Höllensprudel Classic 12x0,75       12,00   3,30   Glas-MW
+
+1192 Höllensprudel Medium 12x0,75        12,00   3,30   Glas-MW
+
+1193 Höllensprudel Naturell 12x0,75      12,00   3,30   Glas-MW
+
+1108 Höllensprudel Classic 20x0,5        13,00   3,10   Glas-MW
+
+1109 Höllensprudel Medium 20x0,5         13,00   3,10   Glas-MW
+
+1124 Kondrauer Medium 12x1,0             13,00   3,30   PET-MW
+
+1129 Kondrauer Medium 20x0,5             13,00   3,10   Glas-MW
+
+1321 König Otto Sprudel Forte 12x0,7     11,00   3,30   Glas-MW
+
+1322 König Otto Sprudel Andante 12x0,7   11,00   3,30   Glas-MW
+
+1323 König Otto Sprudel Piano 12x0,7     11,00   3,30   Glas-MW
+
+1324 Neue Otto Quelle Spritzig 20x0,5    13,00   3,10   Glas-MW
+
+1325 Neue Otto Quelle Still 20x0,5       13,00   3,10   Glas-MW
+
+
+                                                                  2
+1326 Neue Otto Quelle Extra Still 20x0,5         13,00   3,10   Glas-MW
+
+1200 Neum Lammsbräu Bio Kristall Medium 6x0,75   12,00   2,40   Glas-MW
+
+1131 Plose Naturale 6x1,0                        12,00   2,40   Glas-MW
+
+1132 Plose Medium 6x1,0                          12,00   2,40   Glas-MW
+
+1481 Pyraser Waldquelle Spritzig 20x0,5          14,00   3,10   Glas-MW
+
+1482 Pyraser Waldquelle Sanft 20x0,5             14,00   3,10   Glas-MW
+
+1141 Residenz Quelle Sprudelnd 12x1,0            13,00   3,30   PET-MW
+
+1142 Residenz Quelle Medium 12x1,0               13,00   3,30   PET-MW
+
+1145 Residenz Quelle Sprudelnd 12x0,75           12,00   3,30   Glas-MW
+
+1146 Residenz Quelle Medium 12x0,75              12,00   3,30   Glas-MW
+
+1147 Residenz Quelle Naturell 12x0,75            12,00   3,30   Glas-MW
+
+1151 Rhön Sprudel Original 12x1,0                13,00   3,30   PET-MW
+
+1152 Rhön Sprudel Medium 12x1,0                  13,00   3,30   PET-MW
+
+1161 Sankt Leonhardsquelle Medium 6x1,0          12,00   2,40   Glas-MW
+
+1162 Sankt Leonhardsquelle Still 6x1,0           12,00   2,40   Glas-MW
+
+1163 Sankt Leonhard Sonnenquelle 6x1,0           14,00   2,40   Glas-MW
+
+1182 Volvic Naturell 6x1,5                       14,00   3,00    PET-EW
+
+
+
+      Wasser mit Geschmack:
+
+2041 Bad Brambacher Naturell Apfel 20x0,5        16,00   6,50    PET-EW
+
+2043 Bad Bram. Naturell Waldbeeren 20x0,5        16,00   6,50    PET-EW
+
+2044 Bad Brambacher Lemon 20x0,5                 12,00   6,50    PET-EW
+
+2045 Bad Brambacher Lemon 9x1,0                  11,00   3,75    PET-EW
+
+2046 Bad Brambacher Plus Lemon 12x0,7            11,00   3,30   Glas-MW
+
+2183 Volvic Touch Rote Früchte 6x1,5             17,00   3,00    PET-EW
+
+
+                                                                          3
+2184 Volvic Touch Kirsche 6x1,5                    17,00   3,00    PET-EW
+
+
+      Limonaden, Cola, Cola-Mix
+
+3041 Bad Brambacher Colamix 20x0,5                 15,00   6,50    PET-EW
+
+3042 Bad Brambacher Cola 20x0,5                    15,00   6,50    PET-EW
+
+3043 Bad Brambacher Orangenlimo 20x0,5             15,00   6,50    PET-EW
+
+3044 Bad Brambacher Zitronenlimo 20x0,5            15,00   6,50    PET-EW
+
+3045 Bad Bram. Gartenlimo Zitrone 20x0,5           17,00   6,50    PET-EW
+
+3046 Bad Bram. Gartenlimo Orange 20x0,5            17,00   6,50    PET-EW
+
+3047 Bad Bram. Gartenlimo Pink Grapefruit 20x0,5   17,00   6,50    PET-EW
+
+3630 Bad Bra. Gartenlimo Schw. Johannisb. 20x0,5   17,00   6,50    PET-EW
+
+3048 Bad Bramb. Gartenlimo Zitrone 20x0,5          17,00   4,50   Glas-MW
+
+3049 Bad Bramb. Gartenlimo Orange 20x0,5           17,00   4,50   Glas-MW
+
+3040 Bad Bram. Gartenlimo Pink Grapefruit 20x0,5   17,00   4,50   Glas-MW
+
+3191 Bionade Kräuter 12x0,33                       16,00   2,46   Glas-MW
+
+3192 Bionade Litschi 12x0,33                       16,00   2,46   Glas-MW
+
+3193 Bionade Holunder 12x0,33                      16,00   2,46   Glas-MW
+
+3194 Bionade Ingwer-Orange 12x0,33                 16,00   2,46   Glas-MW
+
+3195 Bionade Zitrone-Bergamotte 12x0,33            16,00   2,46   Glas-MW
+
+3201 Coca-Cola 12x1,0                              20,00   3,30   PET-MW
+
+3203 Coca-Cola 20x0,5                              26,00   4,50   Glas-MW
+
+3204 Coca-Cola 24x0,33                             24,00   5,10   Glas-MW
+
+3208 Coca-Cola light 12x1,0                        20,00   3,30   PET-MW
+
+3209 Coca-Cola light 12x0,5                        19,00   4,50    PET-EW
+
+3481 Coca Cola Light 20x0,5                        26,00   4,50   Glas-MW
+
+
+
+                                                                            4
+3491 Coca Cola Zero 20x0,5                     26,00   4,50   Glas-MW
+
+3221 Deit Citro 12x1,0                         17,00   3,30   PET-MW
+
+3222 Deit Orange 12x1,0                        17,00   3,30   PET-MW
+
+3228 Deit Tropische Früchte 12x1,0             17,00   3,30   PET-MW
+
+3231 Fanta Orange 12x1,0                       20,00   3,30   PET-MW
+
+3071 Frankenbrunnen Gold 12x0,75               14,50   3,30   PET-MW
+
+3072 Frankenbrunnen Silber 12x0,75             14,50   3,30   PET-MW
+
+3074 Frankenbr. Limit Orange 12x0,75           15,00   3,30   PET-MW
+
+3076 Frankenbr. Limit Zitro klar 12x0,75       15,00   3,30   PET-MW
+
+3901 Frankenbrunnen Raspa Orange 11x0,5        12,00   3,15   PET-MW
+
+3902 Frankenbrunnen Silber 11x0,5              12,00   3,15   PET-MW
+
+3903 Frankenbrunnen Mexi 11x0,5                12,00   3,15   PET-MW
+
+3904 Frankenbrunnen Gold 20x0,5                15,00   3,10   Glas-MW
+
+3905 Frankenbrunnen Silber 20x0,5              15,00   3,10   Glas-MW
+
+3906 Frankenbrunnen Mexi 20x0,5                15,00   3,10   Glas-MW
+
+3421 Fritz-Kola 24x0,33                        30,00   3,42   Glas-MW
+
+3422 Fritz-Limo Orangenlimonade 24x0,33        30,00   3,42   Glas-MW
+
+3424 Fritz-Limo Bio-Rhabarberschorle 24x0,33   30,50   3,42   Glas-MW
+
+3428 Fritz-Kola Ohne Zucker 24x0,33            30,00   3,42   Glas-MW
+
+3241 Frucade Orange 20x0,5                     15,00   3,10   Glas-MW
+
+3242 Frucade Zitrone 20x0,5                    15,00   3,10   Glas-MW
+
+3243 Frucade Cola-Mix 20x0,5                   15,00   3,10   Glas-MW
+
+3317 König Otto Orange 20x0,5                  15,00   3,10   Glas-MW
+
+3318 König Otto Zitrone 20x0,5                 15,00   3,10   Glas-MW
+
+3313 König Otto Orange Kalorienarm 12x0,7      14,50   3,30   Glas-MW
+
+
+                                                                        5
+3316 König Otto King´s Cola 20x0,5                    15,00   3,10   Glas-MW
+
+3315 König Otto King´s Mix 20x0,5                     15,00   3,10   Glas-MW
+
+3261 Libella Orange 20x0,5                            15,00   3,10   Glas-MW
+
+3262 Libella Zitrone 20x0,5                           15,00   3,10   Glas-MW
+
+3264 Libella Cola-Mix 20x0,5                          15,00   3,10   Glas-MW
+
+3268 Libella Cola-Mix Fit 20x0,5                      15,00   3,10   Glas-MW
+
+3271 Mezzo Mix 12x1,0                                 20,00   3,30   PET-MW
+
+3760 Paulaner Spezi 20x0,5                            20,00   3,10   Glas-MW
+
+3812 Pyraser Waldquelle Zitronenlimonade 20x0,5       16,00   3,10   Glas-MW
+
+3817 Pyraser Waldquelle ColaMix 20x0,5                16,00   3,10   Glas-MW
+
+3818 Pyraser Waldquelle ColaMix Zuckerfrei 20x0,5     16,00   3,10   Glas-MW
+
+3291 Spezi Original 20x0,5                            18,00   3,10   Glas-MW
+
+3292 Spezi Original Zero 20x0,5                       18,00   3,10   Glas-MW
+
+3301 Sprite 12x1,0                                    20,00   3,30   PET-MW
+
+
+      Säfte, ACE-Getränke, Schorlen, Sportschorlen:
+
+4021 Adelholzener Johannisbeere 12x0,5                14,00   3,30   PET-MW
+
+4023 Adelholzener Apfelschorle 12x0,5                 14,00   3,30   PET-MW
+
+4029 Adelholzener Kirsche Sport 12x0,5                14,00   3,30   PET-MW
+
+4020 Adelholzener Lemon Sport 12x0,5                  14,00   3,30   PET-MW
+
+4900 Adelholzener Orange Sport 12x0,5                 14,00   3,30   PET-MW
+
+4041 Bad Bramb. Apfelschorle 20x0,5                   17,00   6,50    PET-EW
+
+4042 Bad Bramb. ACE 20x0,5                            17,00   6,50    PET-EW
+
+4044 Bad Brambacher Vita-Mineral Balance 20x0,5       17,00   6,50    PET-EW
+
+4045 Bad Brambacher Vita-Mineral Sport 20x0,5         17,00   6,50    PET-EW
+
+
+
+                                                                               6
+4046 Bad Brambacher Vita-Mineral Aktiv 20x0,5    17,00   6,50    PET-EW
+
+4047 Bad Bramb. Vita-Min. Apfel-Zitrone 20x0,5   17,00   6,50    PET-EW
+
+4049 Bad Bramb. Vita-Mineral Tropic 20x0,5       17,00   6,50   PET-MW
+
+4241 Frucade Apfelschorle 20x0,5                 17,00   3,10   Glas-MW
+
+4311 König Otto Apfelschorle 20x0,5              17,00   3,10   Glas-MW
+
+4313 König Otto Vital-Cassis 20x0,5              17,00   3,10   Glas-MW
+
+4314 König Otto Apfel-Kirsch 20x0,5              17,00   3,10   Glas-MW
+
+4315 König Otto Red Mix 20x0,5                   17,00   3,10   Glas-MW
+
+4316 König Otto ACE 20x0,5                       17,00   3,10   Glas-MW
+
+4317 König Otto BIO Apfel-Birne 20x0,5           18,00   3,10   Glas-MW
+
+4318 König Otto CITRO Sportler 20x0,5            17,00   3,10   Glas-MW
+
+4894 Plassenburg Apfelsaft klar/Trüb 6x1,0       16,00   2,40   Glas-MW
+
+4891 Plassenburg Sauerkirsche 6x1,0              20,00   2,40   Glas-MW
+
+4896 Plassenburg Orangensaft Direkt 6x1,0        27,50   2,40   Glas-MW
+
+4895 Plassenburg Orangensaft 6x1,0               22,00   2,40   Glas-MW
+
+4912 Plassenburg Johannisbeer schwarz 6x1,0      21,00   2,40   Glas-MW
+
+4890 Plassenburg Apfel-Kirsche 6x1,0             16,50   2,40   Glas-MW
+
+4913 Plassenburg Banane 6x1,0                    16,50   2,40   Glas-MW
+
+4911 Plassenburg Maracuja 6x1,0                  21,00   2,40   Glas-MW
+
+4912 Plassenburg Traube Rot/Weiß 6x1,0           17,00   2,40   Glas-MW
+
+4261 Libella Apfelschorle 20x0,5                 17,50   3,10   Glas-MW
+
+4262 Libella ACE Orange-Karotte 20x0,5           17,50   3,10   Glas-MW
+
+4263 Libella Iso-Sport 20x0,5                    17,00   3,10   Glas-MW
+
+4264 Libella Iso-Sport Kirsch 20x0,5             17,00   3,10   Glas-MW
+
+4482 Pyraser Wald. Apfelschorle trüb 20x0,5      18,00   3,10   Glas-MW
+
+
+                                                                          7
+4151 Rhön Apple Plus 12x0,75              16,00   3,30   PET-MW
+
+4153 Rhön Cassis Plus 12x0,75             16,00   3,30   PET-MW
+
+
+      Teegetränke:
+
+8260 Libella Eistee Pfirsich 20x0,5       15,00   3,10   Glas-MW
+
+8181 Volvic Tee Pfirsich 6x1,5            17,00   3,00    PET-EW
+
+8182 Volvic Tee Zitrone 6x1,5             17,00   3,00    PET-EW
+
+
+      Biere:
+
+5411 Augustiner Hell 20x0,5               25,00   3,10   Glas-MW
+
+5422 Aktien Zwick´l 20x0,5                24,00   4,50   Glas-MW
+
+5424 Aktien Landbier 20x0,5               24,00   4,50   Glas-MW
+
+5425 Bayreuther Hell 20x0,5               24,00   3,10   Glas-MW
+
+5428 Bayreuther Hell 20x0,33              22,00   3,10   Glas-MW
+
+5364 Becher Bräu Mann´s Dunkel 20x0,5     21,00   3,10   Glas-MW
+
+5471 EKU Pils 20x0,5                      19,00   3,10   Glas-MW
+
+5472 EKU Hell 20x0,5                      19,00   3,10   Glas-MW
+
+5860 Gampert Bräu Förster Pils 20x0,5     21,00   3,10   Glas-MW
+
+5349 Huppendorfer Vollbier 20x0,5         21,50   3,10   Glas-MW
+
+5571 Jever Pils 20x0,5                    22,00   3,10   Glas-MW
+
+5572 Jever Pils 24x0,33                   22,00   3,42   Glas-MW
+
+5581 Kapuziner Hefeweisse 20x0,5          21,00   4,50   Glas-MW
+
+5583 Kapuziner Hefeweizen Dunkel 20x0,5   21,00   4,50   Glas-MW
+
+5611 Krug Bräu Lagerbier 20x0,5           20,00   3,10   Glas-MW
+
+5612 Krug Bräu Pils 20x0,5                20,00   3,10   Glas-MW
+
+5613 Krug Bräu Urstoff 20x0,5             20,00   3,10   Glas-MW
+
+                                                                   8
+5614 Krug Bräu Hell 20x0,5             20,50   3,10   Glas-MW
+
+5615 Krug Bräu Festbier 20x0,5         20,00   3,10   Glas-MW
+
+5616 Krug Bräu Hell 20x0,33            17,00   3,10   Glas-MW
+
+5631 Kulmbacher Pils 20x0,5            20,00   3,10   Glas-MW
+
+5632 Kulmbacher Lager Hell 20x0,5      20,00   3,10   Glas-MW
+
+5633 Kulmbacher Export 20x0,5          20,00   3,10   Glas-MW
+
+5634 Kulmbacher Feinmild 20x0,5        20,00   3,10   Glas-MW
+
+5635 Kulmbacher Festbier 20x0,5        21,00   3,10   Glas-MW
+
+5661 Maisels Weisse Original 20x0,5    24,00   3,10   Glas-MW
+
+5666 Maisels Weisse Original 24x0,33   22,50   3,42   Glas-MW
+
+5662 Maisel´s Kristallweizen 20x0,5    24,00   3,10   Glas-MW
+
+5665 Maisels Extra Edelhopfen 20x0,5   23,50   3,10   Glas-MW
+
+5671 Mönchshof Original 20x0,5         21,00   4,50   Glas-MW
+
+5672 Mönchshof Lager 20x0,5            21,00   4,50   Glas-MW
+
+5673 Mönchshof Landbier 20x0,5         21,00   4,50   Glas-MW
+
+5674 Mönchshof Kellerbier 20x0,5       21,00   4,50   Glas-MW
+
+5675 Mönchshof Bayrisch Hell 20x0,5    21,00   4,50   Glas-MW
+
+5676 Mönchshof Schwarzbier 20x0,5      21,00   4,50   Glas-MW
+
+5677 Mönchshof Bockbier 20x0,5         23,00   4,50   Glas-MW
+
+5678 Mönchshof Zwick´l 20x0,5          21,00   4,50   Glas-MW
+
+5679 Mönchshof Märzen 20x0,5           21,00   4,50   Glas-MW
+
+5320 Schädelsprengger Hell 20x0,5      22,50   3,10   Glas-MW
+
+5711 Scherdel Premium Pilsner 20x0,5   19,00   3,10   Glas-MW
+
+5310 Simon Bräu Hell 20x0,5            22,50   3,10   Glas-MW
+
+5312 Veldensteiner Landbier 20x0,5     22,50   4,50   Glas-MW
+
+
+                                                                9
+5314 Veldensteiner Weißbier Hell 20x0,5               22,50   3,10   Glas-MW
+
+5316 Veldensteiner Pils 20x0,5                        22,50   4,50   Glas-MW
+
+
+      Leichte und Alkoholfreie Biere, Malzgetränke:
+
+6571 Jever Fun 20x0,5                                 22,00   3,10   Glas-MW
+
+6572 Jever Fun 24x0,33                                22,00   3,42   Glas-MW
+
+6201 Lammsbräu Alkoholfrei 10x0,33                    16,00   2,30   Glas-MW
+
+6581 Kapuziner Leichte Weisse 20x0,5                  21,00   4,50   Glas-MW
+
+6582 Kapuziner Weisse alkoholfrei 20x0,5              21,00   4,50   Glas-MW
+
+6800 Karamalz 20x0,5                                  19,00   3,10   Glas-MW
+
+6631 Kulmbacher Leicht 20x0,5                         20,00   3,10   Glas-MW
+
+6632 Kulmbacher Alkoholfrei 20x0,5                    20,00   3,10   Glas-MW
+
+6661 Maisels Weisse Light 20x0,5                      24,00   3,10   Glas-MW
+
+6662 Maisels Weisse Alkoholfrei 20x0,5                24,00   3,10   Glas-MW
+
+6663 Maisels Weisse Alkoholfrei 24x0,33               22,50   3,42   Glas-MW
+
+6670 Mönchshof Naturtrüb Alkoholfrei 20x0,5           21,00   4,50   Glas-MW
+
+6810 Vita Malz 20x0,5                                 19,00   3,10   Glas-MW
+
+
+      Biermischgetränke:
+
+7611 Krug Bräu Bernsteinradler 20x0,5                 18,50   3,10   Glas-MW
+
+7612 Krug Bräu Gaas Seidla 20x0,5                     22,50   3,10   Glas-MW
+
+7642 Löschzwerg Cola-Weizen 20x0,33                   22,00   3,10   Glas-MW
+
+7670 Mönchshof Natur Radler 20x0,5                    21,00   4,50   Glas-MW
+
+7671 Mönchshof Naturradler Alkoholfrei 20x0,5         21,00   4,50   Glas-MW
+
+
+
+
+                                                                               10
+      Gastro-Flaschen: (nur auf Vorbestellung
+
+      erhältlich)
+
+9551 Afri Cola 24x0,33                          24,00   5,10   Glas-MW
+
+9900 Almdudler 24x0,35                          29,00   5,10   Glas-MW
+
+9927 Bad Bramb. Gourmet Spritzig 20x0,25        14,00   4,50   Glas-MW
+
+9928 Bad Bramb. Gourmet Medium 20x0,25          14,00   4,50   Glas-MW
+
+9929 Bad Bramb. Gourmet Naturell 20x0,25        14,00   4,50   Glas-MW
+
+9930 Coca Cola 24x0,2                           20,00   5,10   Glas-MW
+
+9932 Coca Cola Zero 24x0,2                      20,00   5,10   Glas-MW
+
+9933 Coca Cola 24x0,33                          24,00   5,10   Glas-MW
+
+9935 Coca Cola Zero 24x0,33                     24,00   5,10   Glas-MW
+
+9937 Fanta Orange 24x0,2                        20,00   5,10   Glas-MW
+
+9938 Fanta Orange 24x0,33                       24,00   5,10   Glas-MW
+
+9940 Mezzo Mix 24x0,2                           20,00   5,10   Glas-MW
+
+9941 Mezzo Mix 24x0,33                          24,00   5,10   Glas-MW
+
+9942 Sprite 24x0,2                              20,00   5,10   Glas-MW
+
+9943 Sprite 24x0,33                             24,00   5,10   Glas-MW
+
+9974 Kondrauer Medium 20x0,25                   14,50   4,50   Glas-MW
+
+9311 König Otto Shui Spritzig 24x0,25           14,00   5,10   Glas-MW
+
+
+
+      Produkte Privat-Weingut Schmitt
+
+        Weißweine:
+
+ 600 Pinot Grigio 0,75                          11,00      -      Glas
+
+ 602 Sauvignon Blanc 0,75                       11,00      -      Glas
+
+ 606 Perle 0,75                                 11,00      -      Glas
+
+                                                                         11
+608 Bacchus 0,75                                  8,00   -   Glas
+
+609 Müller-Thurgau trocken 0,75                   8,00   -   Glas
+
+603 Silvaner trocken 0,75                         8,00   -   Glas
+
+ 61 Winzerschoppen Müller-Thurgau-Silvaner 1,0    7,00   -   Glas
+
+ 10 Silvaner Kabinett trocken 0,75 BB            11,00   -   Glas
+
+ 22 Scheurebe Kabinett Halbtrocken 0,75 BB       11,00   -   Glas
+
+ 71 Bacchus 0,25 Henkelbocksbeutel                4,50   -   Glas
+
+ 37 Rieslaner Spätlese Lieblich 0,75 BB          17,00   -   Glas
+
+
+
+      Rotweine:
+
+150 Winzerschoppen Rotwein trocken 1,0            8,00   -   Glas
+
+155 Abendrot Cuvée 0,75                           8,00   -   Glas
+
+140 Spätburgunder Trocken 0,75 BB                11,50   -   Glas
+
+148 Cabernet Dorsa Trocken 0,75                  14,00   -   Glas
+
+ 72 Spätburgunder trocken 0,25 Henkel-BB          4,50   -   Glas
+
+159 Rotling Rosé 0,75                             8,00   -   Glas
+
+
+
+      Spezialitäten:
+
+104 Sangria „Fiesta Franconia“ 0,75               7,00   -   Glas
+
+ 30 Gewürztraminer 0,75 BB                       17,00   -   Glas
+
+101 Schmitt Harfensekt 0,75                      20,00   -   Glas
+
+103 Secco Weiß 0,75                               9,00   -   Glas
+
+105 Fruchtiger Weincocktail 0,75                  9,00   -   Glas
+
+201 Obstler 40% vol. 0,5                         17,00   -   Glas
+
+202 Zwetschgenwasser 42% vol. 0,5                17,00   -   Glas
+
+
+                                                                    12
+    204 Williams-Birne 40% vol. 0,5                               17,00              -         Glas
+
+    217 Himbeer 40% vol. 0,5                                      23,00              -         Glas
+
+
+
+
+Bestellung telefonisch möglich: Bestellhotline: 0921/800 254 32
+                                         (Zu den Gebühren Ihres Anbieters ins deutsche Festnetz)
+
+
+Montag – Donnerstag:              8:00 – 18:00 Uhr
+Freitag:                           8:00 – 11:30 Uhr
+
+
+Oder per Mail: info@schakesbier.de
+
+
+Oder direkt über: www.schakesbier.de
+
+Kein Verkauf alkoholischer Getränke an Minderjährige
+Alle Preise inkl. MWST., keine Liefergebühr
+Abholer günstiger.
+Nur sortenreine Kästen bestellbar, keine Mischkästen bestellbar
+Wir nehmen sämtliches Leergut unseres Sortiments zurück
+Bei Leergutabholung ohne Lieferung neuer Ware müssen wir eine Gebühr von 4,95€ erheben
+Rechnungen sind -sofern nicht anders vereinbart- sofort bar zu bezahlen
+Lieferzeit 1-2 Werktage
+Liefertage: Montag – Freitag 8-16 Uhr
+Liefergebiet:   Mo-Fr: Bayreuth, Bindlach, Heinersreuth
+                          Alle 4 Wochen Mittwochs: Pegnitz/Zips/Schnabelwaid/Creußen
+Preise gelten bei Lieferung ab einem Kasten.
+Irrtümer, Lieferengpässe und Auslistungen vorbehalten.
+Alle Angaben ohne Gewähr
+
+
+
+
+                                                                                                      13
+
