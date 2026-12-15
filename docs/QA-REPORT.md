@@ -2,6 +2,22 @@
 
 State: branch `phase1-production`, staging build (`npm run build`), Chromium via Playwright 1.63.
 
+## Rebrand round (2026-12-15)
+
+| Check | Result |
+| --- | --- |
+| TypeScript, ESLint | clean |
+| Unit tests (vitest) | 80 passed (new: postcode zones city / surrounding / unconfirmed / invalid, confirmed delivery terms, company data, no invented fee zones or working days) |
+| E2E (Playwright, desktop + Pixel 7) | 239 passed, 3 skipped by design (keyboard and hover tests on mobile). Includes axe WCAG 2.2 AA on 17 routes incl. `/veranstaltungen/`, header fit at 320 px, legacy redirects, sitemap/canonical/title checks for all 298 URLs, old-data absence (old e-mail, Teichweg, old hours, Instagram) |
+| Catalogue | 274 articles unchanged, 7 categories, 6 collections; all reachable without JS |
+| Host redirects | Verified with `next start` and `wrangler dev`: legacy hosts → one 308 to the new origin with path mapping (see `DOMAIN-MIGRATION.md`) |
+| Repo search | No "Schake's Bier", Teichweg, old e-mail, old phone format or Instagram outside history, migration notes, the import script's source reference and the historic PDF |
+| Screenshots | `docs/screenshots/rebrand-*.webp` |
+
+Defects found and fixed in this round: logo accessible name (label-in-name), header overflow at 320 px, amber
+contrast on the light special-request card, map labels clipped at the edges, e-mail breaking mid-word in the footer,
+dark-hero header on `/veranstaltungen/`, redirect catch-all dropping the trailing slash.
+
 ## Automated results (second round, 2026-12-02)
 
 | Suite | Command | Result |

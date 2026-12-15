@@ -3,7 +3,24 @@
 No ranking is promised. Local visibility depends on relevance, distance and prominence; the site controls
 only part of the first and third.
 
-## What is known and unknown (2026-12-02)
+## Update 2026-12-15: rebrand confirmed
+
+The client confirmed the new identity: Getränkeservice Schake und Volz GmbH (brand "Getränkeservice Schake & Volz"),
+Esbachgraben 3, 95463 Bindlach, 0921 80025432, info@getraenkeservice-bayreuth.de, domain getraenkeservice-bayreuth.de.
+The old brand "Schake's Bier", the Teichweg address and the old number are discontinued. Consequences:
+
+1. **Citations:** every directory listed below shows Teichweg 14 and the old number. Update or close each one to the
+   new NAP, starting with the ones that rank for "Getränkelieferdienst Bayreuth". Keep a sheet with URL, login,
+   date changed.
+2. **Google Business Profile:** edit the existing profile (if it exists, Q17) rather than creating a new one; change
+   name, phone, website; set as service-area business with Bayreuth and the surrounding municipalities from
+   `/liefergebiet/`; keep the reviews. If the old profile cannot be recovered, create one new profile and mark the
+   old one as permanently closed only after the new one is verified.
+3. **New social profiles** (Facebook/Instagram are planned): use exactly the same name, phone, website; add them as
+   `sameAs` in the JSON-LD and to the footer once live (`company.social`).
+4. Service area: the 15 km area (see `lib/delivery.ts`), not a list of distant towns.
+
+## What was known before the rebrand (2026-12-02)
 
 | Item | State |
 | --- | --- |
@@ -26,8 +43,8 @@ eintragen]"; three name forms and two e-mail addresses are in use; the phone lin
 1. **Decide the type first.** If customers can walk in at set hours: storefront or hybrid (address shown,
    service area added). If not: service-area business with the address hidden. Do not show a store room as
    a shop.
-2. **One profile only.** Never one per town. Service areas are entered as towns or postcodes: Bayreuth,
-   Bindlach, Heinersreuth, Creußen, Schnabelwaid, Pegnitz.
+2. **One profile only.** Never one per town. Service areas are entered as towns or postcodes: Bayreuth and the
+   municipalities listed as Umland on `/liefergebiet/`.
 3. **Name** exactly as on the door and the Impressum. No "Getränkelieferdienst Bayreuth" appended: keyword
    additions can get a profile suspended.
 4. **Category:** the closest delivery-oriented beverage category available as primary; secondary ones only

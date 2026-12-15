@@ -7,6 +7,33 @@ for any of them.** Most appear to be manufacturer press or shop images. Before l
 written permission from each manufacturer or the manufacturers' official press-kit terms. See
 `CLIENT-CONFIRMATION-REQUIRED.md`.
 
+### Rights status (2026-12-15)
+
+The client stated that the partners have generally authorised the use of their product images. That statement is
+recorded, but it does **not** establish per-image rights: manufacturer terms differ and several are editorial-only.
+Status per brand of the 26 photos in use:
+
+| Brand (photos) | Official source found | Published terms (from search snippets, check live) | Status |
+| --- | --- | --- | --- |
+| Kulmbacher, Mönchshof | mönchshof.de/downloads, kulmbacher-brauerei-ag.de/presse | "einfaches Nutzungsrecht honorarfrei", no alteration; Impressum requires express consent for further use (conflict) | Written OK needed |
+| Bayreuther Brauhaus | bayreuther-brauhaus.de/service-downloads (password via Maisel marketing service) | Downloads described for private, non-commercial use | Written OK needed |
+| Maisel's Weisse | portal.maiselandfriends.com (B2B login) | Not found | Request portal access + written OK |
+| Frankenbrunnen | frankenbrunnen.de (press) | "Abdruck honorarfrei" (editorial wording) | Written OK needed |
+| Adelholzener | adelholzener.de (download overview, press) | Private use only; written permission for other use | Written OK required |
+| Gerolsteiner | Mediathek | Journalistic use and partners, with credit "© Gerolsteiner Brunnen" | Partner use plausible; confirm in writing |
+| Spezi (Riegele), fritz-kola, Jever, Paulaner and others | Newsrooms / none | Editorial only or none found | Written OK needed |
+
+Background removal (our pipeline) is an alteration in the strict sense; Kulmbacher's terms forbid "verändern oder
+entstellen". Ask explicitly whether a cut-out on a neutral background is acceptable.
+
+**Recommended route:** (1) one e-mail per manufacturer from the client, naming the brands, the domain and the use
+(product pages of a beverage delivery service), asking for written consent and the preferred credit; (2) ask the
+wholesaler about access to GEDAT getITEM, the trade master-data pool with authorised pack shots (~30,000 articles),
+which would close most of the 199 gaps. Full notes and URLs: `docs/research/media-sources-2026-12-15.md`.
+
+**No new images were acquired in this round.** Manufacturer sites were not reachable from the build environment, and
+no source offered terms that allow use without asking. Water and regional beer remain the priority for gaps.
+
 Pipeline: `assets/product-photos/<name>.*` → `npm run images` → `public/products/<name>.webp` (max 1600 px
 high), `-md.webp` (1000 px), `-sm.webp` (600 px) and `data/product-images.json`. The background is removed
 automatically; labels are never redrawn.

@@ -5,6 +5,23 @@ only against local environments. No production or third-party system was probed.
 review, not a penetration test or certification, and it does not claim the application is free of
 vulnerabilities.
 
+## Rebrand round (2026-12-15)
+
+- New input surface: the "Wunschgetränk" composer. Like the other composers it only builds a `mailto:` draft or copies
+  text; nothing is sent from the site. Subject lines are stripped of CR/LF/TAB and length-limited; the body is
+  length-limited; the link is dropped above 1,900 characters (copy fallback). Covered by E2E (no network request, no
+  success message).
+- Host-based redirects read the Host header only to choose a redirect for three fixed legacy hosts; destinations are
+  constant (the configured origin), so there is no open redirect. Canonicals and other URLs never use the Host header.
+- No IONOS identifiers, credentials or secrets in the repository or the site (searched).
+- `npm audit --omit=dev`: 0 vulnerabilities. Full tree: 7 advisories (4 moderate, 3 high) in development tooling only
+  (`ws` via the local Workers runtime, `terser`); not shipped. Fixing them changes much of the lockfile, so it belongs
+  in a separate dependency-update change with a full re-test.
+- HSTS unchanged (no `includeSubDomains`, no `preload`).
+- Known limit: on Cloudflare, static files are served from the asset store before the worker runs, so files such as
+  `/og.jpg` on a legacy host return 200 instead of a redirect. HTML pages and the old download URL do redirect. PDFs
+  carry `X-Robots-Tag: noindex`. Optional hardening: a zone-level redirect rule in the old zone.
+
 ## Attack surface
 
 Phase 1 is a static site. There is no database, no login, no session, no cookie, no form that submits, no

@@ -1,6 +1,8 @@
-# Schake's Bier – Website (Phase 1)
+# Getränkeservice Schake & Volz – Website (Phase 1)
 
-Public information site for **Schake's Bier**, Getränkeheimdienst, Teichweg 14, 95448 Bayreuth.
+Public information site for **Getränkeservice Schake & Volz** (Getränkeservice Schake und Volz GmbH, Esbachgraben 3,
+95463 Bindlach), a beverage delivery service for Bayreuth and the surrounding area. Successor of "Schake's Bier".
+Company data: `lib/business.ts`. Delivery terms and zones: `lib/delivery.ts`. Domain move: `docs/DOMAIN-MIGRATION.md`.
 The complete range of the official price list (274 articles, valid from 01.03.2026) with prices, deposit
 and unit prices, a delivery-area check, and contact by phone or e-mail.
 
@@ -20,8 +22,8 @@ npm run dev          # http://localhost:3000
 | --- | --- |
 | `npm run build` / `npm start` | Production build and local server |
 | `npm run typecheck`, `npm run lint` | Static checks |
-| `npm test` | 71 unit and catalogue validation tests |
-| `npm run test:e2e` | Build, then about 230 browser, SEO, security and accessibility tests |
+| `npm test` | 80 unit and catalogue validation tests |
+| `npm run test:e2e` | Build, then about 240 browser, SEO, security and accessibility tests |
 | `npm run test:all` | Everything above |
 | `npm run cf:build` | OpenNext build for Cloudflare Workers |
 | `npm run preview` | OpenNext build and local worker runtime |

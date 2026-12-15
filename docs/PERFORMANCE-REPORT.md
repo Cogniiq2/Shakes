@@ -64,6 +64,24 @@ So with real throttling LCP is inside the target on all three, and the weak spot
 The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
 remaining cost, and neither statement is proven until field data exists.
 
+## Rebrand round (2026-12-15)
+
+Production build (`NEXT_PUBLIC_SITE_ENV=production`, origin `https://getraenkeservice-bayreuth.de`), `next start`,
+Lighthouse (current) with the default throttled mobile profile and the desktop preset, one run each, local machine.
+
+| Page | Mobile perf / a11y / BP / SEO | Mobile LCP · TBT | Desktop perf |
+| --- | --- | --- | --- |
+| `/` | 94 / 100 / 100 / 100 | 1.1 s · 290 ms | 100 |
+| `/sortiment/` | 98 / 100 / 100 / 100 | 0.9 s · 160 ms | 100 |
+| `/sortiment/bayreuther-hell-20x0-5l/` | 99 / 100 / 100 / 100 | 1.7 s · 140 ms | 100 |
+| `/liefergebiet/` | 99 / 100 / 100 / 100 | 0.9 s · 110 ms | 100 |
+| `/veranstaltungen/` | 95 / 100 / 100 / 100 | 0.9 s · 260 ms | 100 |
+| `/kontakt/` | 99 / 100 / 100 / 100 | 0.9 s · 110 ms | – |
+| `/ueber-uns/` | 99 / 100 / 100 / 100 | 0.9 s · 100 ms | – |
+
+CLS 0 everywhere. Local lab numbers; field data after launch decide. Worker bundle: 1.32 MB gzip (Cloudflare limit for
+the free plan is 3 MB).
+
 ## Second round (after Merkliste, list view, comparison, category and collection pages)
 
 Same method, one run each, production-mode build with a placeholder origin.

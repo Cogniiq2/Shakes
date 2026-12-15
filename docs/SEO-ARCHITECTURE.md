@@ -4,21 +4,32 @@ Guidance used: Google Search Central documentation as summarised in
 `docs/research/seo-guidance-2026-12-02.md`. That summary was taken from search-index snippets of the official
 pages, not from the live pages; points marked "check live" there should be re-read before relying on them.
 
-## Indexable URL set (298)
+## Indexable URL set (298 in the sitemap, plus the search index file)
 
 | Type | Count | Pattern | Canonical | In sitemap |
 | --- | --- | --- | --- | --- |
-| Core pages | 10 | `/`, `/sortiment/`, `/auswahl/`, `/privatkunden/`, `/firmen-gastronomie/`, `/liefergebiet/`, `/ueber-uns/`, `/kontakt/`, `/impressum/`, `/datenschutz/` | self | yes |
+| Core pages | 11 | `/`, `/sortiment/`, `/auswahl/`, `/privatkunden/`, `/firmen-gastronomie/`, `/veranstaltungen/`, `/liefergebiet/`, `/ueber-uns/`, `/kontakt/`, `/impressum/`, `/datenschutz/` | self | yes |
 | Category pages | 7 | `/sortiment/<kategorie>/` | self | yes |
 | Collections | 6 | `/auswahl/<slug>/` | self | yes |
 | Articles | 274 | `/sortiment/<artikel-slug>/` | self | yes |
 | Search index | 1 | `/search-index.json` | – | no (data file) |
 
-Not indexable: `/merkliste/` (noindex, follow), `/getraenkeplaner/` (404 while disabled), the PDF
+Not indexable: `/merkliste/` (noindex, follow), `/getraenkeplaner/` (308 to `/veranstaltungen/#planer`), the PDF
 (`X-Robots-Tag: noindex`), all redirects.
 
 A test fetches every sitemap URL and asserts status 200, a self-referencing canonical, a unique title and a
 description of at least 50 characters.
+
+## Entity and local signals (rebrand 2026-12)
+
+- One `LocalBusiness` entity (`@id` = origin + `/#business`) on every page: brand "Getränkeservice Schake & Volz",
+  `legalName`, Bindlach address, phone, e-mail, `identifier` Handelsregister HRB 8755, `areaServed` = City Bayreuth
+  plus a 15 km `GeoCircle`, `paymentAccepted` "Barzahlung, Rechnung". No `openingHours` (unconfirmed), no ratings,
+  no `sameAs` (no verified profiles yet).
+- NAP is identical everywhere it appears (header phone, footer, contact, Impressum, JSON-LD); all values come from
+  `lib/business.ts`.
+- Bindlach is stated as the company seat; Bayreuth is the service focus. No page claims a Bayreuth street address.
+- No location pages per municipality (doorway risk); the area page lists every place with its postcode and zone.
 
 ## Category pages and the shared path level
 
