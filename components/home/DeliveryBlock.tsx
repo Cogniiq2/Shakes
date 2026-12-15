@@ -6,20 +6,19 @@ import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink } from "@/components/ui/Button";
-import { deliveryAreas } from "@/lib/site";
+import { deliveryTerms, feeRangeLabel, surroundingPlaces } from "@/lib/delivery";
 
 export function DeliveryBlock({ showLink = true, headingLevel = "h2", checker = true }: { showLink?: boolean; headingLevel?: "h2" | "h3"; checker?: boolean }) {
   const [hl, setHl] = useState<string[]>([]);
   const H = headingLevel;
-  const regular = deliveryAreas.filter((a) => a.tier === "regular");
-  const scheduled = deliveryAreas.filter((a) => a.tier === "scheduled");
+  const nearby = [...surroundingPlaces()].sort((a, b) => a.name.localeCompare(b.name, "de"));
   return (
     <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <Reveal className="order-2 min-w-0 lg:order-1 lg:col-span-6">
         <figure className="rounded-[14px] border border-line bg-paper p-4 sm:p-7">
           <MapLegend className="mb-3" />
-          <DeliveryMap highlight={hl} className="mx-auto max-h-[560px] max-w-[440px]" />
-          <figcaption className="mt-3 text-[0.74rem] leading-relaxed text-muted">Maßstäbliche Lage der Orte. Umkreise und Tour sind schematisch und keine Gebietsgrenzen.</figcaption>
+          <DeliveryMap highlight={hl} className="mx-auto max-w-[460px]" />
+          <figcaption className="mt-3 text-[0.74rem] leading-relaxed text-muted">Ungefähre Ortsmitten, maßstäblich. Der Kreis ist schematisch und keine Gebietsgrenze.</figcaption>
         </figure>
       </Reveal>
       <div className="order-1 min-w-0 lg:order-2 lg:col-span-6">
@@ -32,21 +31,13 @@ export function DeliveryBlock({ showLink = true, headingLevel = "h2", checker = 
           </H>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="lede mt-6 max-w-[34rem] text-muted">Montag bis Freitag in Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir alle vier Wochen mittwochs an.</p>
+          <p className="lede mt-6 max-w-[34rem] text-muted">In Bayreuth liefern wir ab {deliveryTerms.minCrates} Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer kostet die Lieferung {feeRangeLabel}, je nach Entfernung. Geliefert wird {deliveryTerms.days} von {deliveryTerms.window.from} bis {deliveryTerms.window.to} Uhr.</p>
         </Reveal>
         <Reveal delay={0.16} className="mt-9">
-          <ul className="flex flex-wrap gap-x-7 gap-y-1">
-            {regular.map((a) => (
-              <li key={a.name} className="text-[1.9rem] font-semibold tracking-[-0.03em] sm:text-[2.2rem]">
-                {a.name}
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-            {scheduled.map((a) => (
-              <li key={a.name} className="font-serif text-[1.35rem] italic text-muted">
-                {a.name}
-              </li>
+          <p className="text-[2rem] font-semibold tracking-[-0.03em] sm:text-[2.3rem]">Bayreuth</p>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1" aria-label="Umlandgemeinden">
+            {nearby.map((a) => (
+              <li key={a.name} className="font-serif text-[1.2rem] italic text-muted">{a.name}</li>
             ))}
           </ul>
         </Reveal>

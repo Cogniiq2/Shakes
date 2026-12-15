@@ -4,31 +4,34 @@ import "./globals.css";
 import { Providers } from "@/components/layout/Providers";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { deliveryAreas, isProduction, site } from "@/lib/site";
+import { isProduction, site } from "@/lib/site";
+import { company } from "@/lib/business";
+import { centre, deliveryTerms } from "@/lib/delivery";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
 
-const description = "Schake's Bier liefert Mineralwasser, regionale Biere, Limonaden, Säfte und Wein in Bayreuth und Umgebung – für Privatkunden, Unternehmen und Gastronomie. Bestellung telefonisch oder per E-Mail.";
+const description = "Getränkeservice Schake & Volz liefert Mineralwasser, regionale Biere, Limonaden, Säfte und Wein in Bayreuth und Umgebung. In Bayreuth ab zwei Kästen ohne Liefergebühr, bis an den Wunschort getragen.";
+const defaultTitle = "Getränkeservice & Getränkelieferdienst Bayreuth | Schake & Volz";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Getränkelieferdienst Bayreuth | Schake's Bier",
-    template: "%s | Schake's Bier Bayreuth",
+    default: defaultTitle,
+    template: "%s | Schake & Volz Getränkeservice",
   },
   description,
-  applicationName: "Schake's Bier",
+  applicationName: company.brand,
   // Vorschau-/Staging-Umgebungen dürfen nicht indexiert werden
   robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "de_DE",
-    siteName: "Schake's Bier",
-    title: "Getränkelieferdienst Bayreuth | Schake's Bier",
+    siteName: company.brand,
+    title: defaultTitle,
     description,
     url: "/",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Schake's Bier – Getränkeheimdienst Bayreuth" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${company.brand} – Getränkelieferung in Bayreuth` }],
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -42,29 +45,36 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Bewusst ohne aggregateRating/review: Bewertungen sind nicht belegt (siehe docs/SEO-MIGRATION.md)
+/**
+ * Unternehmen als LocalBusiness. Bewusst ohne: Bewertungen (nicht belegt), Öffnungszeiten (kein Ladengeschäft,
+ * telefonische Zeiten noch offen), Umsatzsteuer-ID (nicht geliefert), Social-Profile (noch nicht eingerichtet).
+ */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Store",
+  "@type": "LocalBusiness",
   "@id": `${site.url}/#business`,
-  name: site.name,
-  legalName: site.legalName,
-  description: "Getränkeheimdienst und Getränkehandel in Bayreuth – Lieferung für Privatkunden, Unternehmen und Gastronomie.",
+  name: company.brand,
+  legalName: company.legalName,
+  description: "Getränkelieferdienst für Privatkunden, Unternehmen, Vereine und Gastronomie in Bayreuth und Umgebung.",
   url: `${site.url}/`,
   image: `${site.url}/og.jpg`,
-  telephone: site.phone.international,
-  email: site.email,
-  founder: { "@type": "Person", name: site.owner },
+  ...(company.logo ? { logo: `${site.url}${company.logo}` } : {}),
+  telephone: company.phone.international,
+  email: company.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    postalCode: site.address.postalCode,
-    addressLocality: site.address.city,
-    addressRegion: site.address.region,
-    addressCountry: site.address.country,
+    streetAddress: company.address.street,
+    postalCode: company.address.postalCode,
+    addressLocality: company.address.city,
+    addressRegion: company.address.region,
+    addressCountry: company.address.country,
   },
-  areaServed: [...new Set(deliveryAreas.map((a) => a.name))].map((name) => ({ "@type": "City", name })),
-  openingHoursSpecification: site.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.schema, opens: h.open, closes: h.close })),
+  identifier: { "@type": "PropertyValue", propertyID: "Handelsregister", value: `${company.register.court}, ${company.register.number}` },
+  areaServed: [
+    { "@type": "City", name: "Bayreuth" },
+    { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: centre.lat, longitude: centre.lng }, geoRadius: String(deliveryTerms.radius.km * 1000) },
+  ],
+  paymentAccepted: "Barzahlung, Rechnung",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -72,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
         <JsonLd data={jsonLd} />
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: "de-DE", publisher: { "@id": `${site.url}/#business` } }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: company.brand, inLanguage: "de-DE", publisher: { "@id": `${site.url}/#business` } }} />
         <Providers>
           <main id="main" className="min-h-[60vh]">
             {children}

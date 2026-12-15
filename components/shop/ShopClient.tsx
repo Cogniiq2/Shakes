@@ -18,6 +18,7 @@ import { activeFilterCount, applyFilters, defaultFilters, filtersFromParams, ind
 import { Button } from "@/components/ui/Button";
 import { EASE } from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
+import { SpecialRequest } from "@/components/sections/SpecialRequest";
 import { cn } from "@/lib/format";
 
 const PAGE = 24;
@@ -311,6 +312,9 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
 
           <PriceListBanner />
           <ShopNote className="mt-6 lg:hidden" />
+          <div id="wunschgetraenk" className="mt-14 scroll-mt-28">
+            <SpecialRequest compact initialProduct={filters.q.trim()} key={filters.q.trim() ? "q" : "empty"} />
+          </div>
         </div>
       </div>
 
@@ -363,7 +367,7 @@ function PriceListBanner() {
       <div className="min-w-0">
         <p className="eyebrow text-amber">Original-Preisliste</p>
         <p className="mt-2 text-[1.2rem] font-semibold tracking-[-0.015em]">Alle Artikel als PDF, Stand {site.priceList.validFromLabel}</p>
-        <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ivory/65">Maßgeblich ist die jeweils aktuelle Preisliste von Schake&apos;s Bier. Irrtümer, Lieferengpässe und Auslistungen vorbehalten.</p>
+        <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ivory/65">{site.priceList.note} Irrtümer, Lieferengpässe und Auslistungen vorbehalten.</p>
       </div>
       <Button href={site.priceList.file} external download variant="amber" icon={<Download />} className="w-full shrink-0 sm:w-auto">Preisliste (PDF)</Button>
     </div>
@@ -386,9 +390,10 @@ function EmptyResults({ query, onReset }: { query: string; onReset: () => void }
   return (
     <div className="mt-6 flex flex-col items-center rounded-[12px] border border-dashed border-line bg-paper px-6 py-16 text-center">
       <h2 className="text-[1.4rem] font-semibold tracking-[-0.02em]">{query ? <>Kein Treffer für „{query}“.</> : "Keine passenden Artikel."}</h2>
-      <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">Diese Übersicht zeigt die Artikel der aktuellen Preisliste. Fragen Sie gern direkt nach, ob ein Getränk darüber hinaus beschafft werden kann.</p>
+      <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">Diese Übersicht zeigt die Artikel der aktuellen Preisliste. Was nicht in der Liste steht, können wir in der Regel besorgen. Fragen Sie einfach nach.</p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <Button onClick={onReset}>Filter zurücksetzen</Button>
+        <Button href="#wunschgetraenk" variant="outline">Wunschgetränk anfragen</Button>
         <Button href={site.phone.href} variant="outline" className="tabular-nums">{site.phone.display}</Button>
       </div>
     </div>

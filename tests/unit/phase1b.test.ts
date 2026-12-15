@@ -4,7 +4,7 @@ import { catalogue, toSummary } from "@/lib/catalogue";
 import { categories } from "@/data/categories";
 import { collections } from "@/data/collections";
 import { parseSiteOrigin, SiteConfigError } from "@/lib/config";
-import { features, confirmedDeliveryTerms } from "@/lib/features";
+import { features } from "@/lib/features";
 import { editDistance, searchVariants } from "@/lib/catalogue/search";
 import { applyFilters, defaultFilters, filtersFromParams, indexItems, paramsFromFilters } from "@/components/shop/filters";
 import { addEntry, mailtoHref, MAILTO_MAX_LENGTH, MAX_QTY, parseStored, removeEntry, setEntryQty, summarize, toText } from "@/lib/shortlist/model";
@@ -39,12 +39,12 @@ describe("Domain-Konfiguration", () => {
 });
 
 describe("Freigaben", () => {
-  it("nicht bestätigte Funktionen und Konditionen sind aus", () => {
-    expect(features.planner).toBe(false);
+  it("nur Bestätigtes ist aktiv", () => {
+    expect(features.planner).toBe(true); // Veranstaltungsangebot vom Kunden bestätigt
     expect(features.reviews).toBe(false);
     expect(features.analytics).toBe(false);
-    expect(confirmedDeliveryTerms).toBeNull();
-    expect(deliveryTermsText()).not.toMatch(/\d+\s*(Kästen|Kasten|Werktag|€)/);
+    expect(deliveryTermsText()).toMatch(/zwei Kästen/);
+    expect(deliveryTermsText()).not.toMatch(/Werktag|4,95|vier Wochen/);
   });
   it("Messung ist ohne Freigabe wirkungslos", () => {
     let calls = 0;
@@ -176,7 +176,7 @@ describe("Geschäftskundenanfrage", () => {
   });
 });
 
-describe("Getränkeplaner (deaktiviert, Logik geprüft)", () => {
+describe("Getränkeplaner", () => {
   it("rechnet nachvollziehbar und rundet Kästen auf", () => {
     const r = planBeverages({ guests: 30, hours: 5, warm: false, waterShare: 0.6 });
     expect(r.totalLitres).toBe(49.5); // 30 × (0,5 + 4 × 0,25) × 1,1

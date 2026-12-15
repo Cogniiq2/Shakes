@@ -1,34 +1,33 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock, Recycle, Store } from "lucide-react";
+import { ArrowDownToLine, CalendarDays, Recycle, Store } from "lucide-react";
 import { ContactCTA, PageHero } from "@/components/sections/Shared";
 import { AreaExplorer } from "@/components/sections/AreaExplorer";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { formatCents } from "@/lib/catalogue";
-import { site } from "@/lib/site";
+import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
 
 export const metadata: Metadata = {
-  title: "Liefergebiet – Getränkelieferung in Bayreuth & Umgebung",
-  description: "Getränkelieferung in Bayreuth, Bindlach und Heinersreuth von Montag bis Freitag. Pegnitz, Zips, Schnabelwaid und Creußen alle vier Wochen mittwochs. Postleitzahl prüfen.",
+  title: "Liefergebiet und Lieferkosten – Getränkelieferung Bayreuth",
+  description: "Getränkelieferung in Bayreuth ab zwei Kästen ohne Liefergebühr, im Umland bis ca. 15 km für 5–15 € je nach Entfernung. Montag bis Freitag, 7:30–16 Uhr. Postleitzahl prüfen.",
   alternates: { canonical: "/liefergebiet/" },
 };
 
 const facts = [
-  { icon: CalendarDays, t: "Montag bis Freitag", c: "Liefertage im regulären Liefergebiet." },
-  { icon: Clock, t: "Termin nach Absprache", c: "Den Liefertermin stimmen wir bei Ihrer Bestellung ab." },
-  { icon: Recycle, t: "Leergut-Rücknahme", c: "Wir nehmen Leergut aus unserem Sortiment zurück." },
-  { icon: Store, t: "Abholung nach Absprache", c: "Bitte vorab telefonisch abstimmen." },
+  { icon: CalendarDays, t: `${deliveryTerms.days}`, c: `Geliefert wird von ${deliveryTerms.window.from} bis ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}.` },
+  { icon: ArrowDownToLine, t: "Bis an den Wunschort", c: "Wir tragen die Kästen in Keller, Garage oder Vorratsraum." },
+  { icon: Recycle, t: "Leergut-Rücknahme", c: "Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },
+  { icon: Store, t: "Selbstabholung", c: "Nach vorheriger Absprache in Bindlach." },
 ];
 
 const faq = [
-  { q: "Welche Orte werden beliefert?", a: "Von Montag bis Freitag Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir laut aktueller Preisliste alle vier Wochen mittwochs an." },
-  { q: "Wann wird geliefert?", a: "Liefertage sind Montag bis Freitag. Den genauen Termin und das Zeitfenster stimmen wir bei Ihrer Bestellung mit Ihnen ab." },
-  { q: "Gibt es eine Mindestmenge oder Liefergebühr?", a: "Mindestmenge und Lieferkonditionen nennen wir Ihnen bei der Bestellung, passend zu Ihrem Lieferort." },
-  { q: "Mein Ort ist nicht dabei. Was nun?", a: "Rufen Sie uns an. Wir sagen Ihnen, ob eine Lieferung zu Ihnen möglich ist." },
-  { q: "Wird Leergut mitgenommen?", a: "Ja, wir nehmen sämtliches Leergut unseres Sortiments zurück." },
-  { q: "Kann ich nur Leergut abholen lassen?", a: `Für eine Leergutabholung ohne Lieferung nennt die aktuelle Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
-  { q: "Kann ich meine Bestellung selbst abholen?", a: "Abholung ist nach Absprache möglich. Bitte stimmen Sie Termin und Preise vorab telefonisch ab." },
+  { q: "Was kostet die Lieferung?", a: `Im Stadtgebiet Bayreuth liefern wir ab ${deliveryTerms.minCrates} Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer kostet die Lieferung ${feeRangeLabel}, abhängig von der Entfernung. Den genauen Betrag nennen wir Ihnen vor der Bestellung.` },
+  { q: "Gibt es eine Mindestmenge?", a: `Ja, wir liefern ab ${deliveryTerms.minCrates} Kästen. Die Sorten können Sie frei kombinieren, jeder Kasten ist sortenrein.` },
+  { q: "Welche Orte gehören zum Umland?", a: "Gemeinden im Umkreis von etwa 15 Kilometern um Bayreuth, zum Beispiel Bindlach, Heinersreuth, Eckersdorf oder Weidenberg. Die Liste auf dieser Seite ist eine Orientierung; bei Orten am Rand prüfen wir gern, ob wir liefern." },
+  { q: "Wann wird geliefert?", a: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir bei Ihrer Bestellung mit Ihnen ab.` },
+  { q: "Wohin genau bringen Sie die Getränke?", a: "Dorthin, wo Sie sie haben möchten: in den Keller, die Garage, die Speisekammer oder die Büroküche." },
+  { q: "Mein Ort ist nicht dabei. Was nun?", a: "Rufen Sie uns an. Wir sagen Ihnen, ob eine Lieferung möglich ist und was sie kostet." },
+  { q: "Kann ich meine Bestellung selbst abholen?", a: "Ja, nach vorheriger Absprache am Telefon." },
 ];
 
 export default function LiefergebietPage() {
@@ -39,11 +38,11 @@ export default function LiefergebietPage() {
         breadcrumb={[{ label: "Liefergebiet" }]}
         title={
           <>
-            Regional unterwegs.
-            <span className="serif-accent block text-bottle">Direkt für Sie.</span>
+            Bayreuth und
+            <span className="serif-accent block text-bottle">15 Kilometer drumherum.</span>
           </>
         }
-        lede="Schake's Bier liefert von Montag bis Freitag in Bayreuth, Bindlach und Heinersreuth. Vier weitere Orte südlich von Bayreuth werden alle vier Wochen mittwochs angefahren."
+        lede="In Bayreuth ab zwei Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer für 5 bis 15 Euro, je nach Entfernung. Geliefert wird Montag bis Freitag, bis an Ihren Wunschort."
       />
 
       <section className="pb-24 md:pb-32">
@@ -74,7 +73,7 @@ export default function LiefergebietPage() {
               <h2 className="display-3 mt-5">Rund um die Lieferung.</h2>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-muted">Noch Fragen? Sie erreichen uns Mo–Do 8:00–18:00 Uhr und Fr 8:00–11:30 Uhr.</p>
+              <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-muted">Noch Fragen? Rufen Sie uns an, wir beraten Sie persönlich.</p>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-8">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { CalendarDays, MapPin, Phone, Recycle } from "lucide-react";
+import { ArrowDownToLine, Phone, Recycle, Truck } from "lucide-react";
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { ProductPhoto } from "@/components/visual/ProductPhoto";
@@ -10,9 +10,9 @@ import { site } from "@/lib/site";
 import { EASE } from "@/components/ui/Reveal";
 
 const trust = [
-  { icon: CalendarDays, label: "Lieferung Mo–Fr" },
-  { icon: Recycle, label: "Leergut-Rücknahme" },
-  { icon: MapPin, label: "Bayreuth & Umgebung" },
+  { icon: Truck, label: "Ab 2 Kästen frei in Bayreuth" },
+  { icon: ArrowDownToLine, label: "Bis an den Wunschort getragen" },
+  { icon: Recycle, label: "Leergut geht wieder mit" },
 ];
 
 const rise = (delay: number) => ({ className: "hero-rise", style: { animationDelay: `${delay}s` } });
@@ -29,9 +29,9 @@ export function Hero({ bottles, articleCount, brandCount }: { bottles: VariantSu
         <div className="relative z-10 min-w-0 lg:col-span-6">
           <p {...rise(0.05)} className="hero-rise eyebrow inline-flex items-center gap-3 text-amber-deep">
             <span aria-hidden className="h-px w-6 bg-amber-deep/60" />
-            Getränkeheimdienst Bayreuth
+            Getränkeservice Bayreuth
           </p>
-          <h1 className="display-1 mt-6 text-ink lg:text-[min(5.9vw,5.5rem)]">
+          <h1 className="display-1 mt-6 text-ink max-[359px]:text-[2.45rem] lg:text-[min(5.9vw,5.5rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="block whitespace-nowrap">Gute Getränke.</span>
             </span>
@@ -40,7 +40,7 @@ export function Hero({ bottles, articleCount, brandCount }: { bottles: VariantSu
             </span>
           </h1>
           <p className="lede mt-7 max-w-[34rem] text-muted">
-            Ihr Getränkeheimdienst für Bayreuth, Bindlach und Heinersreuth. {articleCount} Getränke von {brandCount} Marken, als Kasten nach Hause, ins Büro oder in die Gastronomie. Persönlich bestellt, Leergut geht wieder mit.
+            {articleCount} Getränke von {brandCount} Marken, von Mineralwasser bis zum Bier aus der Region – geliefert in Bayreuth und Umgebung. Ab zwei Kästen ohne Liefergebühr in der Stadt, getragen bis in Keller, Garage oder Vorratsraum.
           </p>
           <div {...rise(0.42)} className="hero-rise mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Button href="/sortiment" size="lg" arrow magnetic className="w-full sm:w-auto">Sortiment entdecken</Button>
@@ -143,8 +143,8 @@ function HeroComposition({ bottles }: { bottles: VariantSummary[] }) {
           <p className="mt-1 font-serif text-[1.15rem] italic leading-tight sm:text-[1.3rem]">Nehmen wir gerne mit.</p>
         </div>
         <div className="hidden rounded-[12px] border border-ivory/10 bg-ink/35 px-4 py-3 text-right text-ivory backdrop-blur-md xs:block">
-          <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ivory/55">Unabhängig</p>
-          <p className="mt-1 text-[0.86rem] font-semibold leading-tight">Viele Hersteller.<br />Eine Lieferung.</p>
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ivory/70">Nicht dabei?</p>
+          <p className="mt-1 text-[0.86rem] font-semibold leading-tight">Wir besorgen<br />Ihr Wunschgetränk.</p>
         </div>
       </div>
     </motion.div>

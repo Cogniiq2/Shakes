@@ -24,7 +24,7 @@ export const categories: Category[] = [
     tone: { bg: "#DCE4E0", fg: "#102A23", accent: "#7FA39A", dark: false },
     heroArticles: ["1014", "1131", "1013", "1097"],
     seoTitle: "Mineralwasser liefern lassen in Bayreuth",
-    intro: ["Mineralwasser ist der Kasten, der am häufigsten leer wird. Bei Schake's Bier finden Sie stille, medium und spritzige Wässer bekannter Brunnen, in Glas-Mehrweg ebenso wie in PET.", "Alle Preise gelten je Kasten oder Gebinde. Den Grundpreis je Liter sehen Sie bei jedem Artikel, so lassen sich Flaschengrößen ehrlich vergleichen."],
+    intro: ["Mineralwasser gehört zu dem, was unsere Kunden am häufigsten bestellen. Sie finden stille, medium und spritzige Wässer bekannter Brunnen, in Glas-Mehrweg ebenso wie in PET.", "Alle Preise gelten je Kasten oder Gebinde. Den Grundpreis je Liter sehen Sie bei jedem Artikel, so lassen sich Flaschengrößen ehrlich vergleichen."],
   },
   {
     slug: "bier", name: "Bier", short: "Hell, Weisse, Keller, Pils",
@@ -33,7 +33,7 @@ export const categories: Category[] = [
     tone: { bg: "#B7772C", fg: "#FCFBF8", accent: "#E7B56C", dark: true },
     heroArticles: ["5632", "5425", "5661", "5674"],
     seoTitle: "Bier aus Bayreuth, Kulmbach und ganz Deutschland",
-    intro: ["Schake's Bier ist nicht brauereigebunden. Deshalb stehen Helles aus Bayreuth, Kellerbier aus Kulmbach und Weißbier neben Pils aus dem Norden.", "Marken aus der Region sind entsprechend gekennzeichnet. Kein Verkauf alkoholischer Getränke an Minderjährige."],
+    intro: ["Bier, vor allem aus der Region, bestellen unsere Kunden am häufigsten. Helles aus Bayreuth, Kellerbier aus Kulmbach und Weißbier stehen neben Pils aus dem Norden.", "Marken aus der Region sind entsprechend gekennzeichnet. Kein Verkauf alkoholischer Getränke an Minderjährige."],
   },
   {
     slug: "limonaden-cola", name: "Limonaden & Cola", short: "Cola, Spezi, Limonade",

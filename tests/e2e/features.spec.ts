@@ -78,7 +78,7 @@ test.describe("Produktseite", () => {
     await expect(main).toContainText("1014");
     await expect(main.getByRole("link", { name: "Telefonisch bestellen" })).toHaveAttribute("href", "tel:+4992180025432");
     const mail = await main.getByRole("link", { name: "Per E-Mail anfragen" }).first().getAttribute("href");
-    expect(mail).toMatch(/^mailto:info@schakesbier\.de\?subject=/);
+    expect(mail).toMatch(/^mailto:info@getraenkeservice-bayreuth\.de\?subject=/);
     expect(decodeURIComponent(mail!)).toContain("Art.-Nr. 1014");
     await expect(page.locator('main button:has-text("Warenkorb")')).toHaveCount(0);
   });
@@ -181,7 +181,7 @@ test("Karussell bei reduzierter Bewegung: bedienbar, ohne Ziehen", async ({ brow
 });
 
 test.describe("Liefergebiet", () => {
-  for (const [plz, text] of [["95444", "regulären Liefergebiet"], ["91257", "festen Terminen"], ["80331", "außerhalb der veröffentlichten Touren"], ["12", "fünfstellige Postleitzahl"]]) {
+  for (const [plz, text] of [["95444", "Bayreuth: ab 2 Kästen ohne Liefergebühr"], ["95463", "liegt im Umland von Bayreuth"], ["95473", "Das prüfen wir für Sie"], ["80331", "Diese Postleitzahl prüfen wir gern für Sie"], ["12", "fünfstellige Postleitzahl"]]) {
     test(`PLZ ${plz} → „${text}“`, async ({ page }) => {
       await page.goto("/liefergebiet/");
       await page.getByLabel("Postleitzahl prüfen").fill(plz);
@@ -192,7 +192,7 @@ test.describe("Liefergebiet", () => {
   }
   test("Karte hat eine Textalternative und hebt den Ort hervor", async ({ page }) => {
     await page.goto("/liefergebiet/");
-    await expect(page.getByRole("img", { name: /Maßstäbliche Karte des Liefergebiets/ })).toBeVisible();
+    await expect(page.getByRole("img", { name: /Karte des Liefergebiets/ })).toBeVisible();
     await page.getByRole("button", { name: /Bindlach/ }).click();
     await expect(page.getByRole("button", { name: /Bindlach/ })).toHaveAttribute("aria-pressed", "true");
   });
@@ -228,14 +228,22 @@ test.describe("Kontakt", () => {
     const text = (await page.locator("main").innerText()).toLowerCase();
     for (const word of ["gesendet!", "vielen dank", "erfolgreich"]) expect(text).not.toContain(word);
   });
-  test("Telefon, E-Mail und Zeiten stimmen mit der Preisliste überein", async ({ page }) => {
+  test("Kontaktdaten entsprechen den bestätigten Angaben, alte Daten sind entfernt", async ({ page }) => {
     await page.goto("/kontakt/");
     const main = page.locator("main");
     await expect(main.locator('a[href="tel:+4992180025432"]').first()).toBeVisible();
-    await expect(main).toContainText("info@schakesbier.de");
-    await expect(main).toContainText("08:00–18:00 Uhr");
-    await expect(main).toContainText("08:00–11:30 Uhr");
-    await expect(main).toContainText("Teichweg 14");
+    await expect(main).toContainText("info@getraenkeservice-bayreuth.de");
+    await expect(main).toContainText("Esbachgraben 3");
+    await expect(main).toContainText("7:30–16:00");
+    const text = await page.locator("body").innerText();
+    for (const old of ["schakesbier.de", "Teichweg", "08:00–18:00", "Instagram"]) expect(text).not.toContain(old);
+  });
+  test("Wunschgetränk: Entwurf ohne Versand, keine Vorrats-Zusage", async ({ page }) => {
+    await page.goto("/kontakt/#wunschgetraenk");
+    const box = page.locator("#wunschgetraenk");
+    await expect(box).toContainText("Bis dahin ist nichts reserviert oder bestellt");
+    await box.getByLabel(/Getränk oder Marke/).fill("Schlenkerla Rauchbier");
+    await expect(box.getByRole("button", { name: /Anfrage per E-Mail vorbereiten/ })).toBeEnabled();
   });
 });
 

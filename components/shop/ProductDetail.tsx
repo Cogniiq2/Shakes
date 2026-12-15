@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText, Info, Mail, Phone, Recycle, Truck } from "lucide-react";
+import { ArrowDownToLine, FileText, Info, Mail, Phone, Recycle, Truck } from "lucide-react";
 import type { Variant } from "@/lib/catalogue/types";
 import { ALCOHOL_LABEL, depositLabel, formatCents, formatLitres, isAlcoholic, materialLabel, packLabel, toSummary, unitLabel, unitPriceLabel } from "@/lib/catalogue";
 import { getCategory } from "@/data/categories";
@@ -108,19 +108,23 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
           <div className="mt-8 rounded-[12px] bg-bottle p-5 text-ivory sm:p-6">
             <h2 className="text-[1.12rem] font-semibold tracking-[-0.015em]">So bestellen Sie diesen Artikel</h2>
             <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ivory/70">
-              Bestellungen nimmt Schake&apos;s Bier telefonisch oder per E-Mail entgegen. Nennen Sie einfach die Artikelnummer <span className="font-semibold tabular-nums text-ivory">{product.articleNumber}</span>.
+              Bestellungen nehmen wir telefonisch oder per E-Mail entgegen. Nennen Sie einfach die Artikelnummer <span className="font-semibold tabular-nums text-ivory">{product.articleNumber}</span>.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Button href={site.phone.href} variant="amber" icon={<Phone />} className="w-full tabular-nums sm:w-auto">Telefonisch bestellen</Button>
               <Button href={enquiryMailto(product)} variant="outline-light" icon={<Mail />} className="w-full sm:w-auto">Per E-Mail anfragen</Button>
             </div>
-            <p className="mt-4 text-[0.8rem] tabular-nums text-ivory/55">{site.phone.display} · Mo–Do 8–18 Uhr, Fr 8–11:30 Uhr</p>
+            <p className="mt-4 text-[0.8rem] tabular-nums text-ivory/55">{site.phone.display} · Lieferung Mo–Fr 7:30–16:00 Uhr</p>
           </div>
 
           <ul className="mt-6 space-y-3 text-[0.9rem] leading-relaxed">
             <li className="flex gap-3">
               <Truck className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
               <span><DeliveryTermsNote /> <Link href="/liefergebiet" className="font-semibold underline underline-offset-4">Liefergebiet prüfen</Link></span>
+            </li>
+            <li className="flex gap-3">
+              <ArrowDownToLine className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+              <span>Wir tragen die Kästen bis an Ihren Wunschort, etwa in Keller oder Garage.</span>
             </li>
             <li className="flex gap-3">
               <Recycle className="mt-0.5 size-[18px] shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />

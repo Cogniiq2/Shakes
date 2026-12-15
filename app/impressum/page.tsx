@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/sections/LegalLayout";
 import { isProduction, mailto, site } from "@/lib/site";
+import { company } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum von Schake's Bier, Teichweg 14, 95448 Bayreuth.",
+  description: "Impressum der Getränkeservice Schake und Volz GmbH, Esbachgraben 3, 95463 Bindlach. Amtsgericht Bayreuth, HRB 8755.",
   alternates: { canonical: "/impressum/" },
 };
 
@@ -20,7 +21,7 @@ export default function ImpressumPage() {
       note={
         isProduction ? undefined : (
           <>
-            <strong>Nur in der Vorschau sichtbar:</strong> Vor Veröffentlichung fehlen noch Registergericht und Registernummer, Umsatzsteuer-Identifikationsnummer (sofern vorhanden), die Erklärung zur Verbraucherstreitbeilegung sowie die Bestätigung der Kontakt-E-Mail-Adresse. Diese Angaben muss Schake&rsquo;s Bier liefern.
+            <strong>Nur in der Vorschau sichtbar:</strong> Vor Veröffentlichung fehlen noch die exakte Firmierung laut Handelsregister (&bdquo;und&ldquo; oder &bdquo;&amp;&ldquo;), die Umsatzsteuer-Identifikationsnummer (sofern vorhanden) und die Erklärung zur Verbraucherstreitbeilegung.
           </>
         )
       }
@@ -28,15 +29,27 @@ export default function ImpressumPage() {
       <h2>Angaben gemäß § 5 DDG</h2>
       <address>
         <p>
-          {site.legalName}
+          {company.legalName}
           <br />
-          Inhaber: {site.owner}
+          {company.address.street}
           <br />
-          {site.address.street}
-          <br />
-          {site.address.postalCode} {site.address.city}
+          {company.address.postalCode} {company.address.city}
         </p>
       </address>
+      <p>Vertreten durch die Geschäftsführer {company.managingDirectors.join(" und ")}.</p>
+
+      <h2>Registereintrag</h2>
+      <p>
+        Registergericht: {company.register.court}
+        <br />
+        Registernummer: {company.register.number}
+      </p>
+      {company.vatId && (
+        <>
+          <h2>Umsatzsteuer-Identifikationsnummer</h2>
+          <p>gemäß § 27a Umsatzsteuergesetz: {company.vatId}</p>
+        </>
+      )}
 
       <h2>Kontakt</h2>
       <p>
@@ -47,7 +60,7 @@ export default function ImpressumPage() {
 
       <h2>Preisangaben</h2>
       <p>
-        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch die telefonische oder schriftliche Bestellung und deren Annahme zustande.
+        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Außerhalb des Bayreuther Stadtgebiets kommt eine Liefergebühr von 5 bis 15 Euro je nach Entfernung hinzu, die wir vor der Bestellung nennen. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch die telefonische oder schriftliche Bestellung und deren Annahme zustande.
       </p>
 
       <h2>Jugendschutz</h2>
@@ -55,7 +68,7 @@ export default function ImpressumPage() {
 
       <h2>Marken und Abbildungen</h2>
       <p>
-        Die auf dieser Website genannten Marken und Produktnamen sind Eigentum der jeweiligen Hersteller. Schake&rsquo;s Bier ist nicht brauereigebunden und führt diese Produkte als Teil seines Sortiments. Produktabbildungen zeigen die Originalflaschen, Etikett und Ausstattung können abweichen.
+        Die auf dieser Website genannten Marken und Produktnamen sind Eigentum der jeweiligen Hersteller. Wir führen diese Produkte als Teil unseres Sortiments. Produktabbildungen zeigen die Originalflaschen, Etikett und Ausstattung können abweichen.
       </p>
 
       <h2>Haftung für Links</h2>

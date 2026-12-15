@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { catalogue, toSummary } from "@/lib/catalogue";
 import { normalize, searchVariants } from "@/lib/catalogue/search";
 import { applyFilters, defaultFilters, filtersFromParams, indexItems, paramsFromFilters, sortItems } from "@/components/shop/filters";
-import { checkPostcode, deliveryAreas, mailto, site } from "@/lib/site";
+import { checkPostcode, mailto, site } from "@/lib/site";
+import { centre, cityPlace, deliveryTerms, distanceKm, edgePlaces, feeRangeLabel, leadTimeText, places, surroundingPlaces } from "@/lib/delivery";
+import { company } from "@/lib/business";
 import { categories } from "@/data/categories";
 
 const items = catalogue.all().map(toSummary);
@@ -56,18 +58,71 @@ describe("Filter", () => {
 });
 
 describe("Liefergebiet", () => {
-  it.each([["95444", "regular"], ["95448", "regular"], ["95463", "regular"], ["95500", "regular"], ["95473", "scheduled"], ["91289", "scheduled"], ["91257", "scheduled"], ["90402", "outside"], ["123", "invalid"], ["", "invalid"]])("PLZ %s → %s", (plz, status) => {
+  it.each([
+    ["95444", "city"], ["95448", "city"], ["95 447", "city"],
+    ["95463", "surrounding"], ["95500", "surrounding"],
+    ["95473", "unconfirmed"], ["95466", "unconfirmed"], ["95460", "unconfirmed"], ["91257", "unconfirmed"], ["80331", "unconfirmed"],
+    ["123", "invalid"], ["", "invalid"],
+  ])("PLZ %s → %s", (plz, status) => {
     expect(checkPostcode(plz).status).toBe(status);
   });
-  it("91257 nennt Pegnitz und Zips", () => {
-    const r = checkPostcode("91257");
-    expect(r.status === "scheduled" && r.areas.map((a) => a.name).sort()).toEqual(["Pegnitz", "Zips"]);
+  it("Bindlach ist Umland, nicht Stadtgebiet", () => {
+    const r = checkPostcode("95463");
+    expect(r.status === "surrounding" && r.places.map((p) => p.name)).toContain("Bindlach");
   });
-  it("Koordinaten liegen im Raum Bayreuth", () => {
-    for (const a of deliveryAreas) {
-      expect(a.lat).toBeGreaterThan(49.7); expect(a.lat).toBeLessThan(50.05);
-      expect(a.lng).toBeGreaterThan(11.4); expect(a.lng).toBeLessThan(11.8);
+  it("geteilte PLZ mit Randort wird nicht automatisch zugesagt", () => {
+    const r = checkPostcode("95473");
+    expect(r.status).toBe("unconfirmed");
+    expect(r.status === "unconfirmed" && r.places.length).toBeGreaterThan(1);
+  });
+  it("unbekannte PLZ verspricht keine Lieferung", () => {
+    const r = checkPostcode("80331");
+    expect(r.status === "unconfirmed" && r.places).toEqual([]);
+  });
+  it("Umland liegt sicher innerhalb, Rand außerhalb der Sicherheitsgrenze", () => {
+    for (const p of surroundingPlaces()) expect(distanceKm(centre, p)).toBeLessThanOrEqual(12);
+    for (const p of edgePlaces()) expect(distanceKm(centre, p)).toBeGreaterThan(12);
+  });
+  it("Koordinaten liegen im Raum Bayreuth, PLZ sind fünfstellig", () => {
+    for (const a of [cityPlace, ...places]) {
+      expect(a.lat).toBeGreaterThan(49.7); expect(a.lat).toBeLessThan(50.1);
+      expect(a.lng).toBeGreaterThan(11.3); expect(a.lng).toBeLessThan(11.9);
+      for (const plz of a.postcodes) expect(plz).toMatch(/^\d{5}$/);
     }
+  });
+});
+
+describe("Lieferkonditionen (vom Kunden bestätigt)", () => {
+  it("entsprechen den bestätigten Werten", () => {
+    expect(deliveryTerms.minCrates).toBe(2);
+    expect(deliveryTerms.city.feeCents).toBe(0);
+    expect(deliveryTerms.surrounding.feeMinCents).toBe(500);
+    expect(deliveryTerms.surrounding.feeMaxCents).toBe(1500);
+    expect(deliveryTerms.window).toEqual({ from: "7:30", to: "16:00" });
+    expect(deliveryTerms.radius.km).toBe(15);
+    expect(deliveryTerms.payment.card).toBe("planned");
+    expect(feeRangeLabel.replace(/\s/gu, " ")).toBe("5–15 €");
+  });
+  it("erfindet keine Gebührenzonen und keine Werktage", () => {
+    expect(deliveryTerms.feeTable).toBeNull();
+    expect(deliveryTerms.leadTime.unit).toBe("unspecified");
+    expect(leadTimeText()).not.toMatch(/Werktag/);
+  });
+});
+
+describe("Unternehmensdaten", () => {
+  it("entsprechen den bestätigten Angaben", () => {
+    expect(company.managingDirectors).toEqual(["Achim Schake", "Markus Volz"]);
+    expect(company.register).toEqual({ court: "Amtsgericht Bayreuth", number: "HRB 8755" });
+    expect(company.address.postalCode).toBe("95463");
+    expect(company.email).toBe("info@getraenkeservice-bayreuth.de");
+    expect(company.phone.href).toBe("tel:+4992180025432");
+  });
+  it("übernimmt nichts Unbestätigtes", () => {
+    expect(company.vatId).toBeNull();
+    expect(company.legalNameConfirmed).toBe(false);
+    expect(company.social).toEqual([]);
+    expect(company.logo).toBeNull();
   });
 });
 

@@ -17,7 +17,7 @@ export const generateStaticParams = () => collections.map((c) => ({ slug: c.slug
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCollection((await params).slug);
   if (!c) return {};
-  return { title: `${c.title}: unsere Auswahl`, description: c.purpose, alternates: { canonical: `/auswahl/${c.slug}/` }, openGraph: { title: `${c.title} | Schake's Bier`, description: c.purpose, url: `/auswahl/${c.slug}/` } };
+  return { title: `${c.title}: unsere Auswahl`, description: c.purpose, alternates: { canonical: `/auswahl/${c.slug}/` }, openGraph: { title: `${c.title} | Schake & Volz Getränkeservice`, description: c.purpose, url: `/auswahl/${c.slug}/` } };
 }
 
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {

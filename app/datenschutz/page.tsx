@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/sections/LegalLayout";
 import { isProduction, mailto, site } from "@/lib/site";
+import { company } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
-  description: "Datenschutzhinweise für die Website von Schake's Bier: keine Cookies, kein Tracking, keine Formularübertragung; die Merkliste bleibt lokal in Ihrem Browser.",
+  description: "Datenschutzhinweise der Getränkeservice Schake und Volz GmbH: keine Cookies, kein Tracking, keine Formularübertragung; die Merkliste bleibt lokal in Ihrem Browser.",
   alternates: { canonical: "/datenschutz/" },
 };
 
@@ -28,7 +29,7 @@ export default function DatenschutzPage() {
       <h2>1. Verantwortlicher</h2>
       <address>
         <p>
-          {site.legalName}, Inhaber {site.owner}
+          {company.legalName}, vertreten durch die Geschäftsführer {company.managingDirectors.join(" und ")}
           <br />
           {site.address.street}, {site.address.postalCode} {site.address.city}
           <br />
@@ -64,7 +65,7 @@ export default function DatenschutzPage() {
       <p>Diese Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Merklisten-Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligungsabfrage findet deshalb nicht statt.</p>
 
       <h2>6. Externe Links</h2>
-      <p>Links zu Instagram und Google Maps sind einfache Verweise. Daten werden erst an diese Anbieter übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise des jeweiligen Anbieters.</p>
+      <p>Links zu Google Maps sind einfache Verweise. Daten werden erst an Google übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise von Google.</p>
 
       <h2>7. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zu widersprechen (Art. 15 bis 21 DSGVO).</p>

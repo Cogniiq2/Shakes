@@ -26,7 +26,7 @@ test.describe("Merkliste", () => {
     await expect(summary).toContainText("9,50 €");
     const mail = await summary.getByRole("link", { name: "E-Mail-Entwurf öffnen" }).getAttribute("href");
     expect(decodeURIComponent(mail!)).toContain("2 × Bayreuther Hell, 20 × 0,5 L (Art.-Nr. 5425)");
-    expect(mail).toMatch(/^mailto:info@schakesbier\.de\?subject=/);
+    expect(mail).toMatch(/^mailto:info@getraenkeservice-bayreuth\.de\?subject=/);
 
     const text = (await main.innerText()).toLowerCase();
     for (const word of ["bestellnummer", "bestellung abgeschickt", "vielen dank für ihre bestellung", "zur kasse", "bezahlen"]) expect(text).not.toContain(word);

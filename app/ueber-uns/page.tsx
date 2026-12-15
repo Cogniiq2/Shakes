@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EmailText } from "@/components/ui/EmailText";
 import { ContactCTA, PageHero } from "@/components/sections/Shared";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,32 +10,34 @@ import { ProductPhoto } from "@/components/visual/ProductPhoto";
 import { DeliveryMap, MapLegend } from "@/components/sections/DeliveryMap";
 import { pickArticles } from "@/lib/catalogue";
 import { mailto, site } from "@/lib/site";
+import { company } from "@/lib/business";
+import { windowLabel } from "@/lib/delivery";
 
 export const metadata: Metadata = {
-  title: "Über uns – Getränkeheimdienst mit persönlichem Anspruch",
-  description: "Schake's Bier im Teichweg in Bayreuth: nicht brauereigebundener Getränkehandel mit breiter Auswahl und persönlicher Beratung. Inhaber Achim Schake.",
+  title: "Über uns – Getränkeservice Schake & Volz aus Bindlach",
+  description: "Achim Schake und Markus Volz liefern Getränke in Bayreuth und Umgebung. Rund zehn Jahre Markterfahrung, seit Mai 2026 als Getränkeservice Schake & Volz mit Sitz in Bindlach.",
   alternates: { canonical: "/ueber-uns/" },
 };
 
 const chapters = [
   {
     eyebrow: "01 · Region",
-    title: "Regional verwurzelt.",
-    copy: "Mit Sitz im Teichweg in Bayreuth beliefert Schake's Bier Privatkunden, Unternehmen und Gastronomiebetriebe in der Stadt und im Umland.",
+    title: "Zu Hause in Bayreuth und Umgebung.",
+    copy: "Von Bindlach aus beliefern wir Haushalte, Unternehmen, Vereine, Einrichtungen und Gastronomie in Bayreuth und den Gemeinden im Umkreis von etwa 15 Kilometern.",
     link: { href: "/liefergebiet", label: "Zum Liefergebiet" },
     visual: "map" as const,
   },
   {
     eyebrow: "02 · Auswahl",
-    title: "Unabhängig in der Auswahl.",
-    copy: "Schake's Bier ist nicht brauereigebunden. Deshalb stehen Getränke verschiedener Hersteller und regionale Biere im selben Sortiment.",
+    title: "Was Sie trinken, besorgen wir.",
+    copy: "Am häufigsten bestellt werden Mineralwasser und Bier, vor allem aus der Region. Was nicht in der Preisliste steht, können wir in der Regel beschaffen, internationale Spezialitäten auf Anfrage.",
     link: { href: "/sortiment", label: "Sortiment entdecken" },
     visual: "crates" as const,
   },
   {
     eyebrow: "03 · Service",
-    title: "Persönlich im Service.",
-    copy: "Fragen zum Sortiment oder ein individuelles Angebot für Unternehmen und Gastronomie? Persönliche Beratung gehört dazu.",
+    title: "Persönlich, ohne Umwege.",
+    copy: "Sie sprechen direkt mit den Geschäftsführern. Wir liefern, tragen die Kästen an den Wunschort und nehmen das Leergut mit. Für Feste und größere Mengen machen wir Ihnen ein individuelles Angebot.",
     link: { href: "/kontakt", label: "Kontakt aufnehmen" },
     visual: "person" as const,
   },
@@ -49,34 +52,38 @@ export default function UeberUnsPage() {
         breadcrumb={[{ label: "Über uns" }]}
         title={
           <>
-            Getränkeservice
-            <span className="serif-accent block text-bottle">mit persönlichem Anspruch.</span>
+            Zwei Namen,
+            <span className="serif-accent block text-bottle">ein Getränkeservice.</span>
           </>
         }
-        lede="Schake's Bier ist ein Getränkehandel im Teichweg in Bayreuth. Die Idee ist einfach: gute Auswahl, persönliche Beratung und Getränke dort, wo sie gebraucht werden."
+        lede="Achim Schake und Markus Volz bringen zusammen viele Jahre Erfahrung in der Getränkebranche mit. Aus dem Vorgängerbetrieb Schake's Bier ist im Mai 2026 der Getränkeservice Schake & Volz entstanden – mit rund zehn Jahren Erfahrung am Markt in Bayreuth."
       />
 
-      {/* Bildstrecke – REAL BUSINESS PHOTO RECOMMENDED HERE: Achim Schake, Lager, Lieferfahrzeug, Kästen */}
+      {/* Bildstrecke – PHOTO SLOT: echte Fotos der Geschäftsführer, Lager, Lieferfahrzeug (vom Betrieb zu liefern; keine KI-Porträts) */}
       <section className="pb-24 md:pb-32">
         <div className="container-x grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-[300px_300px]">
           <Reveal className="col-span-2 overflow-hidden rounded-[14px] lg:col-span-7 lg:row-span-2">
-            {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Lager im Teichweg */}
+            {/* PHOTO SLOT: Lager in Bindlach */}
             <Parallax range={40} className="h-full">
               <Scene kind="warehouse" className="aspect-[4/3] size-full lg:aspect-auto" />
             </Parallax>
           </Reveal>
           <Reveal delay={0.08} className="overflow-hidden rounded-[14px] bg-bottle lg:col-span-5">
-            {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Porträt Achim Schake */}
+            {/* PHOTO SLOT: gemeinsames Foto von Achim Schake und Markus Volz (nur echtes Foto, keine KI-Porträts) */}
             <div className="grain relative flex h-full min-h-[220px] flex-col justify-between p-6 text-ivory sm:p-8">
-              <p className="eyebrow text-amber">Inhaber</p>
+              <p className="eyebrow text-amber">Geschäftsführung</p>
               <div>
-                <p className="font-serif text-[2.2rem] leading-none sm:text-[3rem]">Achim Schake</p>
-                <p className="mt-2 text-[0.9rem] text-ivory/70">Teichweg 14, Bayreuth</p>
+                <p className="font-serif text-[2rem] leading-[1.05] sm:text-[2.6rem]">
+                  {company.managingDirectors.map((n, i) => (
+                    <span key={n} className="block">{i > 0 && <span className="serif-accent text-amber">&amp; </span>}{n}</span>
+                  ))}
+                </p>
+                <p className="mt-3 text-[0.9rem] text-ivory/70">{company.address.street}, {company.address.postalCode} {company.address.city}</p>
               </div>
             </div>
           </Reveal>
           <Reveal delay={0.14} className="overflow-hidden rounded-[14px] bg-stone lg:col-span-5">
-            {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Kästen / Lieferfahrzeug */}
+            {/* PHOTO SLOT: Kästen / Lieferfahrzeug */}
             <div aria-hidden className="flex h-full min-h-[260px] items-end justify-center gap-6 px-6 pb-10 pt-10">
               {trio.map((p) => (
                 <div key={p.id} style={{ height: `${Math.round(200 * (p.heightCm / 31))}px` }}>
@@ -122,11 +129,11 @@ export default function UeberUnsPage() {
                   <a href={site.phone.href} className="group rounded-[14px] bg-bottle p-8 text-ivory transition-colors hover:bg-bottle-700">
                     <p className="eyebrow text-amber">Anrufen</p>
                     <p className="mt-10 text-[1.6rem] font-semibold tracking-[-0.02em] tabular-nums">{site.phone.display}</p>
-                    <p className="mt-2 text-[0.85rem] text-ivory/70">Mo–Do 8:00–18:00 Uhr · Fr 8:00–11:30 Uhr</p>
+                    <p className="mt-2 text-[0.85rem] text-ivory/70">Lieferung {windowLabel}</p>
                   </a>
                   <a href={mailto("Anfrage")} className="group rounded-[14px] border border-line bg-paper p-8 transition-colors hover:border-ink/25">
                     <p className="eyebrow text-amber-deep">Schreiben</p>
-                    <p className="mt-10 break-all text-[1.25rem] font-semibold tracking-[-0.02em]">{site.email}</p>
+                    <p className="mt-10 break-words text-[1.25rem] font-semibold tracking-[-0.02em]"><EmailText /></p>
                     <p className="mt-2 text-[0.85rem] text-muted">Öffnet Ihr E-Mail-Programm.</p>
                   </a>
                 </div>

@@ -54,6 +54,54 @@ const prototypeSlugs = Object.entries(imageMap as Record<string, string>).filter
 
 const priceList = "/downloads/schakes-bier-preisliste-2026-03.pdf";
 
+/** Pfad-Weiterleitungen, die auf jedem Host gelten (alte Jimdo-Adressen, Prototyp-Routen). */
+const pathRedirects = [
+  // Phase 1 hat keine Bestellstrecke: frühere Prototyp-Routen dürfen nichts mehr ausliefern
+  { source: "/warenkorb/:path*", destination: "/sortiment/", permanent: true },
+  { source: "/bestellen/:path*", destination: "/kontakt/", permanent: true },
+  { source: "/konto/:path*", destination: "/", permanent: true },
+  { source: "/getraenkeplaner/:path*", destination: "/veranstaltungen/#planer", permanent: true },
+  // Adressen der bisherigen Website schakesbier.de (Jimdo)
+  { source: "/unser-service", destination: "/privatkunden/", permanent: true },
+  { source: "/kontakt-impressum", destination: "/kontakt/", permanent: true },
+  { source: "/kontakt-impressum/impressum-datenschutzhinweis", destination: "/datenschutz/", permanent: true },
+  { source: "/kontakt-impressum/impressum-datenschutzhinweis/impressum", destination: "/impressum/", permanent: true },
+  { source: "/kontakt-impressum/links", destination: "/", permanent: true },
+  { source: "/kontakt-impressum/:rest*", destination: "/kontakt/", permanent: true },
+  { source: "/sitemap", destination: "/sortiment/", permanent: true },
+  { source: "/app/download/:id/:file*", destination: priceList, permanent: false },
+  ...prototypeSlugs,
+];
+
+/**
+ * Domainumzug: Anfragen an die alte Domain (schakesbier.de) und an www. der neuen Domain gehen mit EINEM 308 (permanent)
+ * auf die kanonische Adresse – alte Jimdo-Pfade direkt auf ihr Ziel, ohne Kette.
+ * Greift nur, wenn NEXT_PUBLIC_SITE_URL die neue Domain ist (nicht auf Staging/workers.dev).
+ * Wirksam erst, wenn die Domains per DNS auf diesen Worker zeigen – siehe docs/DOMAIN-MIGRATION.md.
+ */
+const CANONICAL_HOST = "getraenkeservice-bayreuth.de";
+const LEGACY_HOSTS = ["schakesbier.de", "www.schakesbier.de", `www.${CANONICAL_HOST}`];
+function hostRedirects() {
+  let origin: URL;
+  try {
+    origin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "");
+  } catch {
+    return [];
+  }
+  if (origin.hostname !== CANONICAL_HOST) return [];
+  const base = origin.origin;
+  return LEGACY_HOSTS.flatMap((host) => {
+    const has = [{ type: "host" as const, value: host.replace(/\./g, "\\.") }];
+    return [
+      ...pathRedirects.map((r) => ({ ...r, has, destination: `${base}${r.destination}`, permanent: true })),
+      // Dateien (mit Endung) ohne, Seiten mit Schrägstrich am Ende – so entsteht kein zweiter Sprung
+      { source: "/:file(.+\\.[A-Za-z0-9]{1,5})", has, destination: `${base}/:file`, permanent: true },
+      { source: "/:page(.*[^/])", has, destination: `${base}/:page/`, permanent: true },
+      { source: "/", has, destination: `${base}/`, permanent: true },
+    ];
+  });
+}
+
 const nextConfig: NextConfig = {
   ...(staticExport ? { output: "export" as const } : {}),
   trailingSlash: true,
@@ -72,22 +120,7 @@ const nextConfig: NextConfig = {
           ];
         },
         async redirects() {
-          return [
-            // Phase 1 hat keine Bestellstrecke: frühere Prototyp-Routen dürfen nichts mehr ausliefern
-            { source: "/warenkorb/:path*", destination: "/sortiment/", permanent: true },
-            { source: "/bestellen/:path*", destination: "/kontakt/", permanent: true },
-            { source: "/konto/:path*", destination: "/", permanent: true },
-            // Adressen der bisherigen Website schakesbier.de (Jimdo)
-            { source: "/unser-service", destination: "/privatkunden/", permanent: true },
-            { source: "/kontakt-impressum", destination: "/kontakt/", permanent: true },
-            { source: "/kontakt-impressum/impressum-datenschutzhinweis", destination: "/datenschutz/", permanent: true },
-            { source: "/kontakt-impressum/impressum-datenschutzhinweis/impressum", destination: "/impressum/", permanent: true },
-            { source: "/kontakt-impressum/links", destination: "/", permanent: true },
-            { source: "/kontakt-impressum/:rest*", destination: "/kontakt/", permanent: true },
-            { source: "/sitemap", destination: "/sortiment/", permanent: true },
-            { source: "/app/download/:id/:file*", destination: priceList, permanent: false },
-            ...prototypeSlugs,
-          ];
+          return [...hostRedirects(), ...pathRedirects];
         },
       }),
 };

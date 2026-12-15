@@ -1,22 +1,25 @@
+import { EmailText } from "@/components/ui/EmailText";
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/Shared";
 import { EnquiryComposer } from "@/components/sections/EnquiryComposer";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
+import { SpecialRequest } from "@/components/sections/SpecialRequest";
+import { deliveryTerms, feeRangeLabel, windowLabel } from "@/lib/delivery";
+import { company } from "@/lib/business";
 import { mailto, mapsHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kontakt & Bestellung",
-  description: "Schake's Bier, Teichweg 14, 95448 Bayreuth. Telefon 0921 800 254 32, info@schakesbier.de. Erreichbar Mo–Do 8:00–18:00 Uhr, Fr 8:00–11:30 Uhr.",
+  description: "Getränkeservice Schake & Volz, Esbachgraben 3, 95463 Bindlach. Telefon 0921 80025432, E-Mail info@getraenkeservice-bayreuth.de. Bestellung und Beratung für Bayreuth und Umgebung.",
   alternates: { canonical: "/kontakt/" },
 };
 
 const cards = [
-  { icon: Phone, label: "Anrufen", title: site.phone.display, copy: "Bestellen und beraten lassen.", href: site.phone.href, dark: true },
+  { icon: Phone, label: "Anrufen", title: site.phone.display, copy: `Bestellen und beraten lassen – direkt bei ${company.managingDirectors.join(" oder ")}.`, href: site.phone.href, dark: true },
   { icon: Mail, label: "E-Mail", title: site.email, copy: "Für Bestellung, Anfrage oder Rückfrage.", href: mailto("Anfrage") },
-  { icon: MapPin, label: "Vor Ort", title: `${site.address.street}, ${site.address.city}`, copy: `${site.address.postalCode} ${site.address.city} · in Google Maps öffnen`, href: mapsHref, external: true },
+  { icon: MapPin, label: "Firmensitz", title: `${site.address.street}, ${site.address.city}`, copy: `Selbstabholung ${deliveryTerms.selfCollection} · in Google Maps öffnen`, href: mapsHref, external: true },
 ];
 
 export default function KontaktPage() {
@@ -51,7 +54,7 @@ export default function KontaktPage() {
                 </div>
                 <div>
                   <p className={`eyebrow ${dark ? "text-amber" : "text-amber-deep"}`}>{label}</p>
-                  <p className="mt-3 break-words text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] tabular-nums sm:text-[1.5rem]">{title}</p>
+                  <p className="mt-3 break-words text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] tabular-nums sm:text-[1.5rem]">{title === site.email ? <EmailText /> : title}</p>
                   <p className={`mt-2 text-[0.9rem] ${dark ? "text-ivory/75" : "text-muted"}`}>{copy}</p>
                 </div>
               </a>
@@ -64,36 +67,24 @@ export default function KontaktPage() {
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Reveal>
-              <h2><Eyebrow>Öffnungs- und Bestellzeiten</Eyebrow></h2>
+              <h2><Eyebrow>Lieferung auf einen Blick</Eyebrow></h2>
             </Reveal>
             <Reveal delay={0.06}>
               <dl className="mt-8 divide-y divide-line border-y border-line">
-                {site.hours.map((h) => (
-                  <div key={h.days} className="flex items-baseline justify-between py-5">
-                    <dt className="text-[1.05rem] font-semibold">{h.label}</dt>
-                    <dd className="text-[1.05rem] tabular-nums text-muted">
-                      {h.open}–{h.close} Uhr
-                    </dd>
+                {[
+                  ["Liefertage", windowLabel],
+                  ["Mindestmenge", `${deliveryTerms.minCrates} Kästen`],
+                  ["Bayreuth", "ohne Liefergebühr"],
+                  ["Umland", `${feeRangeLabel} je nach Entfernung`],
+                  ["Zahlung", "bar oder auf Rechnung"],
+                  ["Selbstabholung", deliveryTerms.selfCollection],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex items-baseline justify-between gap-6 py-4">
+                    <dt className="text-[1rem] font-semibold">{k}</dt>
+                    <dd className="text-right text-[1rem] tabular-nums text-muted">{v}</dd>
                   </div>
                 ))}
-                <div className="flex items-baseline justify-between py-5">
-                  <dt className="text-[1.05rem] font-semibold">Lieferungen</dt>
-                  <dd className="text-[1.05rem] text-muted">Mo–Fr, {site.delivery.window}</dd>
-                </div>
               </dl>
-            </Reveal>
-            <Reveal delay={0.12} className="mt-12">
-              <h2><Eyebrow>Social Media</Eyebrow></h2>
-              <div className="mt-6">
-                <a href={site.social.instagram.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-[12px] border border-line p-4 transition-colors hover:border-ink/40">
-                  <InstagramIcon className="size-6" />
-                  <span>
-                    <span className="block text-[0.78rem] text-muted">Instagram (externer Link)</span>
-                    <span className="font-semibold">{site.social.instagram.handle}</span>
-                  </span>
-                  <ArrowUpRight className="ml-auto size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                </a>
-              </div>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
@@ -104,6 +95,10 @@ export default function KontaktPage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section id="wunschgetraenk" className="scroll-mt-24 py-20 md:py-28">
+        <div className="container-x"><SpecialRequest /></div>
       </section>
     </>
   );

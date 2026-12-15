@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CalendarDays, Check, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, MapPin, Phone, Route } from "lucide-react";
 import { useId, useState } from "react";
-import { checkPostcode, site, type PostcodeResult } from "@/lib/site";
+import { site } from "@/lib/site";
+import { checkPostcode, deliveryTerms, feeRangeLabel, leadTimeText, placeTier, type Place, type PostcodeResult } from "@/lib/delivery";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/format";
 
 /**
@@ -22,7 +24,8 @@ export function DeliveryChecker({ dark, onResult, className }: { dark?: boolean;
     const r = checkPostcode(value);
     setResult(r);
     if (r.status === "invalid") setShake((s) => s + 1);
-    onResult?.(r.status === "regular" || r.status === "scheduled" ? r.areas.map((a) => a.name) : []);
+    onResult?.(r.status === "city" ? ["Bayreuth"] : r.status === "invalid" ? [] : r.places.map((a) => a.name));
+    track("postcode_check", { result: r.status });
   };
 
   return (
@@ -88,23 +91,34 @@ export function DeliveryChecker({ dark, onResult, className }: { dark?: boolean;
         </AnimatePresence>
       </div>
       <p id={`${id}-hint`} className={cn("mt-3 text-[0.78rem] leading-relaxed", dark ? "text-ivory/55" : "text-muted")}>
-        Unverbindliche Orientierung. Liefertermin und Details stimmen wir bei Ihrer Bestellung persönlich ab.
+        Unverbindliche Orientierung nach Postleitzahl. Lieferung und Gebühr bestätigen wir bei Ihrer Bestellung.
       </p>
     </div>
   );
 }
 
 function ResultCard({ result, dark }: { result: PostcodeResult; dark?: boolean }) {
-  if (result.status === "regular") {
+  if (result.status === "invalid") return null;
+  const t = deliveryTerms;
+  const box = cn("mt-3 flex gap-4 rounded-[12px] p-4 sm:p-5", dark ? "bg-ivory text-ink" : "bg-bottle text-ivory");
+  const sub = cn("mt-1 text-[0.88rem] leading-relaxed", dark ? "text-muted" : "text-ivory/80");
+  const soft = cn("mt-3 flex gap-4 rounded-[12px] border p-4 sm:p-5", dark ? "border-ivory/15 bg-ivory/[0.06] text-ivory" : "border-line bg-paper");
+  const softSub = cn("mt-1 text-[0.88rem] leading-relaxed", dark ? "text-ivory/75" : "text-muted");
+  const phone = (
+    <a href={site.phone.href} className="font-semibold tabular-nums underline underline-offset-4">
+      {site.phone.display}
+    </a>
+  );
+  if (result.status === "city") {
     return (
-      <div className={cn("mt-3 flex gap-4 rounded-[12px] p-4 sm:p-5", dark ? "bg-ivory text-ink" : "bg-bottle text-ivory")}>
+      <div className={box}>
         <motion.span initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.1 }} className="grid size-10 shrink-0 place-items-center rounded-full bg-amber text-ink">
           <Check className="size-5" strokeWidth={2.6} aria-hidden />
         </motion.span>
         <div>
-          <p className="text-[1.05rem] font-semibold">Diese PLZ gehört zum regulären Liefergebiet.</p>
-          <p className={cn("mt-1 text-[0.88rem] leading-relaxed", dark ? "text-muted" : "text-ivory/70")}>
-            {result.areas.map((a) => a.name).join(", ")}: Lieferungen von Montag bis Freitag. Den Termin stimmen wir bei Ihrer Bestellung ab.
+          <p className="text-[1.05rem] font-semibold">Bayreuth: ab {t.minCrates} Kästen ohne Liefergebühr.</p>
+          <p className={sub}>
+            Wir liefern {t.days}, {t.window.from}–{t.window.to} Uhr, in der Regel {leadTimeText()}, und tragen die Kästen bis an Ihren Wunschort.
           </p>
           <Link href="/sortiment" className={cn("mt-3 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold", dark ? "text-bottle" : "text-amber")}>
             Sortiment entdecken <ArrowRight className="size-4" aria-hidden />
@@ -113,35 +127,47 @@ function ResultCard({ result, dark }: { result: PostcodeResult; dark?: boolean }
       </div>
     );
   }
-  if (result.status === "scheduled") {
+  if (result.status === "surrounding") {
     return (
-      <div className={cn("mt-3 flex gap-4 rounded-[12px] border p-4 sm:p-5", dark ? "border-ivory/15 bg-ivory/[0.06] text-ivory" : "border-line bg-paper")}>
+      <div className={soft}>
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-soft text-amber-deep">
-          <CalendarDays className="size-5" strokeWidth={1.8} aria-hidden />
+          <Route className="size-5" strokeWidth={1.8} aria-hidden />
         </span>
         <div>
-          <p className="text-[1.05rem] font-semibold">Diese PLZ wird zu festen Terminen angefahren.</p>
-          <p className={cn("mt-1 text-[0.88rem] leading-relaxed", dark ? "text-ivory/70" : "text-muted")}>
-            {result.areas.map((a) => a.name).join(" / ")} laut Preisliste alle vier Wochen mittwochs. Den nächsten Termin nennen wir Ihnen gern am Telefon.
+          <p className="text-[1.05rem] font-semibold">{result.places.map((p) => p.name).join(" / ")} liegt im Umland von Bayreuth.</p>
+          <p className={softSub}>
+            Hierhin liefern wir in der Regel ab {t.minCrates} Kästen, die Liefergebühr beträgt {feeRangeLabel} je nach Entfernung. Den genauen Betrag und den Termin nennen wir Ihnen vor der Bestellung: {phone}
           </p>
         </div>
       </div>
     );
   }
   return (
-    <div className={cn("mt-3 flex gap-4 rounded-[12px] border p-4 sm:p-5", dark ? "border-ivory/15 bg-ivory/[0.06] text-ivory" : "border-line bg-paper")}>
+    <div className={soft}>
       <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", dark ? "bg-ivory/10" : "bg-stone")}>
         <Phone className="size-[18px]" strokeWidth={1.8} aria-hidden />
       </span>
       <div>
-        <p className="text-[1.05rem] font-semibold">Diese PLZ liegt außerhalb der veröffentlichten Touren.</p>
-        <p className={cn("mt-1 text-[0.88rem] leading-relaxed", dark ? "text-ivory/70" : "text-muted")}>
-          Rufen Sie gern an. Wir sagen Ihnen, ob eine Lieferung möglich ist.{" "}
-          <a href={site.phone.href} className="font-semibold tabular-nums underline underline-offset-4">
-            {site.phone.display}
-          </a>
+        <p className="text-[1.05rem] font-semibold">
+          {result.places.length ? `${result.places.map((p) => p.name).join(" / ")}: Das prüfen wir für Sie.` : "Diese Postleitzahl prüfen wir gern für Sie."}
+        </p>
+        <p className={softSub}>
+          {unconfirmedReason(result.places)}
+          Rufen Sie kurz an, wir sagen Ihnen, ob und zu welchen Konditionen wir liefern: {phone}
         </p>
       </div>
     </div>
   );
+}
+
+const names = (ps: Place[]) => ps.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " und $1");
+
+/** Begründung ohne Zusage: geteilte PLZ (Umland + Rand) wird ausdrücklich so benannt. */
+function unconfirmedReason(ps: Place[]): string {
+  if (!ps.length) return "Sie gehört zu keinem der Orte, die wir hier aufführen. ";
+  const near = ps.filter((p) => placeTier(p) === "surrounding");
+  const far = ps.filter((p) => placeTier(p) !== "surrounding");
+  if (near.length && far.length)
+    return `${names(near)} ${near.length > 1 ? "liegen" : "liegt"} im Umland, ${names(far)} am Rand unseres Gebiets. Weil sich die Orte diese Postleitzahl teilen, prüfen wir Ihre Adresse kurz. `;
+  return `${names(far)} ${far.length > 1 ? "liegen" : "liegt"} am Rand unseres Liefergebiets. `;
 }

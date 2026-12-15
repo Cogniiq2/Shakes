@@ -8,36 +8,38 @@ import { Parallax } from "@/components/ui/Parallax";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Scene } from "@/components/visual/Scene";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { formatCents, pickArticles, toSummary } from "@/lib/catalogue";
+import { pickArticles, toSummary } from "@/lib/catalogue";
+import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getränkelieferung für Privatkunden in Bayreuth",
-  description: "Mehr Getränke, weniger Schleppen: Schake's Bier liefert Mineralwasser, Bier, Limonaden, Säfte und Wein zu Ihnen nach Hause – in Bayreuth und Umgebung. Leergut nehmen wir zurück.",
+  description: "Getränke nach Hause liefern lassen in Bayreuth: ab zwei Kästen ohne Liefergebühr, bis in Keller oder Garage getragen, Leergut nehmen wir mit. Mineralwasser, Bier, Limonaden, Säfte und Wein.",
   alternates: { canonical: "/privatkunden/" },
 };
 
 const benefits = [
-  { icon: PackageOpen, title: "Kein Kistenschleppen", copy: "Ihre Kästen kommen bis zu Ihnen – statt in den Kofferraum und die Treppe hinauf." },
-  { icon: LayoutGrid, title: "Breite Auswahl", copy: "Wasser, regionale Biere, Limonaden, Säfte und Wein verschiedener Hersteller in einer Lieferung." },
-  { icon: Recycle, title: "Leergut direkt zurück", copy: "Leergut aus unserem Sortiment nehmen wir zurück." },
-  { icon: UserRound, title: "Persönlicher Ansprechpartner", copy: "Bei Fragen oder Sonderwünschen erreichen Sie uns direkt am Telefon." },
+  { icon: PackageOpen, title: "Bis an den Wunschort", copy: "Wir tragen die Kästen dorthin, wo sie stehen sollen: in den Keller, die Garage oder die Speisekammer." },
+  { icon: LayoutGrid, title: "Ab zwei Kästen frei", copy: `In Bayreuth ohne Liefergebühr ab ${deliveryTerms.minCrates} Kästen. Im Umland ${feeRangeLabel} je nach Entfernung.` },
+  { icon: Recycle, title: "Leergut geht mit", copy: "Leere Flaschen und Kästen aus unserem Sortiment nehmen wir bei der Lieferung wieder mit." },
+  { icon: UserRound, title: "Direkt bei den Inhabern", copy: "Am Telefon sprechen Sie mit Achim Schake oder Markus Volz – ohne Warteschleife und Zentrale." },
 ];
 
 const process = [
-  { t: "Getränke auswählen", c: "Stöbern Sie im Sortiment und notieren Sie Artikel oder Artikelnummern. Wir beraten Sie auch gern am Telefon." },
-  { t: "Bestellung aufgeben", c: "Telefonisch zu unseren Bestellzeiten oder per E-Mail." },
-  { t: "Lieferung erhalten", c: "Wir liefern von Montag bis Freitag. Den Termin stimmen wir bei der Bestellung mit Ihnen ab." },
-  { t: "Leergut zurückgeben", c: "Leergut aus unserem Sortiment nehmen wir wieder mit." },
+  { t: "Getränke auswählen", c: "Stöbern Sie im Sortiment und setzen Sie, was Sie brauchen, auf die Merkliste. Oder rufen Sie einfach an, wir beraten Sie." },
+  { t: "Bestellen", c: "Telefonisch oder per E-Mail. Die Merkliste schicken Sie mit einem Klick als E-Mail-Entwurf." },
+  { t: "Lieferung erhalten", c: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Wir tragen bis an Ihren Wunschort.` },
+  { t: "Leergut mitgeben", c: "Leergut aus unserem Sortiment nehmen wir gleich wieder mit." },
 ];
 
 const faq = [
-  { q: "Wie kann ich bestellen?", a: <>Telefonisch unter {site.phone.display} (Mo–Do 8:00–18:00 Uhr, Fr 8:00–11:30 Uhr) oder per E-Mail an {site.email}. Eine Online-Bestellung gibt es derzeit nicht.</> },
-  { q: "Wann wird geliefert?", a: "Liefertage sind Montag bis Freitag. Den genauen Termin stimmen wir bei Ihrer Bestellung mit Ihnen ab." },
-  { q: "Gibt es eine Mindestbestellmenge?", a: "Mindestmenge und Lieferkonditionen nennen wir Ihnen bei der Bestellung, passend zu Ihrem Lieferort." },
-  { q: "Kann ich verschiedene Sorten in einem Kasten bestellen?", a: "Nein, wir liefern ausschließlich sortenreine Kästen. Verschiedene Kästen können Sie natürlich kombinieren." },
-  { q: "Wie funktioniert die Leergut-Rückgabe?", a: `Wir nehmen sämtliches Leergut unseres Sortiments zurück. Für eine reine Leergutabholung ohne Lieferung nennt die aktuelle Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
-  { q: "Wie bezahle ich?", a: "Laut aktueller Preisliste zahlen Sie bei Lieferung in bar, sofern nichts anderes vereinbart ist." },
+  { q: "Wie kann ich bestellen?", a: <>Telefonisch unter {site.phone.display} oder per E-Mail an {site.email}. Eine Online-Bestellung gibt es derzeit nicht.</> },
+  { q: "Wie viel muss ich mindestens bestellen?", a: `Wir liefern ab ${deliveryTerms.minCrates} Kästen. Verschiedene Sorten können Sie dabei frei kombinieren, jeder Kasten ist sortenrein.` },
+  { q: "Was kostet die Lieferung?", a: `Innerhalb von Bayreuth nichts. Im Umland bis etwa 15 Kilometer kostet die Lieferung ${feeRangeLabel} je nach Entfernung; den Betrag nennen wir Ihnen vor der Bestellung.` },
+  { q: "Wann wird geliefert?", a: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
+  { q: "Kann ich auch selbst abholen?", a: "Ja, nach vorheriger Absprache am Telefon." },
+  { q: "Wie bezahle ich?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },
+  { q: "Liefern Sie auch regelmäßig, zum Beispiel jede Woche?", a: "Sprechen Sie uns gern darauf an. Ob und wie sich eine feste Lieferung einrichten lässt, klären wir im Gespräch." },
 ];
 
 export default function PrivatkundenPage() {
@@ -53,7 +55,7 @@ export default function PrivatkundenPage() {
             <span className="serif-accent block text-bottle">Weniger Schleppen.</span>
           </>
         }
-        lede="Ob Mineralwasser für die Woche, Bier fürs Wochenende oder Getränke für die nächste Feier: Schake's Bier liefert Ihre Auswahl in Bayreuth und Umgebung."
+        lede="Mineralwasser für die Woche, Bier fürs Wochenende, Getränke für den Geburtstag: Wir bringen Ihre Kästen in Bayreuth ab zwei Stück ohne Liefergebühr – und tragen sie bis in den Keller."
         aside={
           <div className="overflow-hidden rounded-[14px]">
             {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Lieferung an eine Haustür in Bayreuth */}

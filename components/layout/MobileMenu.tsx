@@ -79,9 +79,9 @@ export function MobileMenu() {
               </a>
               <div className="mt-6 flex items-center justify-between gap-4 text-sm text-ivory/60">
                 <p>
-                  Mo–Do 08:00–18:00
+                  Lieferung Mo–Fr
                   <br />
-                  Fr 08:00–11:30
+                  7:30–16:00 Uhr
                 </p>
                 <div className="flex gap-2">
                   <button

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EmailText } from "@/components/ui/EmailText";
 import { Check, Handshake, Layers, Recycle } from "lucide-react";
 import { PageHero } from "@/components/sections/Shared";
 import { BusinessEnquiry } from "@/components/sections/BusinessEnquiry";
@@ -17,20 +18,20 @@ export const metadata: Metadata = {
 const paths = [
   {
     id: "unternehmen",
-    kicker: "Für Unternehmen",
+    kicker: "Für Unternehmen & Einrichtungen",
     title: "Das Büro bleibt versorgt.",
     copy: "Wasser, Säfte, Limonaden und mehr für Mitarbeitende, Besprechungen und Besuch.",
     scene: "office" as const,
-    benefits: ["Breite Getränkeauswahl verschiedener Hersteller", "Persönliche Abstimmung", "Lieferung Montag bis Freitag", "Leergutrücknahme", "Individuelle Angebote nach Absprache"],
+    benefits: ["Breite Getränkeauswahl verschiedener Hersteller", "Persönliche Abstimmung", "Lieferung Montag bis Freitag", "Leergutrücknahme", "Mengenrabatte auf Anfrage"],
     anchor: "#anfrage-unternehmen",
   },
   {
     id: "gastronomie",
     kicker: "Für Gastronomie",
     title: "Getränke, die zu Ihrem Konzept passen.",
-    copy: "Von Mineralwasser über regionale Biere bis zu Wein und Gastro-Flaschen: Schake's Bier berät persönlich bei der passenden Auswahl.",
+    copy: "Von Mineralwasser über regionale Biere bis zu Wein und Gastro-Flaschen: wir beraten persönlich bei der passenden Auswahl.",
     scene: "gastro" as const,
-    benefits: ["Nicht brauereigebunden", "Regionale Biere aus Bayreuth und Kulmbach", "Gastro-Flaschen auf Vorbestellung", "Persönliche Beratung", "Individuelle Angebote nach Absprache"],
+    benefits: ["Mengenrabatte auf Anfrage", "Regionale Biere aus Bayreuth und Kulmbach", "Gastro-Flaschen auf Vorbestellung", "Persönliche Beratung", "Individuelle Angebote nach Absprache"],
     anchor: "#anfrage-gastronomie",
   },
 ];
@@ -54,7 +55,7 @@ export default function FirmenGastroPage() {
             <span className="serif-accent block text-amber">auf die Ihr Betrieb zählen kann.</span>
           </>
         }
-        lede="Schake's Bier beliefert Unternehmen und Gastronomiebetriebe in Bayreuth und Umgebung mit einem breiten Sortiment verschiedener Hersteller. Persönlich abgestimmt."
+        lede="Wir beliefern Unternehmen, Einrichtungen und Gastronomie in Bayreuth und Umgebung: von Montag bis Freitag, bis an den Lagerort getragen, Leergut nehmen wir wieder mit. Mengenrabatte auf Anfrage."
         aside={
           <ul className="grid gap-px overflow-hidden rounded-[12px] border border-ivory/10 bg-ivory/10">
             {[
@@ -158,10 +159,10 @@ export default function FirmenGastroPage() {
               <a href={site.phone.href} className="mt-4 block text-[1.5rem] font-semibold tracking-[-0.02em] tabular-nums hover:text-bottle-700">
                 {site.phone.display}
               </a>
-              <a href={mailto("Anfrage Unternehmen / Gastronomie")} className="mt-1 block break-all text-[0.95rem] text-muted underline underline-offset-4 hover:text-ink">
-                {site.email}
+              <a href={mailto("Anfrage Unternehmen / Gastronomie")} className="mt-1 block break-words text-[0.95rem] text-muted underline underline-offset-4 hover:text-ink">
+                <EmailText />
               </a>
-              <p className="mt-4 text-[0.82rem] text-muted">Mo–Do 8:00–18:00 Uhr · Fr 8:00–11:30 Uhr</p>
+              <p className="mt-4 text-[0.82rem] text-muted">Ansprechpartner: Achim Schake und Markus Volz</p>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">

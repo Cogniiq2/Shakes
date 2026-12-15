@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const c = getCategory(slug);
     const n = catalogue.inCategory(slug).length;
     const description = `${c.intro[0]} ${n} Artikel mit Preis, Pfand und Grundpreis je Liter.`.slice(0, 300);
-    return { title: c.seoTitle, description, alternates: { canonical: `/sortiment/${slug}/` }, openGraph: { title: `${c.seoTitle} | Schake's Bier`, description, url: `/sortiment/${slug}/` } };
+    return { title: c.seoTitle, description, alternates: { canonical: `/sortiment/${slug}/` }, openGraph: { title: `${c.seoTitle} | Schake & Volz Getränkeservice`, description, url: `/sortiment/${slug}/` } };
   }
   const v = catalogue.bySlug(slug);
   if (!v) return {};
@@ -32,12 +32,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const twins = catalogue.family(v.familyId).filter((o) => o.id !== v.id && o.quantity === v.quantity && o.volumeMl === v.volumeMl);
   const suffix = twins.length ? ` ${v.preorderOnly ? "Gastro" : v.material === "glas" ? "Glas" : "PET"}` : "";
   const title = `${v.name} ${packLabel(v)}${suffix}`;
-  const description = `${v.name}, ${packLabel(v)}: ${formatCents(v.priceCents)}${v.depositCents !== null ? ` zzgl. ${formatCents(v.depositCents)} Pfand` : ""}. Art.-Nr. ${v.articleNumber}. Getränkelieferung in Bayreuth und Umgebung von Schake's Bier.`;
+  const description = `${v.name}, ${packLabel(v)}: ${formatCents(v.priceCents)}${v.depositCents !== null ? ` zzgl. ${formatCents(v.depositCents)} Pfand` : ""}. Art.-Nr. ${v.articleNumber}. Lieferung in Bayreuth und Umgebung vom Getränkeservice Schake & Volz.`;
   return {
     title,
     description,
     alternates: { canonical: `/sortiment/${v.slug}/` },
-    openGraph: { title: `${title} | Schake's Bier`, description, url: `/sortiment/${v.slug}/`, type: "website", ...(v.image ? { images: [{ url: v.image.src, alt: v.name }] } : {}) },
+    openGraph: { title: `${title} | Schake & Volz Getränkeservice`, description, url: `/sortiment/${v.slug}/`, type: "website", ...(v.image ? { images: [{ url: v.image.src, alt: v.name }] } : {}) },
   };
 }
 

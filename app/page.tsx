@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { AudienceSection, CategorySection, CollectionsSection, DeliverySection, DeliveryStrip, HomeFaqSection, ReasonsSection, RegionalSection, ShowcaseSection } from "@/components/home/Sections";
+import { AboutSection, AudienceSection, CategorySection, CollectionsSection, DeliverySection, DeliveryStrip, HomeFaqSection, ReasonsSection, RegionalSection, ShowcaseSection } from "@/components/home/Sections";
 import { ContactCTA } from "@/components/sections/Shared";
 import { catalogue, pickArticles, toSummary } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: { absolute: "Getränkelieferdienst Bayreuth | Schake's Bier" },
-  description: "Ihr Getränkeheimdienst für Bayreuth und Umgebung: Mineralwasser, regionale Biere, Limonaden, Säfte und Wein. Persönliche Getränkelieferung für Privatkunden, Unternehmen und Gastronomie.",
+  title: { absolute: "Getränkeservice & Getränkelieferdienst Bayreuth | Schake & Volz" },
+  description: "Getränkelieferdienst für Bayreuth und Umgebung: in Bayreuth ab zwei Kästen ohne Liefergebühr, bis an den Wunschort getragen, Leergut nehmen wir mit. Mineralwasser, Bier aus der Region und mehr für Haushalte, Firmen, Vereine und Gastronomie.",
   alternates: { canonical: "/" },
 };
 
 /**
  * Reihenfolge nach Kundenfrage: Was ist das? → Liefern Sie zu mir? → Was gibt es? → Was passt zu mir?
- * → Warum hier? → Für wen? → Wo genau? → Offene Fragen → Kontakt.
+ * → Warum hier? → Für wen? → Wer liefert? → Wo genau? → Offene Fragen → Kontakt.
  */
 export default function HomePage() {
   // Hero-Komposition: nur Artikel mit vorhandenem Originalfoto
@@ -28,6 +28,7 @@ export default function HomePage() {
       <ReasonsSection />
       <RegionalSection />
       <AudienceSection />
+      <AboutSection />
       <DeliverySection />
       <HomeFaqSection />
       <ContactCTA />

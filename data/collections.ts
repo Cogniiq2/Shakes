@@ -68,7 +68,7 @@ export const collections: Collection[] = [
     line: "Bayreuth, Kulmbach, Fränkische Schweiz",
     purpose: "Biere von Brauereien aus der Region, vom Hellen über Kellerbier bis zum Weißbier.",
     body: [
-      "Oberfranken hat eine der dichtesten Brauereilandschaften überhaupt. Im Sortiment von Schake's Bier sind Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz fest vertreten.",
+      "Oberfranken hat eine der dichtesten Brauereilandschaften überhaupt. In unserem Sortiment sind Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz fest vertreten.",
       "Die Auswahl stellt typische Sorten nebeneinander. Kein Verkauf alkoholischer Getränke an Minderjährige.",
     ],
     articles: ["5425", "5661", "5632", "5674", "5422", "5364", "5611", "5472", "5581", "7670"],

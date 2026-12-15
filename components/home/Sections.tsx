@@ -15,46 +15,12 @@ import { Showcase, type ShowcaseSlide } from "./Showcase";
 import { CollectionCard } from "./CollectionCard";
 import { collections } from "@/data/collections";
 import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
-import { deliveryTermsFacts, deliveryTermsText } from "@/components/sections/DeliveryTerms";
+import { deliveryTermsFacts } from "@/components/sections/DeliveryTerms";
+import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
+import { company } from "@/lib/business";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { formatCents } from "@/lib/catalogue";
 import { site } from "@/lib/site";
-
-/* ——— 2 · Service ——— */
-const steps = [
-  { n: "01", title: "Auswählen", copy: "Von Mineralwasser über regionale Biere bis zu Säften, Limonaden und Wein." },
-  { n: "02", title: "Bestellen", copy: "Telefonisch oder per E-Mail. Den Liefertermin stimmen wir persönlich mit Ihnen ab." },
-  { n: "03", title: "Leergut zurückgeben", copy: "Leergut aus unserem Sortiment nehmen wir wieder mit." },
-];
-
-export function ServiceSection() {
-  return (
-    <section className="relative py-20 md:py-36">
-      <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Getränkeheimdienst in Bayreuth" title={<>Wir bringen den Getränkemarkt <span className="serif-accent text-bottle">zu Ihnen.</span></>} />
-          </div>
-          <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p className="lede text-muted">Keine schweren Kästen im Kofferraum, kein Schleppen bis zur Haustür. Sie wählen Ihre Getränke, wir liefern sie.</p>
-          </Reveal>
-        </div>
-
-        <Stagger as="ol" className="mt-12 grid border-t border-line md:mt-24 md:grid-cols-3" gap={0.12}>
-          {steps.map((s, i) => (
-            <StaggerItem key={s.n} as="li" className={`group relative grid grid-cols-[4.2rem_1fr] items-start gap-x-4 border-b border-line py-8 md:flex md:flex-col md:border-b-0 md:py-12 ${i > 0 ? "md:border-l md:pl-10" : ""} ${i < 2 ? "md:pr-10" : ""}`}>
-              <span aria-hidden className="row-span-2 font-serif text-[3.6rem] italic leading-[0.85] tracking-[-0.04em] text-amber-deep transition-transform duration-700 ease-[var(--ease-premium)] group-hover:-translate-y-1 md:text-[7rem]">
-                {s.n}
-              </span>
-              <h3 className="pt-1 text-[1.3rem] font-semibold tracking-[-0.025em] md:mt-8 md:pt-0 md:text-[1.45rem]">{s.title}</h3>
-              <p className="mt-2 max-w-xs md:mt-3 text-[0.98rem] leading-relaxed text-muted">{s.copy}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
-    </section>
-  );
-}
 
 /* ——— 3 · Kategorien ——— */
 const layout: Record<string, string> = {
@@ -113,7 +79,7 @@ export function RegionalSection() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="lede mt-8 max-w-[34rem] text-ivory/70">
-              Biere aus Bayreuth, Kulmbach und der Fränkischen Schweiz gehören bei Schake&rsquo;s Bier fest ins Sortiment – neben bekannten Marken aus ganz Deutschland.
+              Nach Mineralwasser wird bei uns am häufigsten Bier bestellt, und am liebsten aus der Region: Helles aus Bayreuth, Kellerbier aus Kulmbach, Landbier aus der Fränkischen Schweiz.
             </p>
           </Reveal>
           <Reveal delay={0.18} className="mt-10 flex flex-wrap items-center gap-6">
@@ -158,30 +124,6 @@ export function RegionalSection() {
   );
 }
 
-/* ——— 5 · Beliebte Produkte ——— */
-export function FeaturedSection() {
-  const featured = pickArticles(["5425", "1013", "3291", "5661", "1131", "3421", "5632", "4023"], { withImage: true }).map(toSummary);
-  return (
-    <section className="py-24 md:py-36">
-      <div className="container-x">
-        <SectionHeading
-          eyebrow="Eine Auswahl"
-          title={<>Für Kühlschrank, Büro <span className="serif-accent text-bottle">und Feierabend.</span></>}
-          action={<ArrowLink href="/sortiment">Alle Artikel ansehen</ArrowLink>}
-        />
-        <Stagger as="ul" className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" gap={0.05}>
-          {featured.map((p) => (
-            <StaggerItem key={p.id} as="li">
-              <ProductCard product={p} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-        <p className="mt-8 text-[0.8rem] text-muted">Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Nur sortenreine Kästen.</p>
-      </div>
-    </section>
-  );
-}
-
 /* ——— 6 · Zielgruppen ——— */
 const audiences = [
   {
@@ -194,9 +136,9 @@ const audiences = [
   },
   {
     kind: "office" as const,
-    label: "Unternehmen",
+    label: "Unternehmen & Einrichtungen",
     title: "Das Büro bleibt versorgt.",
-    copy: "Mineralwasser, Säfte und Erfrischungsgetränke für Unternehmen – persönlich abgestimmt.",
+    copy: "Mineralwasser, Säfte und Erfrischungsgetränke für Betriebe, Praxen und Einrichtungen – Mengen und Rhythmus stimmen wir persönlich ab.",
     cta: "Für Unternehmen",
     href: "/firmen-gastronomie#unternehmen",
   },
@@ -204,9 +146,17 @@ const audiences = [
     kind: "gastro" as const,
     label: "Gastronomie",
     title: "Ein Sortiment, das zu Ihren Gästen passt.",
-    copy: "Nicht brauereigebunden: eine breite Auswahl verschiedener Hersteller und persönliche Beratung für Gastronomiebetriebe.",
+    copy: "Breites Sortiment, Mengenrabatte auf Anfrage und persönliche Beratung durch die Geschäftsführer selbst.",
     cta: "Für Gastronomie",
     href: "/firmen-gastronomie#gastronomie",
+  },
+  {
+    kind: "warehouse" as const,
+    label: "Feste & Vereine",
+    title: "Für das große Fest.",
+    copy: "Vereinsfest, Hochzeit, Firmenfeier: Für große Veranstaltungen machen wir ein individuelles Angebot, auf Wunsch mit Kommission.",
+    cta: "Veranstaltungen planen",
+    href: "/veranstaltungen",
   },
 ];
 
@@ -221,15 +171,15 @@ export function AudienceSection() {
             <span className="serif-accent block text-bottle">Für Ihre Gäste.</span>
           </h2>
         </Reveal>
-        <Stagger className="mt-14 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-6 lg:gap-8" gap={0.12}>
+        <Stagger className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-6 md:mt-20 lg:grid-cols-4 lg:gap-6" gap={0.1}>
           {audiences.map((a, i) => (
-            <StaggerItem key={a.kind} as="article" className={i === 1 ? "md:mt-16" : i === 2 ? "md:mt-8" : ""}>
+            <StaggerItem key={a.kind} as="article" className={i % 2 === 1 ? "lg:mt-14" : ""}>
               <Link href={a.href} className="group block">
                 <div className="overflow-hidden rounded-[12px]">
                   <Scene kind={a.kind} className="aspect-[4/4.4] transition-transform duration-[1100ms] ease-[var(--ease-premium)] group-hover:scale-[1.035]" />
                 </div>
                 <p className="eyebrow mt-7 text-amber-deep">{a.label}</p>
-                <h3 className="mt-3 text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] lg:text-[1.7rem]">{a.title}</h3>
+                <h3 className="mt-3 text-[1.45rem] font-semibold leading-tight tracking-[-0.025em] xl:text-[1.6rem]">{a.title}</h3>
                 <p className="mt-3 text-[0.98rem] leading-relaxed text-muted">{a.copy}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold">
                   <span className="link-underline">{a.cta}</span>
@@ -239,58 +189,6 @@ export function AudienceSection() {
             </StaggerItem>
           ))}
         </Stagger>
-      </div>
-    </section>
-  );
-}
-
-/* ——— 7 · Unabhängig ——— */
-export function IndependentSection() {
-  const brands = catalogue.brands();
-  const regionalBrands = new Set(catalogue.all().filter((v) => v.regionalOrigin).map((v) => v.brand));
-  return (
-    <section className="relative overflow-hidden py-24 md:py-36">
-      <div className="container-x grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <Eyebrow>Unabhängig ausgewählt</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="display-2 mt-6">
-              Nicht an eine Brauerei gebunden.
-              <span className="serif-accent mt-2 block text-bottle">Sondern an gute Auswahl.</span>
-            </h2>
-          </Reveal>
-        </div>
-        <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-          <p className="lede text-muted">
-            Schake&rsquo;s Bier ist nicht brauereigebunden und führt Getränke vieler Hersteller. Das Sortiment richtet sich nach den Wünschen der Kunden – nicht nach einer einzelnen Marke.
-          </p>
-        </Reveal>
-      </div>
-
-      <div className="container-x mt-16 md:mt-24">
-        <div className="grid gap-10 border-t border-line pt-10 md:grid-cols-12">
-          <div className="md:col-span-3">
-            <p className="font-serif text-[5rem] italic leading-none tracking-[-0.04em] text-amber-deep">{brands.length}</p>
-            <p className="mt-3 max-w-[14rem] text-[0.9rem] leading-relaxed text-muted">Marken in der aktuellen Preisliste.</p>
-          </div>
-          <div className="md:col-span-9">
-            <p className="text-[1.3rem] font-semibold leading-[1.45] tracking-[-0.025em] text-ink/75 sm:text-[1.7rem] lg:text-[1.95rem]">
-              {brands.map((b, i) => (
-                <span key={b} className="whitespace-nowrap">
-                  <Link href={`/sortiment?marke=${encodeURIComponent(b)}`} className={regionalBrands.has(b) ? "text-bottle transition-colors hover:text-amber-deep" : "transition-colors hover:text-ink"}>
-                    {b}
-                  </Link>
-                  {i < brands.length - 1 && <span className="px-2 font-serif font-normal italic text-amber-deep sm:px-3">/</span>}{" "}
-                </span>
-              ))}
-            </p>
-            <p className="mt-6 text-[0.82rem] text-muted">
-              <span className="font-semibold text-bottle">Dunkelgrün</span> hervorgehoben: Marken aus Bayreuth, Kulmbach und der Fränkischen Schweiz.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -331,13 +229,13 @@ export function AboutSection() {
     <section className="border-t border-line bg-paper py-24 md:py-32">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <Reveal><Eyebrow>Über Schake&rsquo;s Bier</Eyebrow></Reveal>
+          <Reveal><Eyebrow>Über uns</Eyebrow></Reveal>
           <Reveal delay={0.06}>
-            <h2 className="display-2 mt-6">Ein Getränkehandel <span className="serif-accent text-bottle">mit Namen.</span></h2>
+            <h2 className="display-2 mt-6">Zwei Namen. <span className="serif-accent text-bottle">Eine Telefonnummer.</span></h2>
           </Reveal>
         </div>
         <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-          <p className="lede text-muted">Inhaber {site.owner} beliefert Haushalte, Unternehmen und Gastronomie in Bayreuth und Umgebung. Beratung gibt es persönlich am Telefon.</p>
+          <p className="lede text-muted">{company.managingDirectors.join(" und ")} kennen die Getränkebranche seit vielen Jahren. Am Telefon sprechen Sie in der Regel direkt mit einem der beiden.</p>
           <div className="mt-7 flex flex-wrap items-center gap-6">
             <ArrowLink href="/ueber-uns">Mehr über uns</ArrowLink>
             <ArrowLink href="/kontakt">Kontakt aufnehmen</ArrowLink>
@@ -356,11 +254,11 @@ export function DeliveryStrip() {
       <div className="container-x grid gap-8 py-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12">
         <div className="min-w-0 lg:col-span-5">
           <h2 className="display-4">Liefern Sie auch zu mir?</h2>
-          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">{deliveryTermsText()}</p>
+          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">Geben Sie Ihre Postleitzahl ein. In Bayreuth liefern wir ab zwei Kästen ohne Liefergebühr, im Umland für {feeRangeLabel} je nach Entfernung.</p>
           {facts && (
             <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
               {facts.map((f) => (
-                <div key={f.label}><dd className="text-[1.25rem] font-semibold tracking-[-0.02em] tabular-nums">{f.value}</dd><dt className="mt-1 text-[0.78rem] text-muted">{f.label}</dt></div>
+                <div key={f.label} className="flex flex-col-reverse"><dt className="mt-1 text-[0.76rem] leading-snug text-muted">{f.label}</dt><dd className="text-[1.05rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[1.25rem]">{f.value}</dd></div>
               ))}
             </dl>
           )}
@@ -392,25 +290,25 @@ export function CollectionsSection() {
 /* ——— Gründe, belegt aus Preisliste und Website des Betriebs ——— */
 export function ReasonsSection() {
   const meta = catalogue.meta();
-  const brands = catalogue.brands();
   const reasons = [
-    { k: `${meta.count}`, t: "Artikel, ein Anruf", c: `Die gesamte Preisliste online: ${brands.length} Marken mit Preis, Pfand und Preis je Liter. Kein Rätselraten vor der Bestellung.` },
-    { k: "frei", t: "Nicht brauereigebunden", c: "Das Sortiment richtet sich nach den Wünschen der Kunden, nicht nach einer einzelnen Brauerei." },
-    { k: "retour", t: "Leergut geht wieder mit", c: `Wir nehmen sämtliches Leergut unseres Sortiments zurück. Eine reine Leergutabholung ohne Lieferung kostet laut Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
-    { k: "direkt", t: "Ein Mensch am Telefon", c: `Bestellt und beraten wird persönlich: ${site.phone.display}, Montag bis Donnerstag 8 bis 18 Uhr, Freitag 8 bis 11:30 Uhr.` },
+    { k: "0 €", t: "Liefergebühr in Bayreuth", c: `Ab ${deliveryTerms.minCrates} Kästen liefern wir im Stadtgebiet ohne Aufpreis. Im Umland kostet die Lieferung ${feeRangeLabel}, je nach Entfernung – Sie erfahren den Betrag vorher.` },
+    { k: "02", t: "Bis an den Wunschort", c: "Wir stellen die Kästen nicht vor die Tür, sondern tragen sie dorthin, wo sie hingehören: in den Keller, die Garage oder die Speisekammer." },
+    { k: "03", t: "Leergut geht wieder mit", c: "Leere Flaschen und Kästen aus unserem Sortiment nehmen wir bei der Lieferung mit. Kein Weg mehr zum Getränkemarkt." },
+    { k: "04", t: "Was fehlt, besorgen wir", c: `${meta.count} Artikel stehen in der Preisliste. Fast alles, was es in Deutschland zu kaufen gibt, können wir zusätzlich beschaffen – internationale Getränke auf Anfrage.` },
   ];
+
   return (
     <section className="relative overflow-hidden py-24 md:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Reveal><Eyebrow>Warum Schake&rsquo;s</Eyebrow></Reveal>
-          <Reveal delay={0.06}><h2 className="display-2 mt-6">Vier Dinge, <span className="serif-accent text-bottle">die feststehen.</span></h2></Reveal>
-          <Reveal delay={0.12}><p className="lede mt-6 max-w-md text-muted">Keine Versprechen, die wir nicht belegen können. Alles hier steht in der Preisliste oder gilt seit jeher für den Betrieb.</p></Reveal>
+          <Reveal><Eyebrow>Warum Schake &amp; Volz</Eyebrow></Reveal>
+          <Reveal delay={0.06}><h2 className="display-2 mt-6">Vier Zusagen, <span className="serif-accent text-bottle">auf die Sie bauen können.</span></h2></Reveal>
+          <Reveal delay={0.12}><p className="lede mt-6 max-w-md text-muted">Keine großen Worte, sondern das, was bei jeder Lieferung gilt.</p></Reveal>
         </div>
         <Stagger as="ol" className="lg:col-span-7" gap={0.08}>
           {reasons.map((r, i) => (
             <StaggerItem as="li" key={r.t} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 border-t border-line py-7 last:border-b sm:grid-cols-[8rem_1fr]">
-              <span aria-hidden className="font-serif text-[2.4rem] italic leading-none tracking-[-0.03em] text-amber-deep sm:text-[3.2rem]">{i === 0 ? r.k : `0${i + 1}`}</span>
+              <span aria-hidden className="font-serif text-[2.4rem] italic leading-none tracking-[-0.03em] text-amber-deep sm:text-[3.2rem]">{r.k}</span>
               <div>
                 <h3 className="text-[1.3rem] font-semibold tracking-[-0.02em]">{r.t}</h3>
                 <p className="mt-2 max-w-xl text-[0.98rem] leading-relaxed text-muted">{r.c}</p>
@@ -427,19 +325,21 @@ export function ReasonsSection() {
 export function HomeFaqSection() {
   const faq = [
     { q: "Wie bestelle ich?", a: <>Telefonisch unter {site.phone.display} oder per E-Mail. Mit der Merkliste stellen Sie Ihre Auswahl vorher zusammen und schicken sie als Anfrage. Eine Online-Bestellung gibt es derzeit nicht.</> },
-    { q: "Wohin liefern Sie?", a: "Von Montag bis Freitag nach Bayreuth, Bindlach und Heinersreuth. Pegnitz, Zips, Schnabelwaid und Creußen fahren wir laut Preisliste alle vier Wochen mittwochs an." },
-    { q: "Was kostet die Lieferung und gibt es eine Mindestmenge?", a: deliveryTermsText() },
-    { q: "Nehmen Sie Leergut mit?", a: `Ja, sämtliches Leergut unseres Sortiments. Eine Leergutabholung ohne Lieferung kostet laut Preisliste ${formatCents(site.delivery.emptiesOnlyFeeCents)}.` },
-    { q: "Kann ich Kästen mischen?", a: "Nein, geliefert werden nur sortenreine Kästen. Verschiedene Kästen können Sie frei kombinieren." },
-    { q: "Sind die Preise aktuell?", a: `Sie entsprechen der Preisliste, gültig ab ${site.priceList.validFromLabel}. Alle Preise inklusive Mehrwertsteuer, zuzüglich Pfand.` },
+    { q: "Was kostet die Lieferung?", a: `In Bayreuth nichts, ab ${deliveryTerms.minCrates} Kästen. Im Umland bis etwa 15 Kilometer berechnen wir ${feeRangeLabel} je nach Entfernung und nennen Ihnen den Betrag vor der Bestellung.` },
+    { q: "Wie schnell kommt meine Lieferung?", a: `Wir liefern ${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
+    { q: "Stellen Sie die Kästen nur vor die Tür?", a: "Nein. Wir tragen die Getränke an den Ort, den Sie uns nennen, zum Beispiel in den Keller, die Garage oder die Speisekammer." },
+    { q: "Nehmen Sie Leergut mit?", a: "Ja, Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },
+    { q: "Wie kann ich bezahlen?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },
+    { q: "Mein Getränk steht nicht im Sortiment.", a: <>Fragen Sie uns. In der Regel können wir jedes in Deutschland erhältliche Getränk besorgen, internationale Produkte auf Anfrage. <Link href="/kontakt#wunschgetraenk" className="font-semibold text-ink underline underline-offset-4">Wunschgetränk anfragen</Link></> },
   ];
+
   return (
     <section className="border-t border-line bg-paper py-24 md:py-28">
       <div className="container-x grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Reveal><Eyebrow>Häufige Fragen</Eyebrow></Reveal>
           <Reveal delay={0.06}><h2 className="display-3 mt-5">Kurz beantwortet.</h2></Reveal>
-          <Reveal delay={0.1} className="mt-6 flex flex-col gap-3"><ArrowLink href="/liefergebiet">Alles zur Lieferung</ArrowLink><ArrowLink href="/ueber-uns">Über Schake&rsquo;s Bier</ArrowLink></Reveal>
+          <Reveal delay={0.1} className="mt-6 flex flex-col gap-3"><ArrowLink href="/liefergebiet">Alles zur Lieferung</ArrowLink><ArrowLink href="/ueber-uns">Über Schake &amp; Volz</ArrowLink></Reveal>
         </div>
         <div className="lg:col-span-8"><FAQAccordion items={faq} /></div>
       </div>

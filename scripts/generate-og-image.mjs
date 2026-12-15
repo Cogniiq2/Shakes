@@ -10,10 +10,10 @@ const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" hei
   <defs><radialGradient id="g" cx="74%" cy="46%" r="46%"><stop offset="0" stop-color="#C88A38" stop-opacity=".5"/><stop offset="1" stop-color="#C88A38" stop-opacity="0"/></radialGradient></defs>
   <rect width="100%" height="100%" fill="#102A23"/><rect width="100%" height="100%" fill="url(#g)"/>
   <rect x="0" y="548" width="${W}" height="82" fill="#0B1F19"/>
-  <text x="72" y="118" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#D9A04E">GETRÄNKEHEIMDIENST BAYREUTH</text>
-  <text x="70" y="250" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="60" font-weight="700" letter-spacing="-2" fill="#F6F3ED">Gute Getränke.</text>
-  <text x="70" y="326" font-family="DejaVu Serif, Liberation Serif, serif" font-size="60" font-style="italic" fill="#D9A04E">Direkt zu Ihnen.</text>
-  <text x="72" y="596" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="26" font-weight="700" fill="#F6F3ED">Schake's Bier · 0921 800 254 32</text>
+  <text x="72" y="118" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#D9A04E">GETRÄNKESERVICE BAYREUTH</text>
+  <text x="70" y="250" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5" fill="#F6F3ED">Persönlich geliefert.</text>
+  <text x="70" y="316" font-family="DejaVu Serif, Liberation Serif, serif" font-size="48" font-style="italic" fill="#D9A04E">Bis an den Wunschort.</text>
+  <text x="72" y="596" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="26" font-weight="700" fill="#F6F3ED">Getränkeservice Schake &amp; Volz · 0921 80025432</text>
 </svg>`);
 
 const heights = [300, 338, 364, 338, 300];

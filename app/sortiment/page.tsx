@@ -8,7 +8,7 @@ const meta = catalogue.meta();
 
 export const metadata: Metadata = {
   title: "Sortiment & Preise",
-  description: `${meta.count} Getränke aus der aktuellen Preisliste von Schake's Bier in Bayreuth: Mineralwasser, Limonaden, Säfte, regionale Biere, Wein und Gastro-Flaschen – mit Preis, Pfand und Grundpreis.`,
+  description: `${meta.count} Getränke aus der aktuellen Preisliste des Getränkeservice Schake & Volz für Bayreuth: Mineralwasser, Limonaden, Säfte, regionale Biere, Wein und Gastro-Flaschen – mit Preis, Pfand und Grundpreis.`,
   alternates: { canonical: "/sortiment/" },
 };
 

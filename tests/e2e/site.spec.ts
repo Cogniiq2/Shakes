@@ -8,7 +8,7 @@ for (const route of ROUTES) {
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
-    expect(await page.title()).toMatch(/Schake's Bier/);
+    expect(await page.title()).toMatch(/Schake & Volz/);
     await scrollThrough(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     // Nichts darf nach dem Durchscrollen unsichtbar bleiben
@@ -170,12 +170,14 @@ test.describe("SEO-Architektur", () => {
     expect(products.filter((p) => !found.has(p))).toEqual([]);
   });
 
-  test("Filter-URLs zeigen kanonisch auf /sortiment/, Merkliste ist noindex, Planer ist deaktiviert", async ({ page, request }) => {
+  test("Filter-URLs zeigen kanonisch auf /sortiment/, Merkliste ist noindex, alter Planer-Pfad leitet um", async ({ page, request }) => {
     await page.goto("/sortiment/?kategorie=bier&marke=Jever");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/sortiment\/$/);
     await page.goto("/merkliste/");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    expect((await request.get("/getraenkeplaner/")).status()).toBe(404);
+    const r = await request.get("/getraenkeplaner/", { maxRedirects: 0 });
+    expect(r.status()).toBe(308);
+    expect(r.headers()["location"]).toMatch(/\/veranstaltungen\/#planer$/);
   });
 
   test("Kategorieseite: H1, Einleitung, strukturierte Liste, Links zu Filter und Lieferung", async ({ page }) => {

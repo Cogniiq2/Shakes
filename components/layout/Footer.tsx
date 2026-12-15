@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { EmailText } from "@/components/ui/EmailText";
+import { Download } from "lucide-react";
 import { Logo } from "./Logo";
 import { mailto, site } from "@/lib/site";
 import { categories } from "@/data/categories";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
+import { company } from "@/lib/business";
+import { windowLabel } from "@/lib/delivery";
 
 const columns = [
   {
@@ -15,6 +17,7 @@ const columns = [
     links: [
       { href: "/privatkunden", label: "Privatkunden" },
       { href: "/firmen-gastronomie", label: "Firmen & Gastronomie" },
+      { href: "/veranstaltungen", label: "Feste & Vereine" },
       { href: "/liefergebiet", label: "Liefergebiet" },
       { href: "/ueber-uns", label: "Über uns" },
       { href: "/kontakt", label: "Kontakt" },
@@ -31,13 +34,8 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo light />
             <p className="mt-8 max-w-xs font-serif text-[2rem] leading-[1.05] tracking-[-0.01em] text-ivory/90">
-              Regional geliefert. <span className="italic text-amber">Persönlich betreut.</span>
+              Persönlich geliefert. <span className="italic text-amber">Bis an den Wunschort.</span>
             </p>
-            <div className="mt-8 flex gap-2">
-              <a href={site.social.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${site.social.instagram.handle}`} className="grid size-11 place-items-center rounded-full border border-ivory/15 transition-colors hover:border-ivory/40 hover:bg-ivory/5">
-                <InstagramIcon className="size-[18px]" />
-              </a>
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8 lg:gap-8">
@@ -69,37 +67,31 @@ export function Footer() {
                   </a>
                 </p>
                 <p>
-                  <a href={mailto("Anfrage")} className="link-underline break-all hover:text-ivory">
-                    {site.email}
+                  <a href={mailto("Anfrage")} className="link-underline break-words hover:text-ivory">
+                    <EmailText />
                   </a>
                 </p>
               </address>
             </div>
             <div>
-              <h2 className="eyebrow text-ivory/65">Erreichbar</h2>
+              <h2 className="eyebrow text-ivory/65">Lieferung</h2>
               <dl className="mt-5 space-y-3 text-[0.95rem] text-ivory/80">
-                {site.hours.map((h) => (
-                  <div key={h.days}>
-                    <dt className="text-ivory/65">{h.label}</dt>
-                    <dd className="tabular-nums">
-                      {h.open}–{h.close} Uhr
-                    </dd>
-                  </div>
-                ))}
+                <div><dt className="text-ivory/65">Liefertage</dt><dd className="tabular-nums">{windowLabel}</dd></div>
+                <div><dt className="text-ivory/65">Bayreuth</dt><dd>ab 2 Kästen ohne Liefergebühr</dd></div>
               </dl>
             </div>
           </div>
         </div>
 
         <div aria-hidden className="pointer-events-none mt-20 select-none overflow-hidden md:mt-28">
-          <p className="whitespace-nowrap font-serif text-[23vw] leading-[0.78] tracking-[-0.04em] text-ivory/[0.06] md:text-[19vw]">Schake&rsquo;s</p>
+          <p className="whitespace-nowrap font-serif text-[16vw] leading-[0.82] tracking-[-0.04em] text-ivory/[0.06] md:text-[13.5vw]">Schake &amp; Volz</p>
         </div>
 
         <p className="mt-6 max-w-3xl text-[0.78rem] leading-relaxed text-ivory/60">
-          Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
+          Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Außerhalb Bayreuths zzgl. Liefergebühr je nach Entfernung. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
         </p>
         <div className="mt-6 flex flex-col gap-5 border-t border-ivory/10 pt-7 text-[0.85rem] text-ivory/65 md:flex-row md:items-center md:justify-between">
-          <p>© {year} Schake&rsquo;s Bier · Getränkeheimdienst Bayreuth</p>
+          <p>© {year} {company.legalName} · Bindlach</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href={site.priceList.file} download className="inline-flex items-center gap-1.5 hover:text-ivory">
               <Download className="size-3.5" aria-hidden /> Preisliste (PDF)
@@ -110,9 +102,6 @@ export function Footer() {
             <Link href="/datenschutz" className="link-underline hover:text-ivory">
               Datenschutz
             </Link>
-            <a href={site.social.instagram.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ivory">
-              Instagram <ArrowUpRight className="size-3.5" aria-hidden />
-            </a>
           </div>
         </div>
       </div>

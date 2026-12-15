@@ -14,7 +14,7 @@ import { cn } from "@/lib/format";
 
 /** Seiten mit dunkler Hero-Fläche – Header startet hell */
 /** Seiten, deren Kopfbereich dunkel ist (helles Logo, solange nicht gescrollt) */
-const DARK_HERO = ["/firmen-gastronomie", "/sortiment/bier", "/sortiment/limonaden-cola", "/sortiment/wein-spirituosen", "/auswahl/fraenkische-klassiker", "/auswahl/fuer-ihre-feier"];
+const DARK_HERO = ["/firmen-gastronomie", "/veranstaltungen", "/sortiment/bier", "/sortiment/limonaden-cola", "/sortiment/wein-spirituosen", "/auswahl/fraenkische-klassiker", "/auswahl/fuer-ihre-feier"];
 
 export function Header() {
   const rawPath = usePathname();
@@ -63,7 +63,7 @@ export function Header() {
             : "bg-transparent",
         )}
       >
-        <div className={cn("container-x flex items-center justify-between gap-6 transition-[height] duration-500 ease-[var(--ease-premium)]", scrolled ? "h-[68px]" : "h-[76px] lg:h-[92px]")}>
+        <div className={cn("container-x flex items-center justify-between gap-3 xs:gap-6 transition-[height] duration-500 ease-[var(--ease-premium)]", scrolled ? "h-[68px]" : "h-[76px] lg:h-[92px]")}>
           <Logo light={light} />
 
           <nav aria-label="Hauptnavigation" className="hidden xl:block">

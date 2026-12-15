@@ -5,7 +5,7 @@ import { Breadcrumb, ContactCTA } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
   title: "Unsere Auswahl: Getränke für Zuhause, Büro und Feier",
-  description: "Redaktionelle Zusammenstellungen aus dem Sortiment von Schake's Bier: Getränke für Zuhause, fürs Büro, Mineralwasser, fränkische Biere und Alkoholfreies. Als Anregung für Ihre Anfrage.",
+  description: "Redaktionelle Zusammenstellungen aus dem Sortiment von Schake & Volz: Getränke für Zuhause, fürs Büro, Mineralwasser, fränkische Biere und Alkoholfreies. Als Anregung für Ihre Anfrage.",
   alternates: { canonical: "/auswahl/" },
 };
 
