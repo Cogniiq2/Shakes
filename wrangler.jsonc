@@ -1,5 +1,14 @@
 {
-	// Cloudflare preview build retrigger (no configuration changes).
+	// Zwei Worker aus EINER Codebasis – siehe docs/DEPLOYMENT-ARCHITECTURE.md
+	//
+	//   Produktion  shakes          Branch "release"            npx opennextjs-cloudflare build
+	//                                                           npx opennextjs-cloudflare upload   (nur hochladen, nie aktivieren)
+	//                               Build-Variablen NUR hier: NEXT_PUBLIC_SITE_ENV=production, NEXT_PUBLIC_SITE_URL
+	//   Staging     shakes-preview  Branch "phase1-production"  npx opennextjs-cloudflare build --env preview
+	//                                                           npx opennextjs-cloudflare deploy --env preview
+	//
+	// "services" wird von Umgebungen NICHT geerbt: jede Umgebung braucht ihre eigene Selbstreferenz,
+	// sonst ruft Staging den Produktions-Worker auf.
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "shakes",
@@ -9,6 +18,11 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
+	// Produktion: keine öffentliche workers.dev-Adresse und keine öffentlichen Versions-URLs.
+	// Explizit gesetzt, damit ein späteres wrangler deploy sie nicht stillschweigend wieder einschaltet.
+	// preview_urls erst auf true setzen, wenn Cloudflare Access die Versions-URLs schützt.
+	"workers_dev": false,
+	"preview_urls": false,
 	"services": [
 		{
 			// Self-reference service binding – muss exakt dem Worker-Namen entsprechen
@@ -19,5 +33,26 @@
 	],
 	"observability": {
 		"enabled": true
+	},
+	"env": {
+		"preview": {
+			"name": "shakes-preview",
+			"assets": {
+				"directory": ".open-next/assets",
+				"binding": "ASSETS"
+			},
+			// Staging ist über workers.dev erreichbar (noindex); Versions-URLs braucht Staging nicht.
+			"workers_dev": true,
+			"preview_urls": false,
+			"services": [
+				{
+					"binding": "WORKER_SELF_REFERENCE",
+					"service": "shakes-preview"
+				}
+			],
+			"observability": {
+				"enabled": true
+			}
+		}
 	}
 }
