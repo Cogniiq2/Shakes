@@ -32,9 +32,10 @@ not a blocker; the Impressum omits the line). References are to
 
 ## 3. Staging
 
-- [ ] Create the Cloudflare Workers project, worker name `shakes`, build `npx opennextjs-cloudflare build`,
-      deploy `npx opennextjs-cloudflare deploy`, Node 22
-- [ ] Do **not** set `NEXT_PUBLIC_SITE_ENV` on staging
+- [x] Staging Worker `shakes-preview` from branch `phase1-production` (16 Dec 2026, `DEPLOYMENT-ARCHITECTURE.md`)
+- [x] No build variables on staging; `noindex` and `Disallow: /` verified on the live staging URL
+- [ ] Merge the CPU-limit fix (`fix/opennext-static-assets-cache`) and re-test staging under load
+- [ ] Enable Cloudflare Access for `shakes` version URLs before the first production upload
 - [ ] `curl -I https://<staging>/` shows `X-Robots-Tag: noindex` and the security headers
 - [ ] `curl https://<staging>/robots.txt` shows `Disallow: /`
 - [ ] Run `E2E_PORT` tests or a manual pass against staging; re-run Lighthouse there
@@ -53,8 +54,10 @@ Full procedure: `DOMAIN-MIGRATION.md`, section 3.
 
 ## 5. Go-live
 
-- [ ] Build with `NEXT_PUBLIC_SITE_ENV=production` **and** `NEXT_PUBLIC_SITE_URL=https://getraenkeservice-bayreuth.de`
-- [ ] Attach custom domains to the worker: apex and www of both domains
+- [ ] Release procedure in `DEPLOYMENT-ARCHITECTURE.md`, section 6: move `release` to the approved commit; the
+      production build (variables set on Worker `shakes` only) uploads a version without activating it
+- [ ] Inspect the protected version URL; promote that exact version ID after approval
+- [ ] Attach custom domains to Worker `shakes`: apex and www of both domains
 - [ ] TLS: full (strict), "Always use HTTPS", minimum TLS 1.2
 - [ ] Verify: `/robots.txt` allows crawling, no `X-Robots-Tag: noindex`, `/sitemap.xml` loads with the new origin
 - [ ] Verify host redirects with `curl -I` (table in `DOMAIN-MIGRATION.md`, section 2), incl. the old PDF URL
