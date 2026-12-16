@@ -144,7 +144,7 @@ function HeroComposition({ bottles }: { bottles: VariantSummary[] }) {
         </div>
         <div className="hidden rounded-[12px] border border-ivory/10 bg-ink/35 px-4 py-3 text-right text-ivory backdrop-blur-md xs:block">
           <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ivory/70">Nicht dabei?</p>
-          <p className="mt-1 text-[0.86rem] font-semibold leading-tight">Wir besorgen<br />Ihr Wunschgetränk.</p>
+          <p className="mt-1 text-[0.86rem] font-semibold leading-tight">Fragen Sie nach<br />Ihrem Wunschgetränk.</p>
         </div>
       </div>
     </motion.div>

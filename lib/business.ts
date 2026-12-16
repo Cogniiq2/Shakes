@@ -13,8 +13,17 @@ export const company = {
   legalNameConfirmed: false,
   managingDirectors: ["Achim Schake", "Markus Volz"] as const,
   register: { court: "Amtsgericht Bayreuth", number: "HRB 8755" },
-  /** Umsatzsteuer-Identifikationsnummer: noch nicht übermittelt */
+  /**
+   * Umsatzsteuer-Identifikationsnummer (§ 27a UStG). Vom Kunden bestätigt (2026-12-16): noch nicht zugeteilt.
+   * Erst eintragen, wenn das BZSt sie zugeteilt hat (Format DE + 9 Ziffern). Bis dahin erscheint im Impressum nichts.
+   */
   vatId: null as string | null,
+  /**
+   * Wirtschafts-Identifikationsnummer (§ 139c AO), Format DE + 9 Ziffern + „-“ + 5 Ziffern. Nach § 5 Abs. 1 Nr. 6 DDG
+   * im Impressum anzugeben, sobald sie zugeteilt ist (wie die USt-IdNr.). Derzeit nicht bekannt.
+   * Die gewöhnliche Steuernummer wird NICHT veröffentlicht und gehört nicht in diese Datei.
+   */
+  economicId: null as string | null,
   address: { street: "Esbachgraben 3", postalCode: "95463", city: "Bindlach", region: "Bayern", country: "DE" },
   phone: { display: "0921 80025432", href: "tel:+4992180025432", international: "+49 921 80025432" },
   email: "info@getraenkeservice-bayreuth.de",

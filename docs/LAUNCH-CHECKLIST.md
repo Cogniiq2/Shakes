@@ -6,7 +6,6 @@ client's domain requires the project owner's explicit approval.
 ## 1. Client inputs (blockers)
 
 - [ ] Exact registered name, "und" or "&" (Q1)
-- [ ] VAT ID or confirmation that none exists (Q2)
 - [ ] § 36 VSBG statement (Q3)
 - [ ] Impressum and privacy policy reviewed by a qualified person (Q4)
 - [ ] Written image permission per manufacturer for every photo in use, or photo removed (Q23)
@@ -14,12 +13,15 @@ client's domain requires the project owner's explicit approval.
 - [ ] Cloudflare account for the worker `shakes` (Q20)
 - [ ] German copy and branded price list approved (Q22)
 
-Settled 2026-12: company data, delivery terms, event offer, current price list. References are to
+Settled 2026-12: company data, delivery terms, event offer, current price list, VAT ID (none assigned yet:
+not a blocker; the Impressum omits the line). References are to
 `CLIENT-CONFIRMATION-REQUIRED.md`.
 
 ## 2. Content updates after the answers
 
-- [ ] `lib/business.ts`: `legalName`, `legalNameConfirmed: true`, `vatId`, `phoneHours`, `logo`, `social`
+- [ ] `lib/business.ts`: `legalName`, `legalNameConfirmed: true`, `phoneHours`, `logo`, `social`
+- [ ] Later, whenever assigned (not a launch condition): `vatId` (USt-IdNr.) and/or `economicId` (W-IdNr.); the
+      Impressum then shows them automatically. Never enter the ordinary Steuernummer
 - [ ] `lib/delivery.ts`: `leadTime.unit`, `radius.basis`/`centre`, `feeTable` if a fee table is given
 - [ ] `app/impressum/page.tsx`: dispute statement; remove the preview note
 - [ ] `app/datenschutz/page.tsx`: hosting provider and processing agreement as actually concluded

@@ -131,7 +131,7 @@ export function SearchOverlay() {
               ) : results.length === 0 ? (
                 <div className="py-10 text-center">
                   <p className="text-lg font-semibold">Kein Treffer für „{term}“.</p>
-                  <p className="mx-auto mt-2 max-w-sm text-[0.92rem] leading-relaxed text-muted">Die Suche umfasst die Artikel der aktuellen Preisliste. Was dort nicht steht, können wir in der Regel besorgen.</p>
+                  <p className="mx-auto mt-2 max-w-sm text-[0.92rem] leading-relaxed text-muted">Die Suche umfasst die Artikel der aktuellen Preisliste. Über unsere Lieferanten können wir auch zahlreiche weitere Getränke beziehen. Wir prüfen gerne, ob Ihr Wunschgetränk verfügbar ist.</p>
                   <Link href={`/sortiment/?q=${encodeURIComponent(term.slice(0, 80))}#wunschgetraenk`} onClick={close} className="mt-5 inline-flex text-[0.92rem] font-semibold underline underline-offset-4">Als Wunschgetränk anfragen</Link>
                 </div>
               ) : (

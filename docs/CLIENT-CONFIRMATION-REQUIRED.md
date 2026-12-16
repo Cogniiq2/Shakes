@@ -1,6 +1,6 @@
 # Client confirmation required
 
-Status 2026-12-15, after the rebranding to **Getränkeservice Schake & Volz**.
+Status 2026-12-16, after the rebranding to **Getränkeservice Schake & Volz**.
 Contact for these questions: Markus Volz (managing director).
 
 **L** = blocks the public launch. **N** = should be settled; does not block.
@@ -23,7 +23,9 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Service | crates carried to the desired place; empties from the range collected; self-collection on request | `lib/delivery.ts` |
 | Payment | cash, invoice / delivery note; card planned | `lib/delivery.ts` |
 | Events | individual offers; quantity discounts on request; commission only for large events; no equipment rental | `/veranstaltungen/` |
-| Range | price list 01.03.2026 is current; other drinks sold in Germany can usually be procured; international on request | catalogue, `SpecialRequest` |
+| Range | price list 01.03.2026 is current | catalogue |
+| Special requests (corrected 2026-12-16) | Many drinks outside the regular range can be obtained through the suppliers, but **not every drink on the German market**: some are not available from the regional suppliers. The site therefore makes no procurement or availability promise; it offers to check each request | `SpecialRequest`, FAQ, search, catalogue, `/ueber-uns/`, `/veranstaltungen/` |
+| VAT ID (2026-12-16) | The GmbH has **not yet been assigned** a USt-IdNr. The Impressum shows no VAT line until one is assigned; the ordinary tax number (Steuernummer) is not published | `lib/business.ts` (`vatId: null`), `app/impressum/page.tsx` |
 | History | about ten years in the market including the predecessor business; restructured in May 2026; no permanent employees | `/ueber-uns/` |
 
 ## A. Legal and identity (launch blockers)
@@ -31,7 +33,7 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | # | Question | Why it matters | Current site behaviour | |
 | --- | --- | --- | --- | --- |
 | Q1 | Exact registered name: "Getränkeservice Schake **und** Volz GmbH" or "Getränkeservice Schake **&** Volz GmbH"? (Aggregators reported "Getränke Service Schake & Volz GmbH", unverified.) | Impressum must reproduce the register entry exactly | Impressum uses "Getränkeservice Schake und Volz GmbH"; `legalNameConfirmed: false`; brand on the site is "Getränkeservice Schake & Volz" | L |
-| Q2 | USt-IdNr. (VAT ID), or confirmation that none has been issued yet | Required in the Impressum if one exists (§ 5 DDG) | Line is omitted | L |
+| Q2 | ~~USt-IdNr.~~ **Settled 2026-12-16:** none assigned yet. Please tell us as soon as the BZSt assigns one, and likewise the **Wirtschafts-Identifikationsnummer** (W-IdNr., § 139c AO, format DE123456789-00001) once it is assigned: § 5 Abs. 1 Nr. 6 DDG requires stating either number in the Impressum if the business has one. The W-IdNr. is being assigned automatically in stages by the BZSt; no application is needed. The ordinary Steuernummer is never published | Required only once assigned | No VAT / W-IdNr. line; fields `vatId`, `economicId` prepared | N (no longer a blocker) |
 | Q3 | Statement under § 36 VSBG: willing / not willing to take part in consumer arbitration | Mandatory for businesses with consumer contracts above the size threshold; many small firms still state it | Not stated; Impressum preview note lists it | L |
 | Q4 | Review of Impressum and Datenschutz by a lawyer or data-protection adviser; name of the hosting provider contract (Cloudflare) | We do not provide legal certification | Texts are drafts based on the facts above | L |
 

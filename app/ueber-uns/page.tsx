@@ -29,8 +29,8 @@ const chapters = [
   },
   {
     eyebrow: "02 · Auswahl",
-    title: "Was Sie trinken, besorgen wir.",
-    copy: "Am häufigsten bestellt werden Mineralwasser und Bier, vor allem aus der Region. Was nicht in der Preisliste steht, können wir in der Regel beschaffen, internationale Spezialitäten auf Anfrage.",
+    title: "Ihr Wunschgetränk? Fragen Sie nach.",
+    copy: "Am häufigsten bestellt werden Mineralwasser und Bier, vor allem aus der Region. Über unsere Lieferanten können wir auch zahlreiche Getränke außerhalb unseres regulären Sortiments beziehen. Ob Ihr Wunschgetränk verfügbar ist, prüfen wir gerne.",
     link: { href: "/sortiment", label: "Sortiment entdecken" },
     visual: "crates" as const,
   },

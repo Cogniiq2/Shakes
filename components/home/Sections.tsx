@@ -294,7 +294,7 @@ export function ReasonsSection() {
     { k: "0 €", t: "Liefergebühr in Bayreuth", c: `Ab ${deliveryTerms.minCrates} Kästen liefern wir im Stadtgebiet ohne Aufpreis. Im Umland kostet die Lieferung ${feeRangeLabel}, je nach Entfernung – Sie erfahren den Betrag vorher.` },
     { k: "02", t: "Bis an den Wunschort", c: "Wir stellen die Kästen nicht vor die Tür, sondern tragen sie dorthin, wo sie hingehören: in den Keller, die Garage oder die Speisekammer." },
     { k: "03", t: "Leergut geht wieder mit", c: "Leere Flaschen und Kästen aus unserem Sortiment nehmen wir bei der Lieferung mit. Kein Weg mehr zum Getränkemarkt." },
-    { k: "04", t: "Was fehlt, besorgen wir", c: `${meta.count} Artikel stehen in der Preisliste. Fast alles, was es in Deutschland zu kaufen gibt, können wir zusätzlich beschaffen – internationale Getränke auf Anfrage.` },
+    { k: "04", t: "Wunschgetränk? Fragen Sie nach", c: `${meta.count} Artikel stehen in der Preisliste. Über unsere Lieferanten können wir auch zahlreiche Getränke außerhalb des regulären Sortiments beziehen – wir prüfen gerne, ob Ihres verfügbar ist.` },
   ];
 
   return (
@@ -302,7 +302,7 @@ export function ReasonsSection() {
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal><Eyebrow>Warum Schake &amp; Volz</Eyebrow></Reveal>
-          <Reveal delay={0.06}><h2 className="display-2 mt-6">Vier Zusagen, <span className="serif-accent text-bottle">auf die Sie bauen können.</span></h2></Reveal>
+          <Reveal delay={0.06}><h2 className="display-2 mt-6">Vier Gründe, <span className="serif-accent text-bottle">bei uns zu bestellen.</span></h2></Reveal>
           <Reveal delay={0.12}><p className="lede mt-6 max-w-md text-muted">Keine großen Worte, sondern das, was bei jeder Lieferung gilt.</p></Reveal>
         </div>
         <Stagger as="ol" className="lg:col-span-7" gap={0.08}>
@@ -330,7 +330,7 @@ export function HomeFaqSection() {
     { q: "Stellen Sie die Kästen nur vor die Tür?", a: "Nein. Wir tragen die Getränke an den Ort, den Sie uns nennen, zum Beispiel in den Keller, die Garage oder die Speisekammer." },
     { q: "Nehmen Sie Leergut mit?", a: "Ja, Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },
     { q: "Wie kann ich bezahlen?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },
-    { q: "Mein Getränk steht nicht im Sortiment.", a: <>Fragen Sie uns. In der Regel können wir jedes in Deutschland erhältliche Getränk besorgen, internationale Produkte auf Anfrage. <Link href="/kontakt#wunschgetraenk" className="font-semibold text-ink underline underline-offset-4">Wunschgetränk anfragen</Link></> },
+    { q: "Mein Getränk steht nicht im Sortiment.", a: <>Sprechen Sie uns gerne an. Über unsere Lieferanten können wir auch zahlreiche Getränke außerhalb unseres regulären Sortiments beziehen. Wir prüfen gerne, ob Ihr Wunschgetränk verfügbar ist. <Link href="/kontakt#wunschgetraenk" className="font-semibold text-ink underline underline-offset-4">Wunschgetränk anfragen</Link></> },
   ];
 
   return (

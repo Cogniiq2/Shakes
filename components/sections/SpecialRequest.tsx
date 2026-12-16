@@ -13,8 +13,8 @@ const clean = (s: string, max: number) => s.replace(/[\r\n\t]+/g, " ").trim().sl
 
 /**
  * Wunschgetränk anfragen: für alles, was nicht in der Preisliste steht.
- * Vom Kunden bestätigt: In der Regel ist jedes in Deutschland erhältliche Getränk beschaffbar, internationale
- * Produkte auf Anfrage. Es wird nichts als vorrätig dargestellt; Verfügbarkeit und Preis nennt der Betrieb nach Prüfung.
+ * Vom Kunden korrigiert (2026-12-16): Nicht jedes Getränk ist über die regionalen Lieferanten erhältlich.
+ * Daher keine Beschaffungs- oder Verfügbarkeitszusage; Verfügbarkeit, Preis und Termin nennt der Betrieb nach Prüfung.
  */
 export function SpecialRequest({ dark, initialProduct = "", compact }: { dark?: boolean; initialProduct?: string; compact?: boolean }) {
   const [product, setProduct] = useState(initialProduct);
@@ -34,7 +34,7 @@ export function SpecialRequest({ dark, initialProduct = "", compact }: { dark?: 
   const body = [
     "Guten Tag,",
     "",
-    "ich suche ein Getränk, das nicht in Ihrer Preisliste steht. Bitte prüfen Sie, ob Sie es besorgen können, und nennen Sie mir Preis und Lieferzeit.",
+    "ich suche ein Getränk, das nicht in Ihrer Preisliste steht. Bitte prüfen Sie, ob es über Ihre Lieferanten verfügbar ist, und nennen Sie mir gegebenenfalls Preis und Lieferzeit.",
     "",
     ...details,
     ...(note.trim() ? ["", note.trim().slice(0, 800)] : []),
@@ -56,14 +56,14 @@ export function SpecialRequest({ dark, initialProduct = "", compact }: { dark?: 
     <div className={cn("grid gap-10 rounded-[14px] p-5 sm:p-10 lg:grid-cols-12 lg:gap-12", dark ? "bg-bottle text-ivory" : "border border-line bg-paper")}>
       <div className="min-w-0 lg:col-span-5">
         <p className={cn("eyebrow inline-flex items-center gap-2", dark ? "text-amber" : "text-amber-deep")}><Search className="size-3.5" aria-hidden />Wunschgetränk</p>
-        <h2 className={cn("mt-4 font-semibold leading-[1.05] tracking-[-0.03em]", compact ? "text-[1.8rem]" : "text-[2rem] sm:text-[2.5rem]")}>
-          Nicht dabei? <span className={cn("serif-accent", dark ? "text-amber" : "text-amber-deep")}>Wir besorgen es.</span>
+        <h2 className={cn("mt-4 hyphens-auto break-words font-semibold leading-[1.05] tracking-[-0.03em]", compact ? "text-[1.8rem]" : "text-[2rem] sm:text-[2.5rem]")}>
+          Ihr Lieblingsgetränk ist nicht dabei? <span className={cn("serif-accent", dark ? "text-amber" : "text-amber-deep")}>Sprechen Sie uns an.</span>
         </h2>
         <p className={cn("mt-4 text-[1rem] leading-relaxed", dark ? "text-ivory/80" : "text-muted")}>
-          Unsere Preisliste zeigt, was wir regelmäßig führen. Darüber hinaus können wir in der Regel jedes Getränk besorgen, das in Deutschland im Handel ist, internationale Spezialitäten auf Anfrage.
+          Unsere Preisliste zeigt, was wir regelmäßig führen. Über unsere Lieferanten können wir auch zahlreiche Getränke außerhalb unseres regulären Sortiments beziehen. Wir prüfen gerne, ob Ihr Wunschgetränk verfügbar ist.
         </p>
         <p className={cn("mt-3 text-[0.88rem] leading-relaxed", dark ? "text-ivory/70" : "text-muted")}>
-          Ob und wann ein Artikel lieferbar ist und was er kostet, sagen wir Ihnen nach kurzer Prüfung. Bis dahin ist nichts reserviert oder bestellt.
+          Nicht jedes Getränk ist über unsere Lieferanten erhältlich. Ob, wann und zu welchem Preis wir es liefern können, sagen wir Ihnen nach der Prüfung. Bis dahin ist nichts reserviert oder bestellt.
         </p>
       </div>
       <form

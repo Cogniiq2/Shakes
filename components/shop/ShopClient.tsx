@@ -390,7 +390,7 @@ function EmptyResults({ query, onReset }: { query: string; onReset: () => void }
   return (
     <div className="mt-6 flex flex-col items-center rounded-[12px] border border-dashed border-line bg-paper px-6 py-16 text-center">
       <h2 className="text-[1.4rem] font-semibold tracking-[-0.02em]">{query ? <>Kein Treffer für „{query}“.</> : "Keine passenden Artikel."}</h2>
-      <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">Diese Übersicht zeigt die Artikel der aktuellen Preisliste. Was nicht in der Liste steht, können wir in der Regel besorgen. Fragen Sie einfach nach.</p>
+      <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">Diese Übersicht zeigt die Artikel der aktuellen Preisliste. Über unsere Lieferanten können wir auch zahlreiche weitere Getränke beziehen. Wir prüfen gerne, ob Ihr Wunschgetränk verfügbar ist.</p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <Button onClick={onReset}>Filter zurücksetzen</Button>
         <Button href="#wunschgetraenk" variant="outline">Wunschgetränk anfragen</Button>

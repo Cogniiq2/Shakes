@@ -110,7 +110,7 @@ PDFs are served with `X-Robots-Tag: noindex` so the old PDF cannot outrank the w
 
 ## 7. Launch order
 
-1. Client answers Q1–Q4, Q19, Q20 (`CLIENT-CONFIRMATION-REQUIRED.md`).
+1. Client answers Q1, Q3, Q4, Q19, Q20 (Q2, VAT ID, settled: none assigned yet) (`CLIENT-CONFIRMATION-REQUIRED.md`).
 2. Production build with the two variables; deploy to the client's Cloudflare account (worker `shakes`), test on
    `*.workers.dev` (noindex there because of the origin check).
 3. DNS move for `getraenkeservice-bayreuth.de` (section 3), attach custom domains, run the checks in

@@ -21,7 +21,7 @@ export default function ImpressumPage() {
       note={
         isProduction ? undefined : (
           <>
-            <strong>Nur in der Vorschau sichtbar:</strong> Vor Veröffentlichung fehlen noch die exakte Firmierung laut Handelsregister (&bdquo;und&ldquo; oder &bdquo;&amp;&ldquo;), die Umsatzsteuer-Identifikationsnummer (sofern vorhanden) und die Erklärung zur Verbraucherstreitbeilegung.
+            <strong>Nur in der Vorschau sichtbar:</strong> Vor Veröffentlichung fehlen noch die exakte Firmierung laut Handelsregister (&bdquo;und&ldquo; oder &bdquo;&amp;&ldquo;), und die Erklärung zur Verbraucherstreitbeilegung.
           </>
         )
       }
@@ -44,10 +44,17 @@ export default function ImpressumPage() {
         <br />
         Registernummer: {company.register.number}
       </p>
+      {/* Erscheint erst, wenn eine Nummer zugeteilt ist (lib/business.ts). Keine Steuernummer veröffentlichen. */}
       {company.vatId && (
         <>
           <h2>Umsatzsteuer-Identifikationsnummer</h2>
           <p>gemäß § 27a Umsatzsteuergesetz: {company.vatId}</p>
+        </>
+      )}
+      {company.economicId && (
+        <>
+          <h2>Wirtschafts-Identifikationsnummer</h2>
+          <p>gemäß § 139c Abgabenordnung: {company.economicId}</p>
         </>
       )}
 

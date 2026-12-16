@@ -26,7 +26,7 @@ const offer = [
   { icon: Users, t: "Individuelles Angebot", c: "Für größere Feiern und Veranstaltungen kalkulieren wir ein Angebot nach Ihrem Bedarf." },
   { icon: BadgePercent, t: "Mengenrabatte auf Anfrage", c: "Bei größeren Mengen sprechen Sie uns auf Konditionen an." },
   { icon: Recycle, t: "Kommission bei Großveranstaltungen", c: "Bei großen Veranstaltungen ist die Abrechnung auf Kommission möglich. Die Einzelheiten vereinbaren wir vorab." },
-  { icon: PackageSearch, t: "Sonderbeschaffung", c: "Ein bestimmtes Bier oder eine Spezialität für den Anlass? Wir besorgen es, soweit erhältlich." },
+  { icon: PackageSearch, t: "Sonderwünsche", c: "Ein bestimmtes Bier oder eine Spezialität für den Anlass? Wir prüfen gerne, ob wir es über unsere Lieferanten beziehen können." },
   { icon: Truck, t: "Lieferung an den Ort", c: "Wir bringen die Getränke dorthin, wo sie gebraucht werden, und nehmen das Leergut aus unserem Sortiment wieder mit." },
 ];
 

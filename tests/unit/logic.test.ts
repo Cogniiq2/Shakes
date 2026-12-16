@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { catalogue, toSummary } from "@/lib/catalogue";
 import { normalize, searchVariants } from "@/lib/catalogue/search";
@@ -119,7 +120,8 @@ describe("Unternehmensdaten", () => {
     expect(company.phone.href).toBe("tel:+4992180025432");
   });
   it("übernimmt nichts Unbestätigtes", () => {
-    expect(company.vatId).toBeNull();
+    expect(company.vatId).toBeNull(); // bestätigt: noch nicht zugeteilt
+    expect(company.economicId).toBeNull();
     expect(company.legalNameConfirmed).toBe(false);
     expect(company.social).toEqual([]);
     expect(company.logo).toBeNull();
@@ -129,5 +131,15 @@ describe("Unternehmensdaten", () => {
 describe("Kontakt", () => {
   it("mailto kodiert Betreff und Text", () => {
     expect(mailto("Anfrage: Bier & Wasser", "Zeile 1\nZeile 2")).toBe(`mailto:${site.email}?subject=Anfrage%3A%20Bier%20%26%20Wasser&body=Zeile%201%0AZeile%202`);
+  });
+});
+
+describe("Impressum-Steuerangaben", () => {
+  it("nur zugeteilte Identifikationsnummern im richtigen Format, keine Steuernummer", () => {
+    if (company.vatId) expect(company.vatId).toMatch(/^DE\d{9}$/);
+    if (company.economicId) expect(company.economicId).toMatch(/^DE\d{9}-\d{5}$/);
+    const src = readFileSync("app/impressum/page.tsx", "utf8") + readFileSync("lib/business.ts", "utf8");
+    expect(src).not.toMatch(/steuernummer\s*[:=]/i);
+    expect(src).not.toMatch(/\b\d{3}\/\d{3}\/\d{5}\b/); // bayerisches Steuernummer-Format
   });
 });

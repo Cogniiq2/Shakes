@@ -242,6 +242,7 @@ test.describe("Kontakt", () => {
     await page.goto("/kontakt/#wunschgetraenk");
     const box = page.locator("#wunschgetraenk");
     await expect(box).toContainText("Bis dahin ist nichts reserviert oder bestellt");
+    await expect(box).toContainText("Wir prüfen gerne, ob Ihr Wunschgetränk verfügbar ist");
     await box.getByLabel(/Getränk oder Marke/).fill("Schlenkerla Rauchbier");
     await expect(box.getByRole("button", { name: /Anfrage per E-Mail vorbereiten/ })).toBeEnabled();
   });
@@ -254,4 +255,23 @@ test("Tastatur: Sprunglink führt zum Inhalt", async ({ page, isMobile }) => {
   const skip = page.getByRole("link", { name: "Zum Inhalt springen" });
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
+});
+
+test.describe("Beschaffung und Impressum (Kundenkorrektur 2026-12-16)", () => {
+  // Der Betrieb kann nicht jedes Getränk beziehen: keine pauschalen Beschaffungs- oder Verfügbarkeitszusagen
+  const forbidden = [/jedes (in Deutschland erhältliche )?Getränk (besorgen|beschaffen)/i, /wir besorgen/i, /besorgen wir/i, /in Deutschland (erhältlich|im Handel|zu kaufen)/i, /fast alles/i, /internationale (Spezialitäten|Getränke|Produkte) auf Anfrage/i];
+  for (const route of ["/", "/sortiment/", "/sortiment/?q=xyzunbekannt", "/kontakt/", "/ueber-uns/", "/veranstaltungen/", "/privatkunden/", "/firmen-gastronomie/"]) {
+    test(`keine Beschaffungsgarantie auf ${route}`, async ({ page }) => {
+      await page.goto(route);
+      const text = (await page.locator("body").innerText()) + (await page.locator("head").innerHTML());
+      for (const re of forbidden) expect(text, String(re)).not.toMatch(re);
+    });
+  }
+  test("Impressum: ohne zugeteilte USt-IdNr. keine USt-IdNr.-Angabe, keine Steuernummer", async ({ page }) => {
+    await page.goto("/impressum/");
+    const main = page.locator("main");
+    await expect(main).toContainText("HRB 8755");
+    await expect(main.getByRole("heading", { name: /Umsatzsteuer-Identifikationsnummer/ })).toHaveCount(0);
+    await expect(main).not.toContainText(/Steuernummer/);
+  });
 });

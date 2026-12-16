@@ -34,7 +34,7 @@ One cluster has exactly one target page. That is the rule that prevents cannibal
 | 52 brand pages | Not created | Most brands have 1–3 articles. Brand filter links exist and are `nofollow`; revisit for the five largest brands with real copy |
 | `/getraenkeplaner/` | 308 → `/veranstaltungen/#planer` | Planner lives on the events page; a separate thin URL is not needed |
 | `/getraenkeservice-bayreuth/`, `/getraenkelieferdienst-bayreuth/` … | Not created | All primary terms share one intent and belong on `/`; keyword-variant pages would be duplicates |
-| Special procurement page | Not created | The "Wunschgetränk" form sits on `/kontakt/#wunschgetraenk` and below the catalogue; no separate search intent with own facts |
+| Special procurement page | Not created | The "Wunschgetränk" request sits on `/kontakt/#wunschgetraenk` and below the catalogue. It offers to check availability through the suppliers and promises nothing (client correction 2026-12-16) |
 
 ## Supporting content worth writing later (needs the client)
 
