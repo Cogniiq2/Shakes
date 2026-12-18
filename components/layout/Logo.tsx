@@ -1,21 +1,30 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand/BrandSprite";
 import { cn } from "@/lib/format";
 
 /**
- * Temporäre typografische Wortmarke für „Getränkeservice Schake & Volz“.
- * Ersetzen, sobald das offizielle Logo als Vektor vorliegt (lib/business.ts → logo).
- * Aufbau: Gattung in Versalien über dem Namen, das Et-Zeichen als einziger Farbakzent.
+ * Offizielles Logo (Reinzeichnung des Kunden, assets/brand/). Kopfzeile: unter lg nur die Wortmarke, weil die
+ * gesperrte Unterzeile bei Handybreite unter 5 px läge; ab lg das vollständige Logo. Farbe folgt dem Hintergrund.
  */
-export function Logo({ light, className }: { light?: boolean; compact?: boolean; className?: string }) {
+export function Logo({ light, variant = "responsive", className }: { light?: boolean; variant?: "responsive" | "full"; className?: string }) {
   return (
-    <Link href="/" className={cn("group/logo inline-flex min-h-11 flex-col justify-center", className)}>
-      <span className={cn("text-[0.56rem] font-extrabold uppercase leading-none tracking-[0.32em] transition-colors duration-500 max-xs:hidden sm:text-[0.6rem]", light ? "text-ivory/70" : "text-bottle/70")}>
-        Getränkeservice
-      </span>{" "}
-      <span className={cn("mt-[5px] whitespace-nowrap font-serif text-[1.3rem] xs:text-[1.6rem] leading-[0.9] tracking-[-0.015em] transition-colors duration-500 sm:text-[1.8rem]", light ? "text-ivory" : "text-bottle")}>
-        Schake <span className="italic text-amber-deep transition-colors duration-500 group-hover/logo:text-amber" style={light ? { color: "#D9A04E" } : undefined}>&amp;</span> Volz
-      </span>
-      <span className="sr-only"> – zur Startseite</span>
+    <Link
+      href="/"
+      className={cn(
+        "group/logo inline-flex min-h-11 shrink-0 items-center transition-[color,opacity] duration-500 hover:opacity-80",
+        light ? "text-ivory" : "text-bottle",
+        className,
+      )}
+    >
+      {variant === "full" ? (
+        <BrandMark variant="full" className="aspect-[2073/356] w-[248px] sm:w-[280px]" />
+      ) : (
+        <>
+          <BrandMark variant="word" className="aspect-[2073/184] w-[104px] min-[360px]:w-[116px] min-[384px]:w-[140px] min-[400px]:w-[154px] sm:w-[196px] lg:hidden" />
+          <BrandMark variant="full" className="hidden aspect-[2073/356] w-[236px] lg:block xl:w-[256px]" />
+        </>
+      )}
+      <span className="sr-only">Schake &amp; Volz Getränkeservice – zur Startseite</span>
     </Link>
   );
 }

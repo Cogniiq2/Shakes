@@ -26,7 +26,8 @@ not a blocker; the Impressum omits the line). References are to
 - [ ] `app/impressum/page.tsx`: dispute statement; remove the preview note
 - [ ] `app/datenschutz/page.tsx`: hosting provider and processing agreement as actually concluded
 - [ ] Remove or replace any photo without confirmed rights; regenerate `npm run og`
-- [ ] Official logo in `components/layout/Logo.tsx` and `app/icon.svg`, if supplied
+- [x] Official logo integrated (2026-12-18). If a corrected file (umlaut) arrives: replace `assets/brand/schake-volz-logo-master.ai`,
+      convert with `pdftocairo -svg`, run `npm run brand` and `npm run og`
 - [ ] Approved price list to `public/downloads/preisliste-2026-03.pdf`, set `site.priceList.file`, point the legacy
       download redirect to it
 

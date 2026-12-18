@@ -29,6 +29,7 @@ npm run dev          # http://localhost:3000
 | `npm run preview` | OpenNext build and local worker runtime |
 | `npm run catalogue:import` | Rebuild the catalogue from the price list PDF (needs `pdftotext`) |
 | `npm run images` | Rebuild product images from `assets/product-photos` |
+| `npm run brand` | Rebuild logo sprite, favicon and logo files from `assets/brand/` |
 | `npm run og` | Rebuild the social preview image |
 
 ## Deployment (Cloudflare Workers via OpenNext)

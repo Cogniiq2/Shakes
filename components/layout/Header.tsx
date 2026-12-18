@@ -96,7 +96,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-1 max-[359px]:gap-0 sm:gap-1.5">
             <ShortlistLink light={light} />
             <IconButton label="Sortiment durchsuchen" light={light} onClick={() => setSearchOpen(true)}>
               <Search className="size-[20px]" strokeWidth={1.8} />
@@ -116,7 +116,7 @@ export function Header() {
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
               className={cn(
-                "relative ml-0.5 grid size-11 place-items-center rounded-full transition-colors xl:hidden",
+                "relative ml-0.5 grid size-11 place-items-center rounded-full max-[359px]:size-10 transition-colors xl:hidden",
                 light ? "text-ivory hover:bg-ivory/10" : "text-ink hover:bg-ink/5",
               )}
             >
@@ -141,7 +141,7 @@ export function Header() {
 
 function IconButton({ children, label, light, onClick, href, className }: { children: React.ReactNode; label: string; light?: boolean; onClick?: () => void; href?: string; className?: string }) {
   const cls = cn(
-    "relative inline-grid size-11 place-items-center rounded-full transition-[background-color,color,transform] duration-300 active:scale-90",
+    "relative inline-grid size-11 place-items-center rounded-full max-[359px]:size-10 transition-[background-color,color,transform] duration-300 active:scale-90",
     light ? "text-ivory hover:bg-ivory/10" : "text-ink hover:bg-ink/[0.06]",
     className,
   );

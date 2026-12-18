@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EmailText } from "@/components/ui/EmailText";
 import { Download } from "lucide-react";
 import { Logo } from "./Logo";
+import { BrandMark } from "@/components/brand/BrandSprite";
 import { mailto, site } from "@/lib/site";
 import { categories } from "@/data/categories";
 import { company } from "@/lib/business";
@@ -32,7 +33,7 @@ export function Footer() {
       <div className="container-x relative z-10 pb-10 pt-20 md:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo light />
+            <Logo light variant="full" />
             <p className="mt-8 max-w-xs font-serif text-[2rem] leading-[1.05] tracking-[-0.01em] text-ivory/90">
               Persönlich geliefert. <span className="italic text-amber">Bis an den Wunschort.</span>
             </p>
@@ -84,7 +85,7 @@ export function Footer() {
         </div>
 
         <div aria-hidden className="pointer-events-none mt-20 select-none overflow-hidden md:mt-28">
-          <p className="whitespace-nowrap font-serif text-[16vw] leading-[0.82] tracking-[-0.04em] text-ivory/[0.06] md:text-[13.5vw]">Schake &amp; Volz</p>
+          <BrandMark variant="word" className="aspect-[2073/184] w-full text-ivory/[0.06]" />
         </div>
 
         <p className="mt-6 max-w-3xl text-[0.78rem] leading-relaxed text-ivory/60">

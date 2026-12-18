@@ -275,3 +275,18 @@ test.describe("Beschaffung und Impressum (Kundenkorrektur 2026-12-16)", () => {
     await expect(main).not.toContainText(/Steuernummer/);
   });
 });
+
+test.describe("Logo", () => {
+  test("offizielles Logo: ein Sprite, kein Hintergrund, zugänglicher Name, Datei erreichbar", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page.locator("#sv-p-word")).toHaveCount(1);
+    const home = page.getByRole("link", { name: /Schake & Volz Getränkeservice – zur Startseite/ }).first();
+    await expect(home).toBeVisible();
+    const box = await home.locator("svg:visible").first().boundingBox();
+    expect(box!.width).toBeGreaterThan(140);
+    // currentColor statt eingebrannter Farbe oder Hintergrundfläche
+    expect(await home.locator("svg:visible").first().getAttribute("fill")).toBe("currentColor");
+    expect((await request.get("/brand/schake-volz-logo.png")).status()).toBe(200);
+    expect((await request.get("/brand/schake-volz-logo.svg")).status()).toBe(200);
+  });
+});

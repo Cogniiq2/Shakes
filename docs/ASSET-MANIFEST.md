@@ -1,5 +1,27 @@
 # Asset manifest
 
+## Logo (delivered 2026-12-18)
+
+| File | Purpose |
+| --- | --- |
+| `assets/brand/schake-volz-logo-master.ai` | Client's vector master (Illustrator, PDF-compatible), unaltered |
+| `assets/brand/schake-volz-logo-master.svg` | `pdftocairo -svg` conversion: 27 paths, one colour `#363A17`, no background |
+| `components/brand/logo-paths.ts` | Generated path data (coordinates rounded to 0.1 unit, glyphs unchanged) |
+| `public/brand/schake-volz-logo.svg` / `-white.svg` | Full logo in original colour / white, for press and partners |
+| `public/brand/schake-volz-logo.png` | 1320 px on white, referenced as `logo` in the structured data |
+| `app/icon.svg` | Favicon: monogram built from the logo's own S, & and V glyphs, ivory on bottle green |
+| `public/og.jpg` | Social preview with the full logo in ivory |
+
+Use on the site: one inline SVG sprite per page (`BrandSprite`), every instance inherits the text colour
+(bottle green on light, ivory on dark), so there is no background box and no colour mismatch with the palette. The
+original olive `#363A17` is kept for the standalone files. Header: full logo from 1024 px; below that only the
+„SCHAKE & VOLZ“ line, because the letter-spaced subline would be under 5 px tall on a phone. Widths step from 104 px
+(320 px screens) to 256 px. Footer: full logo plus the word mark as a faint watermark.
+
+Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelist:draft`.
+
+**Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
+
 ## Product photographs
 
 All 26 photographs were supplied by the project owner in the chat session. **Usage rights are not verified

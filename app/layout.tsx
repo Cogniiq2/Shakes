@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isProduction, site } from "@/lib/site";
 import { company } from "@/lib/business";
+import { BrandSprite } from "@/components/brand/BrandSprite";
 import { centre, deliveryTerms } from "@/lib/delivery";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
+        <BrandSprite />
         <JsonLd data={jsonLd} />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: company.brand, inLanguage: "de-DE", publisher: { "@id": `${site.url}/#business` } }} />
         <Providers>

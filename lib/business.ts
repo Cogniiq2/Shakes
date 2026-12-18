@@ -30,7 +30,8 @@ export const company = {
   /** Telefonische Erreichbarkeit: noch nicht bestätigt. Solange null, werden keine Zeiten genannt. */
   phoneHours: null as null | Array<{ days: string; label: string; open: string; close: string }>,
   /** Offizielles Logo: noch nicht geliefert – bis dahin typografische Wortmarke */
-  logo: null as null | string,
+  /** Offizielles Logo (Reinzeichnung des Kunden, 2026-12); PNG für strukturierte Daten */
+  logo: "/brand/schake-volz-logo.png" as null | string,
   /** Social-Media-Kanäle sind geplant, aber noch nicht eingerichtet */
   social: [] as Array<{ name: string; href: string }>,
   /** Geschichte – nur bestätigte Angaben */

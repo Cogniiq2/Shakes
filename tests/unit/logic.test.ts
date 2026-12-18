@@ -124,7 +124,7 @@ describe("Unternehmensdaten", () => {
     expect(company.economicId).toBeNull();
     expect(company.legalNameConfirmed).toBe(false);
     expect(company.social).toEqual([]);
-    expect(company.logo).toBeNull();
+    expect(company.logo).toBe("/brand/schake-volz-logo.png"); // offizielles Logo geliefert 2026-12-18
   });
 });
 

@@ -57,7 +57,7 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 
 | # | Question | Current state | |
 | --- | --- | --- | --- |
-| Q16 | Official logo (vector). Until then a typographic word mark "Schake & Volz" is used; no AI logo | `company.logo = null` | N |
+| Q16 | ~~Official logo~~ **Delivered 2026-12-18** (vector, `assets/brand/schake-volz-logo-master.ai`) and in use. **Open: the subline reads „GETRANKESERVICE“ without Ä.** Intended (e.g. for international legibility) or an oversight? If an oversight, please send the corrected vector file; we have not altered the artwork | Logo shown as delivered | N |
 | Q17 | Google Business Profile: does one exist (old "Schake's Bier" profile?), who has the login, and should it be renamed or newly created? | Not linked | L for local SEO, not for go-live |
 | Q18 | New Facebook / Instagram: URLs once they exist | No social links on the site | N |
 | Q19 | IONOS access for both domains (or a person who makes the DNS changes with us). Who receives mail for info@getraenkeservice-bayreuth.de today, and is info@schakesbier.de still needed? | See `DOMAIN-MIGRATION.md` | L |

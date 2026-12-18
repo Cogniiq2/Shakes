@@ -14,6 +14,7 @@
     "catalogue:import": "node scripts/import-pricelist.mjs",
     "og": "node scripts/generate-og-image.mjs",
     "pricelist:draft": "node scripts/generate-pricelist.mjs",
+    "brand": "node scripts/build-brand.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",

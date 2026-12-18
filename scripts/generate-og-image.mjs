@@ -13,7 +13,7 @@ const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" hei
   <text x="72" y="118" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#D9A04E">GETRÄNKESERVICE BAYREUTH</text>
   <text x="70" y="250" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5" fill="#F6F3ED">Persönlich geliefert.</text>
   <text x="70" y="316" font-family="DejaVu Serif, Liberation Serif, serif" font-size="48" font-style="italic" fill="#D9A04E">Bis an den Wunschort.</text>
-  <text x="72" y="596" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="26" font-weight="700" fill="#F6F3ED">Getränkeservice Schake &amp; Volz · 0921 80025432</text>
+  <text x="1128" y="598" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#F6F3ED">0921 80025432</text>
 </svg>`);
 
 const heights = [300, 338, 364, 338, 300];
@@ -25,5 +25,8 @@ for (const [i, key] of bottles.entries()) {
   layers.push({ input: img.data, left: Math.round(x), top: 552 - h });
   x += img.info.width * 0.86;
 }
+// Offizielles Logo (aus scripts/build-brand.mjs) in der Fußleiste
+const logo = await sharp("assets/brand/logo-ivory-1200.png").resize({ height: 54 }).toBuffer();
+layers.push({ input: logo, left: 72, top: 562 });
 await sharp(bg).composite(layers).jpeg({ quality: 84, mozjpeg: true }).toFile("public/og.jpg");
 console.log("public/og.jpg geschrieben");

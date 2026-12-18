@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 
 const variants = JSON.parse(readFileSync("data/catalogue/variants.json", "utf8")).filter((v) => v.published);
 const out = "docs/drafts";
+const logoSvg = readFileSync("public/brand/schake-volz-logo.svg", "utf8").replace(/<title>.*?<\/title>/, "");
 mkdirSync(out, { recursive: true });
 
 const eur = (c) => (c / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -43,6 +44,7 @@ header { display: flex; justify-content: space-between; align-items: flex-end; b
 .k { font-size: 7pt; font-weight: 700; letter-spacing: 3px; color: #8A5918; }
 .brand { font: 24pt/1 "DejaVu Serif", serif; margin-top: 3px; }
 .brand i { color: #C88A38; }
+.logo svg { display: block; width: 62mm; height: auto; }
 .nap { text-align: right; font-size: 8.5pt; }
 .terms { margin: 10px 0 4px; padding: 8px 10px; background: #F3EFE6; border-radius: 4px; font-size: 8.5pt; }
 .draft { margin: 6px 0 10px; font-size: 8pt; color: #8A5918; font-weight: 700; }
@@ -59,7 +61,7 @@ footer { margin-top: 14px; font-size: 7.5pt; color: #6b7a74; }
 </style></head><body>
 <div class="wm">ENTWURF</div>
 <header>
-  <div><div class="k">GETRÄNKESERVICE</div><div class="brand">Schake <i>&amp;</i> Volz</div></div>
+  <div class="logo">${logoSvg}</div>
   <div class="nap">Esbachgraben 3 · 95463 Bindlach<br>Telefon 0921 80025432<br>info@getraenkeservice-bayreuth.de · getraenkeservice-bayreuth.de</div>
 </header>
 <p class="draft">ENTWURF zur Freigabe durch die Geschäftsführung – nicht veröffentlicht. Preise unverändert aus der Preisliste gültig ab 01.03.2026.</p>
