@@ -16,7 +16,8 @@
 | Earlier default branch | `claude/elegant-dirac-jcdl13`, untouched by this work |
 | Official source documents | Branch `source-documents`, merged into `phase1-production` |
 | State before the second round (Merkliste, categories, SEO) | Branch `phase1-baseline-2026-12-02` (commit `ae55fe1`) |
-| This release | Branch `phase1-production` |
+| Development / staging | Branch `phase1-production` (Worker `shakes-preview`) |
+| Approved production state | Branch `release` (Worker `shakes`) |
 
 No history was rewritten and no branch was deleted or force-pushed.
 
@@ -25,12 +26,19 @@ It exists for reference and comparison only.
 
 ## A. Roll back a deployment (minutes)
 
-Cloudflare keeps previous versions of a worker.
+Cloudflare keeps previous versions of a worker. Production is Worker `shakes`; staging is `shakes-preview`.
 
-1. Dashboard → Workers & Pages → `shakes` → Deployments → select the last good version → Rollback.
-   Or: `npx wrangler deployments list` then `npx wrangler rollback <version-id>`.
-2. Check `/`, `/sortiment/`, one product page and `/kontakt/`.
-3. Revert the faulty commit in git (`git revert <sha>`), so the next deploy does not bring it back.
+1. Find the last good version: `npx wrangler deployments list --name shakes` (or dashboard → Workers & Pages →
+   `shakes` → Deployments).
+2. Promote it: `npx wrangler versions deploy <version-id>@100% --name shakes -y`
+   (equivalent: `npx wrangler rollback <version-id> --name shakes -m "<reason>"`; dashboard: the version → Deploy).
+   Syntax checked against Wrangler 4.170.0.
+3. Check `/`, `/sortiment/`, one product page and `/kontakt/`.
+4. Revert the faulty commit in git (`git revert <sha>`) and move `release` forward to the revert, so the next release
+   does not bring it back.
+
+A version rollback restores only the Worker. Routes, custom domains, build settings, DNS and anything external are
+rolled back separately; see `DEPLOYMENT-ARCHITECTURE.md`, section 7.
 
 The site is static and has no database, so a rollback loses no data.
 

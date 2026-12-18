@@ -111,8 +111,10 @@ PDFs are served with `X-Robots-Tag: noindex` so the old PDF cannot outrank the w
 ## 7. Launch order
 
 1. Client answers Q1, Q3, Q4, Q19, Q20 (Q2, VAT ID, settled: none assigned yet) (`CLIENT-CONFIRMATION-REQUIRED.md`).
-2. Production build with the two variables; deploy to the client's Cloudflare account (worker `shakes`), test on
-   `*.workers.dev` (noindex there because of the origin check).
+2. Production build with the two variables on Worker `shakes` (upload only) and inspection on its
+   Access-protected version URL. A production build is **indexable on every hostname that serves it**: there is no
+   host-based `noindex`, so it must never be reachable on a public `*.workers.dev` address
+   (`DEPLOYMENT-ARCHITECTURE.md`, sections 4 and 6).
 3. DNS move for `getraenkeservice-bayreuth.de` (section 3), attach custom domains, run the checks in
    `LAUNCH-CHECKLIST.md`.
 4. DNS move or forwarding for `schakesbier.de`.

@@ -34,20 +34,26 @@ npm run dev          # http://localhost:3000
 
 ## Deployment (Cloudflare Workers via OpenNext)
 
-Configuration: `wrangler.jsonc` and `open-next.config.ts`. The worker is named **`shakes`**; the
-`WORKER_SELF_REFERENCE` binding must carry the same name.
+Two Workers from this one repository. Full procedure, verification results and rollback:
+`docs/DEPLOYMENT-ARCHITECTURE.md`.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npx opennextjs-cloudflare build` |
-| Deploy command | `npx opennextjs-cloudflare deploy` |
-| Node version | 22 |
-| `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only. Every other build is served `noindex` |
-| `NEXT_PUBLIC_SITE_URL` | Confirmed public origin, e.g. `https://www.example.de`. Required for production: the build fails without it |
+| | Staging `shakes-preview` | Production `shakes` |
+| --- | --- | --- |
+| Branch | `phase1-production` | `release` |
+| Build command | `npx opennextjs-cloudflare build --env preview` | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy --env preview` | `npx opennextjs-cloudflare upload` (never activates) |
+| `NEXT_PUBLIC_SITE_ENV` | not set (always `noindex`) | `production` |
+| `NEXT_PUBLIC_SITE_URL` | not set | `https://getraenkeservice-bayreuth.de` |
+| Activation | automatic | manual promotion of an identified version |
 
-All pages are prerendered. No database, no R2 cache, no secrets.
+Configuration: `wrangler.jsonc` (production at the top level, staging as environment `preview`) and
+`open-next.config.ts`. `WORKER_SELF_REFERENCE` must name the Worker it is deployed to; each environment sets its own.
+The build variables live only in the production Worker's build settings, never in the repository.
 
-**Do not deploy to the client's domain without explicit approval.** See `docs/LAUNCH-CHECKLIST.md`.
+All pages are prerendered. No database, no secrets.
+
+**Do not promote a production version or attach a domain without explicit approval.** See
+`docs/DEPLOYMENT-ARCHITECTURE.md` and `docs/LAUNCH-CHECKLIST.md`.
 
 ## Where things are
 
@@ -95,7 +101,8 @@ All pages are prerendered. No database, no R2 cache, no secrets.
 
 | Branch | Content |
 | --- | --- |
-| `phase1-production` | This release |
+| `phase1-production` | Development and staging (`shakes-preview`) |
+| `release` | Approved production state; builds Worker `shakes` (upload only) |
 | `phase1-baseline-2026-12-02` | State before the second round |
 | `prototype-baseline` | The earlier prototype with simulated shop. Reference only, never deploy |
 | `source-documents` | Archived official pages and price list |

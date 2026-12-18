@@ -136,3 +136,23 @@ About 663 KB: images roughly 390 KB, JavaScript 240 KB, fonts 58 KB, HTML 40 KB,
 3. **Photos.** Several source photos are low resolution; better sources would also compress better.
 4. **After launch.** Enable Cloudflare compression (Brotli) and HTTP/3, check Core Web Vitals in Search
    Console after four weeks, and re-run this matrix against the deployed staging URL before go-live.
+
+## Worker CPU limit (found 16 Dec 2026 on Cloudflare)
+
+The account runs on the Workers Free plan (10 ms CPU per request). `open-next.config.ts` configures no incremental
+cache, so the Worker re-renders every prerendered page on every request (`x-nextjs-cache: MISS`).
+
+Observed on both Workers with the same build (`shakes` version #17 and `shakes-preview`):
+
+- 7-day log of `shakes`: 12 of 159 invocations ended in `exceededCpu`.
+- 36 sequential page requests: 23 × 200, 10 × 500, 3 × 503 ("Worker exceeded resource limits") on each Worker.
+  After a CPU kill the same isolate answers 500 for a short time (OpenNext cache `get` in the stack), then recovers.
+- Freshly deployed Worker: RSC prefetch requests failed for the first minutes.
+
+Real visitors would see intermittent error pages and failed client-side navigation. This is a launch blocker.
+
+Fix prepared on branch `fix/opennext-static-assets-cache` (not merged): OpenNext's read-only static-assets
+incremental cache with cache interception serves the prerendered HTML and RSC data from the Worker's own assets.
+No R2, no KV, no cost. Locally (`wrangler dev`) the response time per page drops from about 75–150 ms to about
+17–25 ms; `noindex` and `robots.txt` are unchanged. To be verified on `shakes-preview` under the real CPU limit
+before it goes into a release. The alternative is the Workers Paid plan (higher CPU limit), which costs money.
