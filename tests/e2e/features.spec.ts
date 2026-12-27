@@ -125,7 +125,10 @@ test.describe("Getränke-Karussell", () => {
 
   test("Ziehen wechselt das Getränk, ohne die Seite zu verschieben", async ({ page }) => {
     const stage = page.locator('section[aria-roledescription="Karussell"] .cursor-grab');
-    const box = (await stage.boundingBox())!;
+    // Erst ziehen, wenn die Seite hydriert ist und die Einblend-Animation steht (sonst greift die Geste ins Leere)
+    await page.waitForLoadState("networkidle");
+    let box = (await stage.boundingBox())!;
+    await expect.poll(async () => { const b = (await stage.boundingBox())!; const same = Math.abs(b.y - box.y) < 0.5 && Math.abs(b.x - box.x) < 0.5; box = b; return same; }, { intervals: [150] }).toBe(true);
     const y0 = await page.evaluate(() => window.scrollY);
     await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2);
     await page.mouse.down();
@@ -149,7 +152,10 @@ test.describe("Getränke-Karussell", () => {
 
   test("überwiegend vertikale Geste wechselt das Getränk nicht", async ({ page }) => {
     const stage = page.locator('section[aria-roledescription="Karussell"] .cursor-grab');
-    const box = (await stage.boundingBox())!;
+    // Erst ziehen, wenn die Seite hydriert ist und die Einblend-Animation steht (sonst greift die Geste ins Leere)
+    await page.waitForLoadState("networkidle");
+    let box = (await stage.boundingBox())!;
+    await expect.poll(async () => { const b = (await stage.boundingBox())!; const same = Math.abs(b.y - box.y) < 0.5 && Math.abs(b.x - box.x) < 0.5; box = b; return same; }, { intervals: [150] }).toBe(true);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.3);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width / 2 - 70, box.y + box.height * 0.3 + 160, { steps: 8 });

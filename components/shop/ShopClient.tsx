@@ -289,7 +289,7 @@ export function Shop({ items, brands }: { items: VariantSummary[]; brands: strin
                   {shown.map((p, i) => (
                     <li key={p.id} className="relative">
                       <ProductCard product={p} priority={i < 3} />
-                      <ShortlistToggle product={p} className="absolute right-2.5 top-2.5 !size-10 border-transparent bg-paper/90 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)]" />
+                      <ShortlistToggle product={p} className="!absolute right-2.5 top-2.5 !size-10 border-transparent bg-paper/90 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)]" />
                     </li>
                   ))}
                 </ul>
