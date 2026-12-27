@@ -69,9 +69,12 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 
 | # | Question | |
 | --- | --- | --- |
-| Q23 | The 26 product photos in use: the client states partner authorisation in general. For each manufacturer we need written permission (an e-mail naming the brand and "Nutzung auf getraenkeservice-bayreuth.de" is enough) or a dealer-portal agreement. Priority: Kulmbacher / Mönchshof, Bayreuther Brauhaus, Maisel, Frankenbrunnen, Adelholzener, Gerolsteiner. Details in `ASSET-MANIFEST.md` | L |
+| Q23 | **80 photos in use on staging** (26 earlier + 54 manufacturer images imported 2026-12-27). The general partner authorisation is recorded, but each manufacturer's own terms still apply. Needed before launch: a short written confirmation per brand (e-mail naming the brand, "Produktfotos auf getraenkeservice-bayreuth.de", and whether background removal is allowed). Brands: Frankenbrunnen, Mönchshof, Kulmbacher, Adelholzener, Libella, Rhön Sprudel, Deit, fritz-kola, Spezi, Veldensteiner, Bad Brambacher, Gerolsteiner, Neue Otto Quelle, Mezzo Mix, Volvic, Aktien, Gampert Bräu, Huppendorfer, Karamalz, Almdudler, Schmitt, plus the brands of the earlier 26 (Augustiner, Bayreuther, Bionade, Coca-Cola, Frucade, Jever, Maisel, Paulaner, Plose). Per-brand notes: `ASSET-MANIFEST.md` | L |
 | Q24 | Access to a dealer image database (e.g. GEDAT getITEM via the wholesaler) would cover most of the 199 missing articles with authorised images | N |
 | Q25 | Real photos of the two managing directors, the store/warehouse and the vehicle (photo slots are prepared on `/ueber-uns/`) | N |
+| Q26 | Alasia: which bottler supplies you, Bad Liebenwerda ("Ambassador Quelle") or RhönSprudel? The two labels differ and neither says "Perle". A look at the crate (GTIN) settles it | N |
+| Q27 | Höllensprudel: their public image download is for editorial use only. Please ask your contact there for written permission for the web shop photos (5 articles) | N |
+| Q28 | König Otto / Neue Otto Quelle and Plassenburg: the available images are too small (132 × 350 px) or contain decorative illustrations. Please request clean packshots (≥ 1000 px tall) from your contacts: 17 + 9 articles | N |
 
 ## E. Catalogue (unchanged from earlier rounds)
 

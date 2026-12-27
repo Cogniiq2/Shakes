@@ -141,6 +141,23 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
       expect(existsSync(`public${m.src}`) && existsSync(`public${m.sm}`), asset).toBe(true);
     }
   });
+
+  it("Bildimport 2026-12: nur geprüfte Herstellerbilder, je Artikel genau zugeordnet, Herkunft dokumentiert", () => {
+    const sources = JSON.parse(readFileSync("assets/product-photos/SOURCES-2026-12.json", "utf8")) as Record<string, { articleNumber: string; variantId: string; origin: string; imageUrl: string; originalSha256: string; rights: string }>;
+    const map = imageMap as Record<string, string>;
+    expect(Object.keys(sources).length).toBe(54);
+    for (const [asset, s] of Object.entries(sources)) {
+      // Dateiname = Katalog-Slug des Artikels: das Bild gehört genau zu diesem Artikel (Sorte und Gebinde)
+      expect(catalogue.bySlug(asset)?.id, asset).toBe(s.variantId);
+      expect(map[s.articleNumber], asset).toBe(asset);
+      expect(s.origin, asset).toBe("Hersteller/Abfüller");
+      expect(s.imageUrl, asset).toMatch(/^https:\/\//);
+      expect(s.originalSha256, asset).toMatch(/^[0-9a-f]{64}$/);
+      expect(s.rights.length, asset).toBeGreaterThan(10);
+    }
+    // Doppelte Artikelnummer 4912 (zwei Plassenburg-Sorten) darf kein Bild per Nummer erhalten
+    expect(map["4912"]).toBeUndefined();
+  });
 });
 
 describe("Import: wiederholbar", () => {

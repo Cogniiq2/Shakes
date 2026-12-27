@@ -2,6 +2,25 @@
 
 State: branch `phase1-production`, staging build (`npm run build`), Chromium via Playwright 1.63.
 
+## Product image import (2026-12-27)
+
+| Check | Result |
+| --- | --- |
+| Visual review of the source images | All 106 manufacturer files reviewed on labelled contact sheets against article, variety, fill size, material and label; 54 accepted, 48 rejected with reason (`ASSET-MANIFEST.md`) |
+| File integrity | SHA-256 of every imported original matches the package index |
+| Output review | All 54 processed images reviewed on white and ivory backgrounds (`docs/screenshots/images-import-sheet-*.webp`) |
+| Existing photos | 26 existing outputs (78 files) and their manifest entries byte-identical |
+| TypeScript, ESLint | clean |
+| Unit tests | 82 passed (new: every new image belongs to exactly its article, has provenance, comes from a manufacturer; article 4912 gets no image) |
+| E2E (Playwright, desktop + Pixel 7) | 259 passed, 3 skipped by design (keyboard/hover tests on mobile), two consecutive full runs. Includes axe WCAG 2.2 AA on 17 routes and the sitemap/canonical check of all 298 URLs |
+| Broken images / failed requests | none on 17 checked page views (category, grid, list, product pages, homepage; desktop and mobile) |
+| Visual QA | `docs/screenshots/images-*.webp` |
+
+Defects found and fixed: the bookmark button on product cards (catalogue grid and collection pages) sat outside its
+corner and covered the "Aus …" badge on mobile, because the button's base class `relative` overrode the `absolute`
+passed in (present since the Merkliste release). Also a timing race in the carousel drag test (3 of 16 repeated runs
+failed on mobile before the fix, 30 of 30 passed after): the test now waits for network idle and a stable stage position.
+
 ## Rebrand round (2026-12-15)
 
 | Check | Result |

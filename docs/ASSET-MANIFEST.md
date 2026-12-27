@@ -22,9 +22,82 @@ Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelis
 
 **Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
 
+## Product image import (2026-12-27, staging only)
+
+Source: the client's research package (11 ZIP files, 269 image files for 248 articles without a photo; index
+`DATEIZUORDNUNG.csv`, `ARTIKELSTATUS_alle_248.csv`, `RESTLISTE_Referenz_oder_kein_Bild.csv`).
+
+**Result: 54 new product photos. 80 of 274 articles now have a photo (before: 26). 194 remain without one.**
+
+| Folder in the package | Files | Decision |
+| --- | --- | --- |
+| `01_Herstellerbilder` (manufacturer/bottler) | 102 articles, 106 files | 54 imported after individual review, 48 rejected (reasons below) |
+| `02_Drittquellen_Nutzungsrechte_pruefen` (retailers) | 82 articles, 87 files | **Not imported**: no documented permission from the rights holder |
+| `03_Referenzbilder_nicht_importieren` | 60 articles, 76 files | **Not imported**: reference only, by definition |
+| no file | 4 articles | gap |
+
+### Review per image
+
+Each manufacturer image was checked visually against its catalogue article for brand, variety, fill size,
+material (glass/PET), and label; the file's SHA-256 was verified against the package index. An image was imported only
+if everything matched and the bottle is at least 600 px tall after trimming (the smallest existing photo is 660 px).
+
+| Rejected | Articles | Reason |
+| --- | --- | --- |
+| Höllensprudel | 5 | Public download terms: editorial use only. Needs individual commercial permission |
+| König Otto, Neue Otto Quelle (except Extra Still) | 17 | 132 × 350 px: too small for the catalogue; NOQ "Still" additionally shows the Extra Still label (wrong product) |
+| Bionade | 4 | Cut-outs with a white contour line ("sticker" look), Kräuter also 130 × 433 px |
+| Plassenburg | 9 | Fruit illustration baked in behind the bottle, bottle about 500 px; two articles cover two varieties (clear/cloudy, red/white) while the image shows one |
+| Alasia | 2 | Two bottlers (Bad Liebenwerda / RhönSprudel) with different labels; neither label says "Perle". Check GTIN on the delivered crate |
+| Vita Malz | 1 | Overview image of a 0.33 l bottle; article is 20 × 0.5 l |
+| Veldensteiner Weißbier | 1 | 124 × 300 px |
+| Schmitt wines (except Pinot Grigio) | 9 | 81–212 × 300 px; vintage/label not verified |
+
+### Processing (licence-aware)
+
+| Source | Processing | Articles |
+| --- | --- | --- |
+| Transparent PNG/WebP/AVIF from the manufacturer | Transparent margin trimmed, scaled, WebP. **No change to the depicted product** (relevant for Mönchshof/Kulmbacher, whose terms forbid alteration) | 49 |
+| Photo on a solid light background | Background removed with the existing pipeline (an edit: listed so the client can confirm it is covered) | 5: fritz-limo, fritz-spritz, Spezi Zero, Veldensteiner Landbier, Veldensteiner Pils |
+
+Stored masters: `assets/product-photos/<catalogue-slug>.*`. Masters taller than 2400 px were reduced to 2400 px and
+all PNG masters stored as lossless WebP (every visible pixel verified identical), because the site output is capped
+at 1600 px. Gerolsteiner Medium was AVIF and converted losslessly. Output per photo: 1600 / 1000 / 600 px WebP, as for the
+existing photos. The 26 existing photos and their manifest entries were left byte-identical.
+
+Provenance per file (article, variant id, source page, image URL, original SHA-256, rights note, processing, review
+date): `assets/product-photos/SOURCES-2026-12.json`. File name = catalogue slug, and a unit test checks that each
+image belongs to exactly that article.
+
+### Rights status of the imported photos
+
+The client's general statement that partners authorised their images is recorded. It does not replace the
+manufacturers' own terms, so **written confirmation per brand remains a launch condition** (Q23):
+
+| Brand | Photos | Note from the research / our processing |
+| --- | --- | --- |
+| Frankenbrunnen | 13 | Public findability is not a licence; confirm web/marketing use |
+| Mönchshof | 5 | Terms forbid alteration: images used unaltered (trim/scale only) |
+| Kulmbacher | 2 | Check terms on editing and retailer use; used unaltered |
+| Adelholzener | 4 | Public terms restrict non-private use: personal retailer permission needed |
+| Libella | 6 | Regional bottler: confirm the delivered variant and the bottler's rights |
+| Rhön Sprudel | 4 | Document web/marketing use and editing |
+| Deit | 3 | as above |
+| fritz-kola (fritz-limo, fritz-spritz) | 2 | as above; background removed |
+| Spezi | 1 | as above; background removed |
+| Veldensteiner | 2 | as above; background removed |
+| Bad Brambacher | 2 | as above |
+| Gerolsteiner, Neue Otto Quelle, Mezzo Mix, Volvic, Aktien, Gampert Bräu, Huppendorfer, Karamalz, Almdudler | 1 each | as above |
+| Privat-Weingut Schmitt | 1 | Confirm current vintage/label against stock |
+
+### Remaining gaps
+
+`docs/image-gaps.csv` lists all 194 articles without a photo with status, reason and next step; summary in
+`docs/IMAGE-GAPS.md`.
+
 ## Product photographs
 
-All 26 photographs were supplied by the project owner in the chat session. **Usage rights are not verified
+The first 26 photographs (before the 2026-12 import) were supplied by the project owner in the chat session. **Usage rights are not verified
 for any of them.** Most appear to be manufacturer press or shop images. Before launch the client needs either
 written permission from each manufacturer or the manufacturers' official press-kit terms. See
 `CLIENT-CONFIRMATION-REQUIRED.md`.

@@ -64,6 +64,23 @@ So with real throttling LCP is inside the target on all three, and the weak spot
 The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
 remaining cost, and neither statement is proven until field data exists.
 
+## Product image import (2026-12-27)
+
+Production build, `next start`, Lighthouse (current), throttled mobile profile and desktop preset, local machine.
+
+| Page | Mobile perf / a11y / BP / SEO | Mobile LCP · TBT · weight | Desktop perf |
+| --- | --- | --- | --- |
+| `/` | 99 / 100 / 100 / 100 (two reruns; a first run scored 89 with TBT 430 ms, noise) | 1.1 s · 120–150 ms · 737 KB | 100 |
+| `/sortiment/` | 99 / 100 / 100 / 100 | 0.9 s · 140 ms · 932 KB | 100 |
+| `/sortiment/wasser/` | 99 / 100 / 100 / 100 | 0.9 s · 130 ms · 534 KB | – |
+| `/sortiment/bier/` | 100 / 100 / 100 / 100 | 0.9 s · 80 ms · 567 KB | 100 |
+| `/sortiment/?kategorie=limonaden-cola` (grid) | 99 / 100 / 100 / 100 | 0.9 s · 140 ms · 1392 KB | – |
+| `/sortiment/frankenbrunnen-spritzig-12x0-7l/` | 99 / 100 / 100 / 100 | 2.0 s · 90 ms · 546 KB | – |
+
+CLS 0 everywhere. Cards load the 600 px variant (about 30 KB each, lazy below the first row); product pages use
+`srcset` with 600/1000/1600 px. New images add 162 static files (54 × 3 variants, 9.0 MB total on disk, served
+from the asset store, not the worker); worker bundle unchanged at 1.33 MB gzip.
+
 ## Rebrand round (2026-12-15)
 
 Production build (`NEXT_PUBLIC_SITE_ENV=production`, origin `https://getraenkeservice-bayreuth.de`), `next start`,
