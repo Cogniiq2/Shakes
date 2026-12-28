@@ -2,6 +2,24 @@
 
 State: branch `phase1-production`, staging build (`npm run build`), Chromium via Playwright 1.63.
 
+## Second product image import (2026-12-28)
+
+| Check | Result |
+| --- | --- |
+| Package integrity | 206 files: SHA-256 matches the index for every file, all readable, every article exists, none already illustrated |
+| Visual review | 177 candidate files on labelled contact sheets; group shots and suspected watermarks at full size; 143 accepted, 29 rejected with reason |
+| Output review | All 143 processed images on white and ivory (`docs/screenshots/images2-sheet-*.webp`) |
+| Existing photos | 80 earlier photos (all output files) and their manifest entries byte-identical |
+| TypeScript, ESLint | clean |
+| Unit tests | 83 passed (new: each of the 143 images belongs to exactly its article, including the duplicate article number 4912; provenance complete) |
+| E2E (Playwright, desktop + Pixel 7) | 259 passed, 3 skipped by design, two consecutive full runs; axe WCAG 2.2 AA on 17 routes |
+| Broken images / failed requests | none on 19 checked page views |
+| Visual QA | catalogue grids (beer, water, juices, lemonades, gastro, wine), list view, category pages, product pages (group shot, two-variety pair, small original, Höllensprudel, cropped Kondrauer, ID-mapped Plassenburg 4912), desktop and mobile (`docs/screenshots/images2-*.webp`) |
+
+Fixed during the round: the product-page caption said "Einzelflasche" also for group shots and the klar/trüb pair; it
+now reads "Abbildung beispielhaft (Flasche, ggf. mit Glas der Marke)…". The image pipeline no longer upscales small
+originals, and the product page never shows a photo larger than its native pixel height.
+
 ## Product image import (2026-12-27)
 
 | Check | Result |

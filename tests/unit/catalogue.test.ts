@@ -135,7 +135,7 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
 
   it("jede Bildzuordnung zeigt auf einen Artikel und eine vorhandene Datei", () => {
     for (const [article, asset] of Object.entries(imageMap as Record<string, string>).filter(([k]) => !k.startsWith("_"))) {
-      expect(byArticle(article).length, article).toBeGreaterThan(0);
+      expect(article.startsWith("sb-") ? catalogue.all().some((v) => v.id === article) : byArticle(article).length > 0, article).toBe(true);
       const m = (manifest as Record<string, { src: string; sm: string }>)[asset];
       expect(m, asset).toBeDefined();
       expect(existsSync(`public${m.src}`) && existsSync(`public${m.sm}`), asset).toBe(true);
@@ -157,6 +157,25 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
     }
     // Doppelte Artikelnummer 4912 (zwei Plassenburg-Sorten) darf kein Bild per Nummer erhalten
     expect(map["4912"]).toBeUndefined();
+  });
+
+  it("Bildimport 2026-12b: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", () => {
+    const sources = JSON.parse(readFileSync("assets/product-photos/SOURCES-2026-12b.json", "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string }>;
+    const map = imageMap as Record<string, string>;
+    expect(Object.keys(sources).length).toBe(143);
+    for (const [asset, s] of Object.entries(sources)) {
+      const v = catalogue.bySlug(asset);
+      expect(v?.id, asset).toBe(s.variantId);
+      expect(v?.image?.asset, asset).toBe(asset);
+      expect(map[s.variantId] ?? map[s.articleNumber], asset).toBe(asset);
+      expect(s.files.length, asset).toBeGreaterThan(0);
+      for (const f of s.files) { expect(f.imageUrl, asset).toMatch(/^https?:\/\//); expect(f.originalSha256, asset).toMatch(/^[0-9a-f]{64}$/); }
+      expect(s.rights.length, asset).toBeGreaterThan(20);
+      expect(s.processing.length, asset).toBeGreaterThan(10);
+    }
+    // Die zweite Plassenburg-Sorte mit Nummer 4912 (Traube rot/weiß) bleibt ohne Bild
+    expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-traube-rot-weiss")?.image).toBeNull();
+    expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-johannisbeer-schwarz")?.image?.asset).toBe("plassenburg-johannisbeer-schwarz-6x1l");
   });
 });
 

@@ -64,6 +64,24 @@ So with real throttling LCP is inside the target on all three, and the weak spot
 The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
 remaining cost, and neither statement is proven until field data exists.
 
+## Second product image import (2026-12-28)
+
+Production build, `next start`, Lighthouse (current), local machine.
+
+| Page | Mobile perf / a11y / BP / SEO | Mobile LCP · TBT · CLS | Desktop perf · CLS |
+| --- | --- | --- | --- |
+| `/` | 100 / 100 / 100 / 100 (rerun; first run 92, TBT noise) | 1.1 s · 80 ms · 0 | – |
+| `/sortiment/` | 99 / 100 / 100 / 100 | 1.1 s · 110 ms · 0 | 100 · 0 |
+| `/sortiment/?kategorie=bier` | 99 / 100 / 100 / 100 | 1.1 s · 130 ms · 0.011 | 100 · 0.043 |
+| `/sortiment/bier/` | 100 / 100 / 100 / 100 | 0.9 s · 90 ms · 0 | – |
+| `/sortiment/wasser/` | 100 / 100 / 100 / 100 | 0.9 s · 80 ms · 0 | – |
+| `/sortiment/eku-hell-20x0-5l/` | 99 / 100 / 100 / 100 | 2.0 s · 80 ms · 0 | – |
+
+The small CLS on filtered catalogue URLs (0.01–0.04, limit 0.1) comes from the results header moving when the URL
+filter is applied after hydration, not from images (image boxes have fixed aspect ratios). Worth fixing in a later
+round by rendering the filtered list on the server. 143 × 3 new WebP variants are served from the asset store; the
+worker bundle is unchanged.
+
 ## Product image import (2026-12-27)
 
 Production build, `next start`, Lighthouse (current), throttled mobile profile and desktop preset, local machine.

@@ -22,6 +22,45 @@ Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelis
 
 **Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
 
+## Second product image import (2026-12-28, staging only)
+
+Source: the client's "Restbilder" package (index + 10 ZIP files; the two "B_02" archives were byte-identical), 206
+files for the 194 articles without a photo. The client confirmed that the owners want these images used.
+
+**Result: 143 new photos. 223 of 274 articles now have a photo (81 %). 51 remain without one.**
+
+Every file was checked: SHA-256 against the package index, readable format, article exists, article not already
+illustrated. Each of the 177 candidate files (A, B and the five Höllensprudel files from C) was reviewed visually on
+labelled contact sheets for brand, variety, fill size, glass/PET, pack and label; group shots and suspected
+watermarks were inspected at full size. Each processed output was reviewed again on white and on the site's ivory.
+
+| Decision | Articles | Notes |
+| --- | ---: | --- |
+| Imported unchanged (transparent or cut out from a light background) | 121 | as in the first import |
+| Imported as the manufacturer's group shot (bottle with its own branded glass) | 6 | EKU Hell, Krug Bräu Festbier/Lager/Pils, Maisel's Edelhopfen, Veldensteiner Weißbier: bottle and glass overlap, so no clean single crop exists |
+| Cropped to the single article bottle | 3 | Kondrauer Medium 0.25 l (next to a 0.75 l bottle), Frankenbrunnen Limit Orange (next to its crate), Frucade Cola-Mix (cast shadow) |
+| Plassenburg: embedded fruit illustration removed | 7 | Mask = opaque bottle body + cone for neck and cap; bottle and label untouched |
+| Plassenburg Apfelsaft klar/trüb | 1 | Both varieties side by side in one image, because the article covers both |
+| Höllensprudel (5) | 5 | Imported at the owners' request; the manufacturer's public download terms say editorial use only, so written confirmation from Höllensprudel is still advisable |
+| **Rejected after review** | **29** | see `docs/image-gaps.csv`; main reasons: retailer watermarks (meibier.de, BEOWEIN, background text), wrong pack or label, other products in the shot, tilted marketing shots, too small, group shots with two bottle sizes, Wikimedia photos needing attribution, Plassenburg Traube (illustration shows through the clear neck) |
+| Not imported: C (open question) / D | 21 / 1 | as classified in the package (variety or pack unclear, watermarks, PET vs glass, wine bottle shape) |
+
+Article number 4912 is used for two Plassenburg products; the image map now accepts the stable article id
+(`sb-4912-plassenburg-johannisbeer-schwarz`) before the article number, and the second product (Traube rot/weiß)
+stays without an image.
+
+The pipeline no longer upscales: the 600 px card variant is capped at the source height, and the product page shows
+a photo at most at its native pixel height. 35 of the new photos are 489–598 px tall (sharp in cards, slightly
+smaller on the product page). Masters: `assets/product-photos/<catalogue-slug>.*` (JPEG/WebP originals unchanged,
+PNG stored as visually lossless WebP, anything over 2400 px reduced). Provenance per article (all source files,
+URLs, original SHA-256, rights note, processing, review): `assets/product-photos/SOURCES-2026-12b.json`.
+The 80 earlier photos and their manifest entries are byte-identical.
+
+**Rights:** 105 of the 143 come from retailer pages, 38 from manufacturer/bottler pages. The owners' approval is recorded; it
+does not replace the rights holders' own terms. Before launch, keep a written note of that approval and, where
+possible, confirmation from the manufacturers (above all Höllensprudel) or replace retailer photos with originals
+from GEDAT getITEM.
+
 ## Product image import (2026-12-27, staging only)
 
 Source: the client's research package (11 ZIP files, 269 image files for 248 articles without a photo; index

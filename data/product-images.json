@@ -80,6 +80,15 @@
     "mdW": 277,
     "smW": 166
   },
+  "afri-cola-24x0-33l": {
+    "src": "/products/afri-cola-24x0-33l.webp",
+    "md": "/products/afri-cola-24x0-33l-md.webp",
+    "sm": "/products/afri-cola-24x0-33l-sm.webp",
+    "aspect": 0.2712,
+    "w": 434,
+    "mdW": 271,
+    "smW": 163
+  },
   "aktien-zwickl-20x0-5l": {
     "src": "/products/aktien-zwickl-20x0-5l.webp",
     "md": "/products/aktien-zwickl-20x0-5l-md.webp",
@@ -116,6 +125,132 @@
     "mdW": 186,
     "smW": 172
   },
+  "bad-brambacher-colamix-20x0-5l": {
+    "src": "/products/bad-brambacher-colamix-20x0-5l.webp",
+    "md": "/products/bad-brambacher-colamix-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-colamix-20x0-5l-sm.webp",
+    "aspect": 0.2857,
+    "w": 328,
+    "mdW": 286,
+    "smW": 171
+  },
+  "bad-brambacher-gartenlimo-orange-20x0-5l-glas-mehrweg": {
+    "src": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-glas-mehrweg.webp",
+    "md": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-glas-mehrweg-md.webp",
+    "sm": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-glas-mehrweg-sm.webp",
+    "aspect": 0.2847,
+    "w": 160,
+    "mdW": 160,
+    "smW": 160
+  },
+  "bad-brambacher-gartenlimo-orange-20x0-5l-pet-einweg": {
+    "src": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-pet-einweg.webp",
+    "md": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-pet-einweg-md.webp",
+    "sm": "/products/bad-brambacher-gartenlimo-orange-20x0-5l-pet-einweg-sm.webp",
+    "aspect": 0.286,
+    "w": 143,
+    "mdW": 143,
+    "smW": 143
+  },
+  "bad-brambacher-gartenlimo-schwarze-johannisbeere-20x0-5l": {
+    "src": "/products/bad-brambacher-gartenlimo-schwarze-johannisbeere-20x0-5l.webp",
+    "md": "/products/bad-brambacher-gartenlimo-schwarze-johannisbeere-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-gartenlimo-schwarze-johannisbeere-20x0-5l-sm.webp",
+    "aspect": 0.2847,
+    "w": 328,
+    "mdW": 285,
+    "smW": 171
+  },
+  "bad-brambacher-gartenlimo-zitrone-20x0-5l-glas-mehrweg": {
+    "src": "/products/bad-brambacher-gartenlimo-zitrone-20x0-5l-glas-mehrweg.webp",
+    "md": "/products/bad-brambacher-gartenlimo-zitrone-20x0-5l-glas-mehrweg-md.webp",
+    "sm": "/products/bad-brambacher-gartenlimo-zitrone-20x0-5l-glas-mehrweg-sm.webp",
+    "aspect": 0.2799,
+    "w": 157,
+    "mdW": 157,
+    "smW": 157
+  },
+  "bad-brambacher-lemon-20x0-5l": {
+    "src": "/products/bad-brambacher-lemon-20x0-5l.webp",
+    "md": "/products/bad-brambacher-lemon-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-lemon-20x0-5l-sm.webp",
+    "aspect": 0.2846,
+    "w": 185,
+    "mdW": 185,
+    "smW": 171
+  },
+  "bad-brambacher-lemon-9x1l": {
+    "src": "/products/bad-brambacher-lemon-9x1l.webp",
+    "md": "/products/bad-brambacher-lemon-9x1l-md.webp",
+    "sm": "/products/bad-brambacher-lemon-9x1l-sm.webp",
+    "aspect": 0.292,
+    "w": 292,
+    "mdW": 292,
+    "smW": 175
+  },
+  "bad-brambacher-naturell-20x0-5l": {
+    "src": "/products/bad-brambacher-naturell-20x0-5l.webp",
+    "md": "/products/bad-brambacher-naturell-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-naturell-20x0-5l-sm.webp",
+    "aspect": 0.2872,
+    "w": 336,
+    "mdW": 287,
+    "smW": 172
+  },
+  "bad-brambacher-naturell-apfel-20x0-5l": {
+    "src": "/products/bad-brambacher-naturell-apfel-20x0-5l.webp",
+    "md": "/products/bad-brambacher-naturell-apfel-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-naturell-apfel-20x0-5l-sm.webp",
+    "aspect": 0.2846,
+    "w": 185,
+    "mdW": 185,
+    "smW": 171
+  },
+  "bad-brambacher-naturell-waldbeeren-20x0-5l": {
+    "src": "/products/bad-brambacher-naturell-waldbeeren-20x0-5l.webp",
+    "md": "/products/bad-brambacher-naturell-waldbeeren-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-naturell-waldbeeren-20x0-5l-sm.webp",
+    "aspect": 0.2857,
+    "w": 442,
+    "mdW": 286,
+    "smW": 171
+  },
+  "bad-brambacher-orangenlimo-20x0-5l": {
+    "src": "/products/bad-brambacher-orangenlimo-20x0-5l.webp",
+    "md": "/products/bad-brambacher-orangenlimo-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-orangenlimo-20x0-5l-sm.webp",
+    "aspect": 0.294,
+    "w": 294,
+    "mdW": 294,
+    "smW": 176
+  },
+  "bad-brambacher-sanft-12x0-7l": {
+    "src": "/products/bad-brambacher-sanft-12x0-7l.webp",
+    "md": "/products/bad-brambacher-sanft-12x0-7l-md.webp",
+    "sm": "/products/bad-brambacher-sanft-12x0-7l-sm.webp",
+    "aspect": 0.2717,
+    "w": 313,
+    "mdW": 272,
+    "smW": 163
+  },
+  "bad-brambacher-spritzig-20x0-5l": {
+    "src": "/products/bad-brambacher-spritzig-20x0-5l.webp",
+    "md": "/products/bad-brambacher-spritzig-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-spritzig-20x0-5l-sm.webp",
+    "aspect": 0.2851,
+    "w": 333,
+    "mdW": 285,
+    "smW": 171
+  },
+  "bad-brambacher-spritzig-9x1l": {
+    "src": "/products/bad-brambacher-spritzig-9x1l.webp",
+    "md": "/products/bad-brambacher-spritzig-9x1l-md.webp",
+    "sm": "/products/bad-brambacher-spritzig-9x1l-sm.webp",
+    "aspect": 0.2842,
+    "w": 442,
+    "mdW": 284,
+    "smW": 171
+  },
   "bad-brambacher-vita-mineral-aktiv-20x0-5l": {
     "src": "/products/bad-brambacher-vita-mineral-aktiv-20x0-5l.webp",
     "md": "/products/bad-brambacher-vita-mineral-aktiv-20x0-5l-md.webp",
@@ -124,6 +259,69 @@
     "w": 185,
     "mdW": 185,
     "smW": 171
+  },
+  "bad-brambacher-vita-mineral-apfel-zitrone-20x0-5l": {
+    "src": "/products/bad-brambacher-vita-mineral-apfel-zitrone-20x0-5l.webp",
+    "md": "/products/bad-brambacher-vita-mineral-apfel-zitrone-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-vita-mineral-apfel-zitrone-20x0-5l-sm.webp",
+    "aspect": 0.2845,
+    "w": 441,
+    "mdW": 285,
+    "smW": 171
+  },
+  "bad-brambacher-vita-mineral-balance-20x0-5l": {
+    "src": "/products/bad-brambacher-vita-mineral-balance-20x0-5l.webp",
+    "md": "/products/bad-brambacher-vita-mineral-balance-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-vita-mineral-balance-20x0-5l-sm.webp",
+    "aspect": 0.2848,
+    "w": 327,
+    "mdW": 285,
+    "smW": 171
+  },
+  "bad-brambacher-vita-mineral-sport-20x0-5l": {
+    "src": "/products/bad-brambacher-vita-mineral-sport-20x0-5l.webp",
+    "md": "/products/bad-brambacher-vita-mineral-sport-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-vita-mineral-sport-20x0-5l-sm.webp",
+    "aspect": 0.291,
+    "w": 291,
+    "mdW": 291,
+    "smW": 175
+  },
+  "bad-brambacher-vita-mineral-tropic-20x0-5l": {
+    "src": "/products/bad-brambacher-vita-mineral-tropic-20x0-5l.webp",
+    "md": "/products/bad-brambacher-vita-mineral-tropic-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-vita-mineral-tropic-20x0-5l-sm.webp",
+    "aspect": 0.2846,
+    "w": 185,
+    "mdW": 185,
+    "smW": 171
+  },
+  "bad-brambacher-zitronenlimo-20x0-5l": {
+    "src": "/products/bad-brambacher-zitronenlimo-20x0-5l.webp",
+    "md": "/products/bad-brambacher-zitronenlimo-20x0-5l-md.webp",
+    "sm": "/products/bad-brambacher-zitronenlimo-20x0-5l-sm.webp",
+    "aspect": 0.295,
+    "w": 295,
+    "mdW": 295,
+    "smW": 177
+  },
+  "basinus-aktiv-12x1l": {
+    "src": "/products/basinus-aktiv-12x1l.webp",
+    "md": "/products/basinus-aktiv-12x1l-md.webp",
+    "sm": "/products/basinus-aktiv-12x1l-sm.webp",
+    "aspect": 0.2636,
+    "w": 300,
+    "mdW": 264,
+    "smW": 158
+  },
+  "basinus-medium-12x1l": {
+    "src": "/products/basinus-medium-12x1l.webp",
+    "md": "/products/basinus-medium-12x1l-md.webp",
+    "sm": "/products/basinus-medium-12x1l-sm.webp",
+    "aspect": 0.2669,
+    "w": 253,
+    "mdW": 253,
+    "smW": 160
   },
   "bayreuther-hell": {
     "src": "/products/bayreuther-hell.webp",
@@ -134,6 +332,15 @@
     "mdW": 304,
     "smW": 183
   },
+  "bayreuther-hell-20x0-33l": {
+    "src": "/products/bayreuther-hell-20x0-33l.webp",
+    "md": "/products/bayreuther-hell-20x0-33l-md.webp",
+    "sm": "/products/bayreuther-hell-20x0-33l-sm.webp",
+    "aspect": 0.33,
+    "w": 164,
+    "mdW": 164,
+    "smW": 164
+  },
   "bionade-holunder": {
     "src": "/products/bionade-holunder.webp",
     "md": "/products/bionade-holunder-md.webp",
@@ -142,6 +349,42 @@
     "w": 404,
     "mdW": 252,
     "smW": 151
+  },
+  "bionade-ingwer-orange-12x0-33l": {
+    "src": "/products/bionade-ingwer-orange-12x0-33l.webp",
+    "md": "/products/bionade-ingwer-orange-12x0-33l-md.webp",
+    "sm": "/products/bionade-ingwer-orange-12x0-33l-sm.webp",
+    "aspect": 0.2842,
+    "w": 432,
+    "mdW": 284,
+    "smW": 171
+  },
+  "bionade-kraeuter-12x0-33l": {
+    "src": "/products/bionade-kraeuter-12x0-33l.webp",
+    "md": "/products/bionade-kraeuter-12x0-33l-md.webp",
+    "sm": "/products/bionade-kraeuter-12x0-33l-sm.webp",
+    "aspect": 0.2847,
+    "w": 455,
+    "mdW": 285,
+    "smW": 171
+  },
+  "bionade-litschi-12x0-33l": {
+    "src": "/products/bionade-litschi-12x0-33l.webp",
+    "md": "/products/bionade-litschi-12x0-33l-md.webp",
+    "sm": "/products/bionade-litschi-12x0-33l-sm.webp",
+    "aspect": 0.2842,
+    "w": 432,
+    "mdW": 284,
+    "smW": 171
+  },
+  "bionade-zitrone-bergamotte-12x0-33l": {
+    "src": "/products/bionade-zitrone-bergamotte-12x0-33l.webp",
+    "md": "/products/bionade-zitrone-bergamotte-12x0-33l-md.webp",
+    "sm": "/products/bionade-zitrone-bergamotte-12x0-33l-sm.webp",
+    "aspect": 0.2842,
+    "w": 432,
+    "mdW": 284,
+    "smW": 171
   },
   "coca-cola": {
     "src": "/products/coca-cola.webp",
@@ -152,6 +395,51 @@
     "mdW": 255,
     "smW": 153
   },
+  "coca-cola-12x1l": {
+    "src": "/products/coca-cola-12x1l.webp",
+    "md": "/products/coca-cola-12x1l-md.webp",
+    "sm": "/products/coca-cola-12x1l-sm.webp",
+    "aspect": 0.3111,
+    "w": 196,
+    "mdW": 196,
+    "smW": 187
+  },
+  "coca-cola-20x0-5l": {
+    "src": "/products/coca-cola-20x0-5l.webp",
+    "md": "/products/coca-cola-20x0-5l-md.webp",
+    "sm": "/products/coca-cola-20x0-5l-sm.webp",
+    "aspect": 0.2409,
+    "w": 279,
+    "mdW": 241,
+    "smW": 145
+  },
+  "coca-cola-light-12x0-5l": {
+    "src": "/products/coca-cola-light-12x0-5l.webp",
+    "md": "/products/coca-cola-light-12x0-5l-md.webp",
+    "sm": "/products/coca-cola-light-12x0-5l-sm.webp",
+    "aspect": 0.2967,
+    "w": 151,
+    "mdW": 151,
+    "smW": 151
+  },
+  "coca-cola-light-12x1l": {
+    "src": "/products/coca-cola-light-12x1l.webp",
+    "md": "/products/coca-cola-light-12x1l-md.webp",
+    "sm": "/products/coca-cola-light-12x1l-sm.webp",
+    "aspect": 0.2764,
+    "w": 173,
+    "mdW": 173,
+    "smW": 166
+  },
+  "coca-cola-light-20x0-5l": {
+    "src": "/products/coca-cola-light-20x0-5l.webp",
+    "md": "/products/coca-cola-light-20x0-5l-md.webp",
+    "sm": "/products/coca-cola-light-20x0-5l-sm.webp",
+    "aspect": 0.2436,
+    "w": 152,
+    "mdW": 152,
+    "smW": 146
+  },
   "coca-cola-zero": {
     "src": "/products/coca-cola-zero.webp",
     "md": "/products/coca-cola-zero-md.webp",
@@ -160,6 +448,24 @@
     "w": 408,
     "mdW": 255,
     "smW": 153
+  },
+  "coca-cola-zero-20x0-5l": {
+    "src": "/products/coca-cola-zero-20x0-5l.webp",
+    "md": "/products/coca-cola-zero-20x0-5l-md.webp",
+    "sm": "/products/coca-cola-zero-20x0-5l-sm.webp",
+    "aspect": 0.246,
+    "w": 154,
+    "mdW": 154,
+    "smW": 148
+  },
+  "coca-cola-zero-24x0-2l": {
+    "src": "/products/coca-cola-zero-24x0-2l.webp",
+    "md": "/products/coca-cola-zero-24x0-2l-md.webp",
+    "sm": "/products/coca-cola-zero-24x0-2l-sm.webp",
+    "aspect": 0.2913,
+    "w": 148,
+    "mdW": 148,
+    "smW": 148
   },
   "deit-citro-12x1l": {
     "src": "/products/deit-citro-12x1l.webp",
@@ -188,6 +494,42 @@
     "mdW": 290,
     "smW": 174
   },
+  "eku-hell-20x0-5l": {
+    "src": "/products/eku-hell-20x0-5l.webp",
+    "md": "/products/eku-hell-20x0-5l-md.webp",
+    "sm": "/products/eku-hell-20x0-5l-sm.webp",
+    "aspect": 0.5195,
+    "w": 600,
+    "mdW": 519,
+    "smW": 312
+  },
+  "eku-pils-20x0-5l": {
+    "src": "/products/eku-pils-20x0-5l.webp",
+    "md": "/products/eku-pils-20x0-5l-md.webp",
+    "sm": "/products/eku-pils-20x0-5l-sm.webp",
+    "aspect": 0.2604,
+    "w": 300,
+    "mdW": 260,
+    "smW": 156
+  },
+  "fanta-orange-12x1l": {
+    "src": "/products/fanta-orange-12x1l.webp",
+    "md": "/products/fanta-orange-12x1l-md.webp",
+    "sm": "/products/fanta-orange-12x1l-sm.webp",
+    "aspect": 0.2714,
+    "w": 171,
+    "mdW": 171,
+    "smW": 163
+  },
+  "fanta-orange-24x0-2l": {
+    "src": "/products/fanta-orange-24x0-2l.webp",
+    "md": "/products/fanta-orange-24x0-2l-md.webp",
+    "sm": "/products/fanta-orange-24x0-2l-sm.webp",
+    "aspect": 0.3176,
+    "w": 182,
+    "mdW": 182,
+    "smW": 182
+  },
   "frankenbrunnen-gold-12x0-75l": {
     "src": "/products/frankenbrunnen-gold-12x0-75l.webp",
     "md": "/products/frankenbrunnen-gold-12x0-75l-md.webp",
@@ -196,6 +538,24 @@
     "w": 360,
     "mdW": 237,
     "smW": 142
+  },
+  "frankenbrunnen-limit-orange-12x0-75l": {
+    "src": "/products/frankenbrunnen-limit-orange-12x0-75l.webp",
+    "md": "/products/frankenbrunnen-limit-orange-12x0-75l-md.webp",
+    "sm": "/products/frankenbrunnen-limit-orange-12x0-75l-sm.webp",
+    "aspect": 0.2504,
+    "w": 169,
+    "mdW": 169,
+    "smW": 150
+  },
+  "frankenbrunnen-limit-zitro-klar-12x0-75l": {
+    "src": "/products/frankenbrunnen-limit-zitro-klar-12x0-75l.webp",
+    "md": "/products/frankenbrunnen-limit-zitro-klar-12x0-75l-md.webp",
+    "sm": "/products/frankenbrunnen-limit-zitro-klar-12x0-75l-sm.webp",
+    "aspect": 0.2385,
+    "w": 382,
+    "mdW": 238,
+    "smW": 143
   },
   "frankenbrunnen-medium": {
     "src": "/products/frankenbrunnen-medium.webp",
@@ -230,6 +590,15 @@
     "sm": "/products/frankenbrunnen-mexi-11x0-5l-sm.webp",
     "aspect": 0.261,
     "w": 268,
+    "mdW": 261,
+    "smW": 157
+  },
+  "frankenbrunnen-mexi-20x0-5l": {
+    "src": "/products/frankenbrunnen-mexi-20x0-5l.webp",
+    "md": "/products/frankenbrunnen-mexi-20x0-5l-md.webp",
+    "sm": "/products/frankenbrunnen-mexi-20x0-5l-sm.webp",
+    "aspect": 0.2612,
+    "w": 303,
     "mdW": 261,
     "smW": 157
   },
@@ -286,6 +655,15 @@
     "w": 373,
     "mdW": 264,
     "smW": 158
+  },
+  "frankenbrunnen-silber-12x0-75l": {
+    "src": "/products/frankenbrunnen-silber-12x0-75l.webp",
+    "md": "/products/frankenbrunnen-silber-12x0-75l-md.webp",
+    "sm": "/products/frankenbrunnen-silber-12x0-75l-sm.webp",
+    "aspect": 0.2451,
+    "w": 162,
+    "mdW": 162,
+    "smW": 147
   },
   "frankenbrunnen-spritzig-11x0-5l": {
     "src": "/products/frankenbrunnen-spritzig-11x0-5l.webp",
@@ -350,6 +728,15 @@
     "mdW": 248,
     "smW": 151
   },
+  "frucade-cola-mix-20x0-5l": {
+    "src": "/products/frucade-cola-mix-20x0-5l.webp",
+    "md": "/products/frucade-cola-mix-20x0-5l-md.webp",
+    "sm": "/products/frucade-cola-mix-20x0-5l-sm.webp",
+    "aspect": 0.25,
+    "w": 139,
+    "mdW": 139,
+    "smW": 139
+  },
   "gampert-braeu-foerster-pils-20x0-5l": {
     "src": "/products/gampert-braeu-foerster-pils-20x0-5l.webp",
     "md": "/products/gampert-braeu-foerster-pils-20x0-5l-md.webp",
@@ -368,6 +755,24 @@
     "mdW": 262,
     "smW": 157
   },
+  "gerolsteiner-medium-12x1l": {
+    "src": "/products/gerolsteiner-medium-12x1l.webp",
+    "md": "/products/gerolsteiner-medium-12x1l-md.webp",
+    "sm": "/products/gerolsteiner-medium-12x1l-sm.webp",
+    "aspect": 0.2734,
+    "w": 172,
+    "mdW": 172,
+    "smW": 164
+  },
+  "gerolsteiner-naturell-12x1l": {
+    "src": "/products/gerolsteiner-naturell-12x1l.webp",
+    "md": "/products/gerolsteiner-naturell-12x1l-md.webp",
+    "sm": "/products/gerolsteiner-naturell-12x1l-sm.webp",
+    "aspect": 0.2714,
+    "w": 171,
+    "mdW": 171,
+    "smW": 163
+  },
   "gerolsteiner-sprudel": {
     "src": "/products/gerolsteiner-sprudel.webp",
     "md": "/products/gerolsteiner-sprudel-md.webp",
@@ -376,6 +781,60 @@
     "w": 421,
     "mdW": 263,
     "smW": 158
+  },
+  "gerolsteiner-sprudel-12x1l": {
+    "src": "/products/gerolsteiner-sprudel-12x1l.webp",
+    "md": "/products/gerolsteiner-sprudel-12x1l-md.webp",
+    "sm": "/products/gerolsteiner-sprudel-12x1l-sm.webp",
+    "aspect": 0.2714,
+    "w": 171,
+    "mdW": 171,
+    "smW": 163
+  },
+  "hoellensprudel-classic-12x0-75l": {
+    "src": "/products/hoellensprudel-classic-12x0-75l.webp",
+    "md": "/products/hoellensprudel-classic-12x0-75l-md.webp",
+    "sm": "/products/hoellensprudel-classic-12x0-75l-sm.webp",
+    "aspect": 0.2573,
+    "w": 412,
+    "mdW": 257,
+    "smW": 154
+  },
+  "hoellensprudel-classic-20x0-5l": {
+    "src": "/products/hoellensprudel-classic-20x0-5l.webp",
+    "md": "/products/hoellensprudel-classic-20x0-5l-md.webp",
+    "sm": "/products/hoellensprudel-classic-20x0-5l-sm.webp",
+    "aspect": 0.2514,
+    "w": 402,
+    "mdW": 251,
+    "smW": 151
+  },
+  "hoellensprudel-medium-12x0-75l": {
+    "src": "/products/hoellensprudel-medium-12x0-75l.webp",
+    "md": "/products/hoellensprudel-medium-12x0-75l-md.webp",
+    "sm": "/products/hoellensprudel-medium-12x0-75l-sm.webp",
+    "aspect": 0.2573,
+    "w": 412,
+    "mdW": 257,
+    "smW": 154
+  },
+  "hoellensprudel-medium-20x0-5l": {
+    "src": "/products/hoellensprudel-medium-20x0-5l.webp",
+    "md": "/products/hoellensprudel-medium-20x0-5l-md.webp",
+    "sm": "/products/hoellensprudel-medium-20x0-5l-sm.webp",
+    "aspect": 0.2539,
+    "w": 406,
+    "mdW": 254,
+    "smW": 152
+  },
+  "hoellensprudel-naturell-12x0-75l": {
+    "src": "/products/hoellensprudel-naturell-12x0-75l.webp",
+    "md": "/products/hoellensprudel-naturell-12x0-75l-md.webp",
+    "sm": "/products/hoellensprudel-naturell-12x0-75l-sm.webp",
+    "aspect": 0.2573,
+    "w": 412,
+    "mdW": 257,
+    "smW": 154
   },
   "huppendorfer-vollbier-20x0-5l": {
     "src": "/products/huppendorfer-vollbier-20x0-5l.webp",
@@ -395,6 +854,15 @@
     "mdW": 255,
     "smW": 153
   },
+  "jever-fun-24x0-33l": {
+    "src": "/products/jever-fun-24x0-33l.webp",
+    "md": "/products/jever-fun-24x0-33l-md.webp",
+    "sm": "/products/jever-fun-24x0-33l-sm.webp",
+    "aspect": 0.2504,
+    "w": 153,
+    "mdW": 153,
+    "smW": 150
+  },
   "jever-pils": {
     "src": "/products/jever-pils.webp",
     "md": "/products/jever-pils-md.webp",
@@ -404,6 +872,33 @@
     "mdW": 252,
     "smW": 151
   },
+  "jever-pils-24x0-33l": {
+    "src": "/products/jever-pils-24x0-33l.webp",
+    "md": "/products/jever-pils-24x0-33l-md.webp",
+    "sm": "/products/jever-pils-24x0-33l-sm.webp",
+    "aspect": 0.2512,
+    "w": 154,
+    "mdW": 154,
+    "smW": 151
+  },
+  "kapuziner-leichte-weisse-20x0-5l": {
+    "src": "/products/kapuziner-leichte-weisse-20x0-5l.webp",
+    "md": "/products/kapuziner-leichte-weisse-20x0-5l-md.webp",
+    "sm": "/products/kapuziner-leichte-weisse-20x0-5l-sm.webp",
+    "aspect": 0.2618,
+    "w": 144,
+    "mdW": 144,
+    "smW": 144
+  },
+  "kapuziner-weisse-alkoholfrei-20x0-5l": {
+    "src": "/products/kapuziner-weisse-alkoholfrei-20x0-5l.webp",
+    "md": "/products/kapuziner-weisse-alkoholfrei-20x0-5l-md.webp",
+    "sm": "/products/kapuziner-weisse-alkoholfrei-20x0-5l-sm.webp",
+    "aspect": 0.2626,
+    "w": 261,
+    "mdW": 261,
+    "smW": 158
+  },
   "karamalz-20x0-5l": {
     "src": "/products/karamalz-20x0-5l.webp",
     "md": "/products/karamalz-20x0-5l-md.webp",
@@ -412,6 +907,195 @@
     "w": 399,
     "mdW": 249,
     "smW": 150
+  },
+  "koenig-otto-ace-20x0-5l": {
+    "src": "/products/koenig-otto-ace-20x0-5l.webp",
+    "md": "/products/koenig-otto-ace-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-ace-20x0-5l-sm.webp",
+    "aspect": 0.2537,
+    "w": 259,
+    "mdW": 254,
+    "smW": 152
+  },
+  "koenig-otto-apfel-kirsch-20x0-5l": {
+    "src": "/products/koenig-otto-apfel-kirsch-20x0-5l.webp",
+    "md": "/products/koenig-otto-apfel-kirsch-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-apfel-kirsch-20x0-5l-sm.webp",
+    "aspect": 0.2568,
+    "w": 263,
+    "mdW": 257,
+    "smW": 154
+  },
+  "koenig-otto-bio-apfel-birne-20x0-5l": {
+    "src": "/products/koenig-otto-bio-apfel-birne-20x0-5l.webp",
+    "md": "/products/koenig-otto-bio-apfel-birne-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-bio-apfel-birne-20x0-5l-sm.webp",
+    "aspect": 0.303,
+    "w": 485,
+    "mdW": 303,
+    "smW": 182
+  },
+  "koenig-otto-citro-sportler-20x0-5l": {
+    "src": "/products/koenig-otto-citro-sportler-20x0-5l.webp",
+    "md": "/products/koenig-otto-citro-sportler-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-citro-sportler-20x0-5l-sm.webp",
+    "aspect": 0.2532,
+    "w": 259,
+    "mdW": 253,
+    "smW": 152
+  },
+  "koenig-otto-kings-cola-20x0-5l": {
+    "src": "/products/koenig-otto-kings-cola-20x0-5l.webp",
+    "md": "/products/koenig-otto-kings-cola-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-kings-cola-20x0-5l-sm.webp",
+    "aspect": 0.2571,
+    "w": 263,
+    "mdW": 257,
+    "smW": 154
+  },
+  "koenig-otto-kings-mix-20x0-5l": {
+    "src": "/products/koenig-otto-kings-mix-20x0-5l.webp",
+    "md": "/products/koenig-otto-kings-mix-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-kings-mix-20x0-5l-sm.webp",
+    "aspect": 0.2532,
+    "w": 259,
+    "mdW": 253,
+    "smW": 152
+  },
+  "koenig-otto-orange-20x0-5l": {
+    "src": "/products/koenig-otto-orange-20x0-5l.webp",
+    "md": "/products/koenig-otto-orange-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-orange-20x0-5l-sm.webp",
+    "aspect": 0.2539,
+    "w": 260,
+    "mdW": 254,
+    "smW": 152
+  },
+  "koenig-otto-sprudel-andante-12x0-7l": {
+    "src": "/products/koenig-otto-sprudel-andante-12x0-7l.webp",
+    "md": "/products/koenig-otto-sprudel-andante-12x0-7l-md.webp",
+    "sm": "/products/koenig-otto-sprudel-andante-12x0-7l-sm.webp",
+    "aspect": 0.263,
+    "w": 269,
+    "mdW": 263,
+    "smW": 158
+  },
+  "koenig-otto-sprudel-forte-12x0-7l": {
+    "src": "/products/koenig-otto-sprudel-forte-12x0-7l.webp",
+    "md": "/products/koenig-otto-sprudel-forte-12x0-7l-md.webp",
+    "sm": "/products/koenig-otto-sprudel-forte-12x0-7l-sm.webp",
+    "aspect": 0.2661,
+    "w": 426,
+    "mdW": 266,
+    "smW": 160
+  },
+  "koenig-otto-sprudel-piano-12x0-7l": {
+    "src": "/products/koenig-otto-sprudel-piano-12x0-7l.webp",
+    "md": "/products/koenig-otto-sprudel-piano-12x0-7l-md.webp",
+    "sm": "/products/koenig-otto-sprudel-piano-12x0-7l-sm.webp",
+    "aspect": 0.2666,
+    "w": 427,
+    "mdW": 267,
+    "smW": 160
+  },
+  "koenig-otto-vital-cassis-20x0-5l": {
+    "src": "/products/koenig-otto-vital-cassis-20x0-5l.webp",
+    "md": "/products/koenig-otto-vital-cassis-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-vital-cassis-20x0-5l-sm.webp",
+    "aspect": 0.2533,
+    "w": 192,
+    "mdW": 192,
+    "smW": 152
+  },
+  "koenig-otto-zitrone-20x0-5l": {
+    "src": "/products/koenig-otto-zitrone-20x0-5l.webp",
+    "md": "/products/koenig-otto-zitrone-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-zitrone-20x0-5l-sm.webp",
+    "aspect": 0.2559,
+    "w": 262,
+    "mdW": 256,
+    "smW": 154
+  },
+  "kondrauer-medium-12x1l": {
+    "src": "/products/kondrauer-medium-12x1l.webp",
+    "md": "/products/kondrauer-medium-12x1l-md.webp",
+    "sm": "/products/kondrauer-medium-12x1l-sm.webp",
+    "aspect": 0.2707,
+    "w": 160,
+    "mdW": 160,
+    "smW": 160
+  },
+  "kondrauer-medium-20x0-25l": {
+    "src": "/products/kondrauer-medium-20x0-25l.webp",
+    "md": "/products/kondrauer-medium-20x0-25l-md.webp",
+    "sm": "/products/kondrauer-medium-20x0-25l-sm.webp",
+    "aspect": 0.2527,
+    "w": 210,
+    "mdW": 210,
+    "smW": 152
+  },
+  "krug-braeu-festbier-20x0-5l": {
+    "src": "/products/krug-braeu-festbier-20x0-5l.webp",
+    "md": "/products/krug-braeu-festbier-20x0-5l-md.webp",
+    "sm": "/products/krug-braeu-festbier-20x0-5l-sm.webp",
+    "aspect": 0.6725,
+    "w": 649,
+    "mdW": 649,
+    "smW": 404
+  },
+  "krug-braeu-hell-20x0-5l": {
+    "src": "/products/krug-braeu-hell-20x0-5l.webp",
+    "md": "/products/krug-braeu-hell-20x0-5l-md.webp",
+    "sm": "/products/krug-braeu-hell-20x0-5l-sm.webp",
+    "aspect": 0.2968,
+    "w": 160,
+    "mdW": 160,
+    "smW": 160
+  },
+  "krug-braeu-lagerbier-20x0-5l": {
+    "src": "/products/krug-braeu-lagerbier-20x0-5l.webp",
+    "md": "/products/krug-braeu-lagerbier-20x0-5l-md.webp",
+    "sm": "/products/krug-braeu-lagerbier-20x0-5l-sm.webp",
+    "aspect": 0.758,
+    "w": 730,
+    "mdW": 730,
+    "smW": 455
+  },
+  "krug-braeu-pils-20x0-5l": {
+    "src": "/products/krug-braeu-pils-20x0-5l.webp",
+    "md": "/products/krug-braeu-pils-20x0-5l-md.webp",
+    "sm": "/products/krug-braeu-pils-20x0-5l-sm.webp",
+    "aspect": 0.7152,
+    "w": 708,
+    "mdW": 708,
+    "smW": 429
+  },
+  "kulmbacher-alkoholfrei-20x0-5l": {
+    "src": "/products/kulmbacher-alkoholfrei-20x0-5l.webp",
+    "md": "/products/kulmbacher-alkoholfrei-20x0-5l-md.webp",
+    "sm": "/products/kulmbacher-alkoholfrei-20x0-5l-sm.webp",
+    "aspect": 0.2583,
+    "w": 297,
+    "mdW": 258,
+    "smW": 155
+  },
+  "kulmbacher-export-20x0-5l": {
+    "src": "/products/kulmbacher-export-20x0-5l.webp",
+    "md": "/products/kulmbacher-export-20x0-5l-md.webp",
+    "sm": "/products/kulmbacher-export-20x0-5l-sm.webp",
+    "aspect": 0.2635,
+    "w": 151,
+    "mdW": 151,
+    "smW": 151
+  },
+  "kulmbacher-feinmild-20x0-5l": {
+    "src": "/products/kulmbacher-feinmild-20x0-5l.webp",
+    "md": "/products/kulmbacher-feinmild-20x0-5l-md.webp",
+    "sm": "/products/kulmbacher-feinmild-20x0-5l-sm.webp",
+    "aspect": 0.266,
+    "w": 158,
+    "mdW": 158,
+    "smW": 158
   },
   "kulmbacher-festbier-20x0-5l": {
     "src": "/products/kulmbacher-festbier-20x0-5l.webp",
@@ -440,6 +1124,15 @@
     "mdW": 223,
     "smW": 153
   },
+  "lammsbraeu-alkoholfrei-10x0-33l": {
+    "src": "/products/lammsbraeu-alkoholfrei-10x0-33l.webp",
+    "md": "/products/lammsbraeu-alkoholfrei-10x0-33l-md.webp",
+    "sm": "/products/lammsbraeu-alkoholfrei-10x0-33l-sm.webp",
+    "aspect": 0.3032,
+    "w": 191,
+    "mdW": 191,
+    "smW": 182
+  },
   "libella-ace-orange-karotte-20x0-5l": {
     "src": "/products/libella-ace-orange-karotte-20x0-5l.webp",
     "md": "/products/libella-ace-orange-karotte-20x0-5l-md.webp",
@@ -467,6 +1160,15 @@
     "mdW": 248,
     "smW": 149
   },
+  "libella-cola-mix-fit-20x0-5l": {
+    "src": "/products/libella-cola-mix-fit-20x0-5l.webp",
+    "md": "/products/libella-cola-mix-fit-20x0-5l-md.webp",
+    "sm": "/products/libella-cola-mix-fit-20x0-5l-sm.webp",
+    "aspect": 0.2604,
+    "w": 256,
+    "mdW": 256,
+    "smW": 156
+  },
   "libella-eistee-pfirsich-20x0-5l": {
     "src": "/products/libella-eistee-pfirsich-20x0-5l.webp",
     "md": "/products/libella-eistee-pfirsich-20x0-5l-md.webp",
@@ -483,6 +1185,15 @@
     "aspect": 0.2571,
     "w": 216,
     "mdW": 216,
+    "smW": 154
+  },
+  "libella-iso-sport-kirsch-20x0-5l": {
+    "src": "/products/libella-iso-sport-kirsch-20x0-5l.webp",
+    "md": "/products/libella-iso-sport-kirsch-20x0-5l-md.webp",
+    "sm": "/products/libella-iso-sport-kirsch-20x0-5l-sm.webp",
+    "aspect": 0.2565,
+    "w": 298,
+    "mdW": 256,
     "smW": 154
   },
   "libella-orange": {
@@ -503,6 +1214,33 @@
     "mdW": 257,
     "smW": 154
   },
+  "loeschzwerg-cola-weizen-20x0-33l": {
+    "src": "/products/loeschzwerg-cola-weizen-20x0-33l.webp",
+    "md": "/products/loeschzwerg-cola-weizen-20x0-33l-md.webp",
+    "sm": "/products/loeschzwerg-cola-weizen-20x0-33l-sm.webp",
+    "aspect": 0.3842,
+    "w": 438,
+    "mdW": 384,
+    "smW": 231
+  },
+  "maisels-extra-edelhopfen-20x0-5l": {
+    "src": "/products/maisels-extra-edelhopfen-20x0-5l.webp",
+    "md": "/products/maisels-extra-edelhopfen-20x0-5l-md.webp",
+    "sm": "/products/maisels-extra-edelhopfen-20x0-5l-sm.webp",
+    "aspect": 0.5835,
+    "w": 409,
+    "mdW": 409,
+    "smW": 350
+  },
+  "maisels-kristallweizen-20x0-5l": {
+    "src": "/products/maisels-kristallweizen-20x0-5l.webp",
+    "md": "/products/maisels-kristallweizen-20x0-5l-md.webp",
+    "sm": "/products/maisels-kristallweizen-20x0-5l-sm.webp",
+    "aspect": 0.2578,
+    "w": 148,
+    "mdW": 148,
+    "smW": 148
+  },
   "maisels-weisse-alkoholfrei": {
     "src": "/products/maisels-weisse-alkoholfrei.webp",
     "md": "/products/maisels-weisse-alkoholfrei-md.webp",
@@ -511,6 +1249,24 @@
     "w": 416,
     "mdW": 260,
     "smW": 156
+  },
+  "maisels-weisse-alkoholfrei-24x0-33l": {
+    "src": "/products/maisels-weisse-alkoholfrei-24x0-33l.webp",
+    "md": "/products/maisels-weisse-alkoholfrei-24x0-33l-md.webp",
+    "sm": "/products/maisels-weisse-alkoholfrei-24x0-33l-sm.webp",
+    "aspect": 0.2505,
+    "w": 126,
+    "mdW": 126,
+    "smW": 126
+  },
+  "maisels-weisse-light-20x0-5l": {
+    "src": "/products/maisels-weisse-light-20x0-5l.webp",
+    "md": "/products/maisels-weisse-light-20x0-5l-md.webp",
+    "sm": "/products/maisels-weisse-light-20x0-5l-sm.webp",
+    "aspect": 0.2575,
+    "w": 129,
+    "mdW": 129,
+    "smW": 129
   },
   "maisels-weisse-original": {
     "src": "/products/maisels-weisse-original.webp",
@@ -521,6 +1277,15 @@
     "mdW": 254,
     "smW": 152
   },
+  "maisels-weisse-original-24x0-33l": {
+    "src": "/products/maisels-weisse-original-24x0-33l.webp",
+    "md": "/products/maisels-weisse-original-24x0-33l-md.webp",
+    "sm": "/products/maisels-weisse-original-24x0-33l-sm.webp",
+    "aspect": 0.2515,
+    "w": 123,
+    "mdW": 123,
+    "smW": 123
+  },
   "mezzo-mix-12x1l": {
     "src": "/products/mezzo-mix-12x1l.webp",
     "md": "/products/mezzo-mix-12x1l-md.webp",
@@ -529,6 +1294,42 @@
     "w": 257,
     "mdW": 257,
     "smW": 162
+  },
+  "mezzo-mix-24x0-2l": {
+    "src": "/products/mezzo-mix-24x0-2l.webp",
+    "md": "/products/mezzo-mix-24x0-2l-md.webp",
+    "sm": "/products/mezzo-mix-24x0-2l-sm.webp",
+    "aspect": 0.3124,
+    "w": 159,
+    "mdW": 159,
+    "smW": 159
+  },
+  "mezzo-mix-24x0-33l": {
+    "src": "/products/mezzo-mix-24x0-33l.webp",
+    "md": "/products/mezzo-mix-24x0-33l-md.webp",
+    "sm": "/products/mezzo-mix-24x0-33l-sm.webp",
+    "aspect": 0.2496,
+    "w": 157,
+    "mdW": 157,
+    "smW": 150
+  },
+  "moenchshof-bayrisch-hell-20x0-5l": {
+    "src": "/products/moenchshof-bayrisch-hell-20x0-5l.webp",
+    "md": "/products/moenchshof-bayrisch-hell-20x0-5l-md.webp",
+    "sm": "/products/moenchshof-bayrisch-hell-20x0-5l-sm.webp",
+    "aspect": 0.2603,
+    "w": 152,
+    "mdW": 152,
+    "smW": 152
+  },
+  "moenchshof-bockbier-20x0-5l": {
+    "src": "/products/moenchshof-bockbier-20x0-5l.webp",
+    "md": "/products/moenchshof-bockbier-20x0-5l-md.webp",
+    "sm": "/products/moenchshof-bockbier-20x0-5l-sm.webp",
+    "aspect": 0.2668,
+    "w": 262,
+    "mdW": 262,
+    "smW": 160
   },
   "moenchshof-kellerbier": {
     "src": "/products/moenchshof-kellerbier.webp",
@@ -547,6 +1348,15 @@
     "w": 187,
     "mdW": 187,
     "smW": 163
+  },
+  "moenchshof-landbier-20x0-5l": {
+    "src": "/products/moenchshof-landbier-20x0-5l.webp",
+    "md": "/products/moenchshof-landbier-20x0-5l-md.webp",
+    "sm": "/products/moenchshof-landbier-20x0-5l-sm.webp",
+    "aspect": 0.2603,
+    "w": 152,
+    "mdW": 152,
+    "smW": 152
   },
   "moenchshof-maerzen-20x0-5l": {
     "src": "/products/moenchshof-maerzen-20x0-5l.webp",
@@ -584,6 +1394,24 @@
     "mdW": 187,
     "smW": 163
   },
+  "moenchshof-original-20x0-5l": {
+    "src": "/products/moenchshof-original-20x0-5l.webp",
+    "md": "/products/moenchshof-original-20x0-5l-md.webp",
+    "sm": "/products/moenchshof-original-20x0-5l-sm.webp",
+    "aspect": 0.2619,
+    "w": 160,
+    "mdW": 160,
+    "smW": 157
+  },
+  "moenchshof-schwarzbier-20x0-5l": {
+    "src": "/products/moenchshof-schwarzbier-20x0-5l.webp",
+    "md": "/products/moenchshof-schwarzbier-20x0-5l-md.webp",
+    "sm": "/products/moenchshof-schwarzbier-20x0-5l-sm.webp",
+    "aspect": 0.2573,
+    "w": 150,
+    "mdW": 150,
+    "smW": 150
+  },
   "moenchshof-zwickl-20x0-5l": {
     "src": "/products/moenchshof-zwickl-20x0-5l.webp",
     "md": "/products/moenchshof-zwickl-20x0-5l-md.webp",
@@ -602,6 +1430,24 @@
     "mdW": 364,
     "smW": 218
   },
+  "neue-otto-quelle-spritzig-20x0-5l": {
+    "src": "/products/neue-otto-quelle-spritzig-20x0-5l.webp",
+    "md": "/products/neue-otto-quelle-spritzig-20x0-5l-md.webp",
+    "sm": "/products/neue-otto-quelle-spritzig-20x0-5l-sm.webp",
+    "aspect": 0.2527,
+    "w": 255,
+    "mdW": 253,
+    "smW": 152
+  },
+  "neumarkter-lammsbraeu-bio-kristall-medium-6x0-75l": {
+    "src": "/products/neumarkter-lammsbraeu-bio-kristall-medium-6x0-75l.webp",
+    "md": "/products/neumarkter-lammsbraeu-bio-kristall-medium-6x0-75l-md.webp",
+    "sm": "/products/neumarkter-lammsbraeu-bio-kristall-medium-6x0-75l-sm.webp",
+    "aspect": 0.2724,
+    "w": 176,
+    "mdW": 176,
+    "smW": 163
+  },
   "paulaner-spezi": {
     "src": "/products/paulaner-spezi.webp",
     "md": "/products/paulaner-spezi-md.webp",
@@ -611,6 +1457,78 @@
     "mdW": 254,
     "smW": 152
   },
+  "plassenburg-apfel-kirsche-6x1l": {
+    "src": "/products/plassenburg-apfel-kirsche-6x1l.webp",
+    "md": "/products/plassenburg-apfel-kirsche-6x1l-md.webp",
+    "sm": "/products/plassenburg-apfel-kirsche-6x1l-sm.webp",
+    "aspect": 0.2905,
+    "w": 172,
+    "mdW": 172,
+    "smW": 172
+  },
+  "plassenburg-apfelsaft-klar-trueb-6x1l": {
+    "src": "/products/plassenburg-apfelsaft-klar-trueb-6x1l.webp",
+    "md": "/products/plassenburg-apfelsaft-klar-trueb-6x1l-md.webp",
+    "sm": "/products/plassenburg-apfelsaft-klar-trueb-6x1l-sm.webp",
+    "aspect": 0.6189,
+    "w": 367,
+    "mdW": 367,
+    "smW": 367
+  },
+  "plassenburg-banane-6x1l": {
+    "src": "/products/plassenburg-banane-6x1l.webp",
+    "md": "/products/plassenburg-banane-6x1l-md.webp",
+    "sm": "/products/plassenburg-banane-6x1l-sm.webp",
+    "aspect": 0.2862,
+    "w": 170,
+    "mdW": 170,
+    "smW": 170
+  },
+  "plassenburg-johannisbeer-schwarz-6x1l": {
+    "src": "/products/plassenburg-johannisbeer-schwarz-6x1l.webp",
+    "md": "/products/plassenburg-johannisbeer-schwarz-6x1l-md.webp",
+    "sm": "/products/plassenburg-johannisbeer-schwarz-6x1l-sm.webp",
+    "aspect": 0.286,
+    "w": 169,
+    "mdW": 169,
+    "smW": 169
+  },
+  "plassenburg-maracuja-6x1l": {
+    "src": "/products/plassenburg-maracuja-6x1l.webp",
+    "md": "/products/plassenburg-maracuja-6x1l-md.webp",
+    "sm": "/products/plassenburg-maracuja-6x1l-sm.webp",
+    "aspect": 0.2867,
+    "w": 170,
+    "mdW": 170,
+    "smW": 170
+  },
+  "plassenburg-orangensaft-6x1l": {
+    "src": "/products/plassenburg-orangensaft-6x1l.webp",
+    "md": "/products/plassenburg-orangensaft-6x1l-md.webp",
+    "sm": "/products/plassenburg-orangensaft-6x1l-sm.webp",
+    "aspect": 0.2872,
+    "w": 170,
+    "mdW": 170,
+    "smW": 170
+  },
+  "plassenburg-orangensaft-direkt-6x1l": {
+    "src": "/products/plassenburg-orangensaft-direkt-6x1l.webp",
+    "md": "/products/plassenburg-orangensaft-direkt-6x1l-md.webp",
+    "sm": "/products/plassenburg-orangensaft-direkt-6x1l-sm.webp",
+    "aspect": 0.2862,
+    "w": 170,
+    "mdW": 170,
+    "smW": 170
+  },
+  "plassenburg-sauerkirsche-6x1l": {
+    "src": "/products/plassenburg-sauerkirsche-6x1l.webp",
+    "md": "/products/plassenburg-sauerkirsche-6x1l-md.webp",
+    "sm": "/products/plassenburg-sauerkirsche-6x1l-sm.webp",
+    "aspect": 0.2876,
+    "w": 170,
+    "mdW": 170,
+    "smW": 170
+  },
   "plose-naturale": {
     "src": "/products/plose-naturale.webp",
     "md": "/products/plose-naturale-md.webp",
@@ -619,6 +1537,96 @@
     "w": 417,
     "mdW": 261,
     "smW": 157
+  },
+  "pyraser-waldquelle-apfelschorle-trueb-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-apfelschorle-trueb-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-apfelschorle-trueb-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-apfelschorle-trueb-20x0-5l-sm.webp",
+    "aspect": 0.2642,
+    "w": 306,
+    "mdW": 264,
+    "smW": 159
+  },
+  "pyraser-waldquelle-colamix-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-colamix-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-colamix-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-colamix-20x0-5l-sm.webp",
+    "aspect": 0.2608,
+    "w": 302,
+    "mdW": 261,
+    "smW": 156
+  },
+  "pyraser-waldquelle-colamix-zuckerfrei-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-colamix-zuckerfrei-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-colamix-zuckerfrei-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-colamix-zuckerfrei-20x0-5l-sm.webp",
+    "aspect": 0.4103,
+    "w": 656,
+    "mdW": 410,
+    "smW": 246
+  },
+  "pyraser-waldquelle-sanft-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-sanft-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-sanft-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-sanft-20x0-5l-sm.webp",
+    "aspect": 0.2634,
+    "w": 305,
+    "mdW": 263,
+    "smW": 158
+  },
+  "pyraser-waldquelle-spritzig-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-spritzig-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-spritzig-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-spritzig-20x0-5l-sm.webp",
+    "aspect": 0.2642,
+    "w": 306,
+    "mdW": 264,
+    "smW": 159
+  },
+  "pyraser-waldquelle-zitronenlimonade-20x0-5l": {
+    "src": "/products/pyraser-waldquelle-zitronenlimonade-20x0-5l.webp",
+    "md": "/products/pyraser-waldquelle-zitronenlimonade-20x0-5l-md.webp",
+    "sm": "/products/pyraser-waldquelle-zitronenlimonade-20x0-5l-sm.webp",
+    "aspect": 0.2668,
+    "w": 309,
+    "mdW": 267,
+    "smW": 160
+  },
+  "residenz-quelle-medium-12x0-75l": {
+    "src": "/products/residenz-quelle-medium-12x0-75l.webp",
+    "md": "/products/residenz-quelle-medium-12x0-75l-md.webp",
+    "sm": "/products/residenz-quelle-medium-12x0-75l-sm.webp",
+    "aspect": 0.2578,
+    "w": 132,
+    "mdW": 132,
+    "smW": 132
+  },
+  "residenz-quelle-medium-12x1l": {
+    "src": "/products/residenz-quelle-medium-12x1l.webp",
+    "md": "/products/residenz-quelle-medium-12x1l-md.webp",
+    "sm": "/products/residenz-quelle-medium-12x1l-sm.webp",
+    "aspect": 0.267,
+    "w": 149,
+    "mdW": 149,
+    "smW": 149
+  },
+  "residenz-quelle-sprudelnd-12x0-75l": {
+    "src": "/products/residenz-quelle-sprudelnd-12x0-75l.webp",
+    "md": "/products/residenz-quelle-sprudelnd-12x0-75l-md.webp",
+    "sm": "/products/residenz-quelle-sprudelnd-12x0-75l-sm.webp",
+    "aspect": 0.263,
+    "w": 263,
+    "mdW": 263,
+    "smW": 158
+  },
+  "residenz-quelle-sprudelnd-12x1l": {
+    "src": "/products/residenz-quelle-sprudelnd-12x1l.webp",
+    "md": "/products/residenz-quelle-sprudelnd-12x1l-md.webp",
+    "sm": "/products/residenz-quelle-sprudelnd-12x1l-sm.webp",
+    "aspect": 0.265,
+    "w": 265,
+    "mdW": 265,
+    "smW": 159
   },
   "rhoen-apple-plus-12x0-75l": {
     "src": "/products/rhoen-apple-plus-12x0-75l.webp",
@@ -656,6 +1664,87 @@
     "mdW": 259,
     "smW": 155
   },
+  "schaedelsprengger-hell-20x0-5l": {
+    "src": "/products/schaedelsprengger-hell-20x0-5l.webp",
+    "md": "/products/schaedelsprengger-hell-20x0-5l-md.webp",
+    "sm": "/products/schaedelsprengger-hell-20x0-5l-sm.webp",
+    "aspect": 0.3043,
+    "w": 161,
+    "mdW": 161,
+    "smW": 161
+  },
+  "scherdel-premium-pilsner-20x0-5l": {
+    "src": "/products/scherdel-premium-pilsner-20x0-5l.webp",
+    "md": "/products/scherdel-premium-pilsner-20x0-5l-md.webp",
+    "sm": "/products/scherdel-premium-pilsner-20x0-5l-sm.webp",
+    "aspect": 0.2552,
+    "w": 294,
+    "mdW": 255,
+    "smW": 153
+  },
+  "schmitt-abendrot-cuvee-0-75l": {
+    "src": "/products/schmitt-abendrot-cuvee-0-75l.webp",
+    "md": "/products/schmitt-abendrot-cuvee-0-75l-md.webp",
+    "sm": "/products/schmitt-abendrot-cuvee-0-75l-sm.webp",
+    "aspect": 0.2439,
+    "w": 390,
+    "mdW": 244,
+    "smW": 146
+  },
+  "schmitt-bacchus-0-75l": {
+    "src": "/products/schmitt-bacchus-0-75l.webp",
+    "md": "/products/schmitt-bacchus-0-75l-md.webp",
+    "sm": "/products/schmitt-bacchus-0-75l-sm.webp",
+    "aspect": 0.2455,
+    "w": 258,
+    "mdW": 245,
+    "smW": 147
+  },
+  "schmitt-cabernet-dorsa-trocken-0-75l": {
+    "src": "/products/schmitt-cabernet-dorsa-trocken-0-75l.webp",
+    "md": "/products/schmitt-cabernet-dorsa-trocken-0-75l-md.webp",
+    "sm": "/products/schmitt-cabernet-dorsa-trocken-0-75l-sm.webp",
+    "aspect": 0.2426,
+    "w": 254,
+    "mdW": 243,
+    "smW": 146
+  },
+  "schmitt-fruchtiger-weincocktail-0-75l": {
+    "src": "/products/schmitt-fruchtiger-weincocktail-0-75l.webp",
+    "md": "/products/schmitt-fruchtiger-weincocktail-0-75l-md.webp",
+    "sm": "/products/schmitt-fruchtiger-weincocktail-0-75l-sm.webp",
+    "aspect": 0.2794,
+    "w": 292,
+    "mdW": 279,
+    "smW": 168
+  },
+  "schmitt-himbeer-40-vol-0-5l": {
+    "src": "/products/schmitt-himbeer-40-vol-0-5l.webp",
+    "md": "/products/schmitt-himbeer-40-vol-0-5l-md.webp",
+    "sm": "/products/schmitt-himbeer-40-vol-0-5l-sm.webp",
+    "aspect": 0.1736,
+    "w": 184,
+    "mdW": 174,
+    "smW": 104
+  },
+  "schmitt-mueller-thurgau-trocken-0-75l": {
+    "src": "/products/schmitt-mueller-thurgau-trocken-0-75l.webp",
+    "md": "/products/schmitt-mueller-thurgau-trocken-0-75l-md.webp",
+    "sm": "/products/schmitt-mueller-thurgau-trocken-0-75l-sm.webp",
+    "aspect": 0.2454,
+    "w": 256,
+    "mdW": 245,
+    "smW": 147
+  },
+  "schmitt-obstler-40-vol-0-5l": {
+    "src": "/products/schmitt-obstler-40-vol-0-5l.webp",
+    "md": "/products/schmitt-obstler-40-vol-0-5l-md.webp",
+    "sm": "/products/schmitt-obstler-40-vol-0-5l-sm.webp",
+    "aspect": 0.1736,
+    "w": 184,
+    "mdW": 174,
+    "smW": 104
+  },
   "schmitt-pinot-grigio-0-75l": {
     "src": "/products/schmitt-pinot-grigio-0-75l.webp",
     "md": "/products/schmitt-pinot-grigio-0-75l-md.webp",
@@ -664,6 +1753,105 @@
     "w": 193,
     "mdW": 193,
     "smW": 145
+  },
+  "schmitt-rieslaner-spaetlese-lieblich-0-75l": {
+    "src": "/products/schmitt-rieslaner-spaetlese-lieblich-0-75l.webp",
+    "md": "/products/schmitt-rieslaner-spaetlese-lieblich-0-75l-md.webp",
+    "sm": "/products/schmitt-rieslaner-spaetlese-lieblich-0-75l-sm.webp",
+    "aspect": 0.651,
+    "w": 332,
+    "mdW": 332,
+    "smW": 332
+  },
+  "schmitt-rotling-rose-0-75l": {
+    "src": "/products/schmitt-rotling-rose-0-75l.webp",
+    "md": "/products/schmitt-rotling-rose-0-75l-md.webp",
+    "sm": "/products/schmitt-rotling-rose-0-75l-sm.webp",
+    "aspect": 0.239,
+    "w": 382,
+    "mdW": 239,
+    "smW": 143
+  },
+  "schmitt-sangria-fiesta-franconia-0-75l": {
+    "src": "/products/schmitt-sangria-fiesta-franconia-0-75l.webp",
+    "md": "/products/schmitt-sangria-fiesta-franconia-0-75l-md.webp",
+    "sm": "/products/schmitt-sangria-fiesta-franconia-0-75l-sm.webp",
+    "aspect": 0.2332,
+    "w": 128,
+    "mdW": 128,
+    "smW": 128
+  },
+  "schmitt-sauvignon-blanc-0-75l": {
+    "src": "/products/schmitt-sauvignon-blanc-0-75l.webp",
+    "md": "/products/schmitt-sauvignon-blanc-0-75l-md.webp",
+    "sm": "/products/schmitt-sauvignon-blanc-0-75l-sm.webp",
+    "aspect": 0.2438,
+    "w": 254,
+    "mdW": 244,
+    "smW": 146
+  },
+  "schmitt-secco-weiss-0-75l": {
+    "src": "/products/schmitt-secco-weiss-0-75l.webp",
+    "md": "/products/schmitt-secco-weiss-0-75l-md.webp",
+    "sm": "/products/schmitt-secco-weiss-0-75l-sm.webp",
+    "aspect": 0.2799,
+    "w": 295,
+    "mdW": 280,
+    "smW": 168
+  },
+  "schmitt-silvaner-kabinett-trocken-0-75l": {
+    "src": "/products/schmitt-silvaner-kabinett-trocken-0-75l.webp",
+    "md": "/products/schmitt-silvaner-kabinett-trocken-0-75l-md.webp",
+    "sm": "/products/schmitt-silvaner-kabinett-trocken-0-75l-sm.webp",
+    "aspect": 0.6515,
+    "w": 1042,
+    "mdW": 652,
+    "smW": 391
+  },
+  "schmitt-silvaner-trocken-0-75l": {
+    "src": "/products/schmitt-silvaner-trocken-0-75l.webp",
+    "md": "/products/schmitt-silvaner-trocken-0-75l-md.webp",
+    "sm": "/products/schmitt-silvaner-trocken-0-75l-sm.webp",
+    "aspect": 0.2488,
+    "w": 260,
+    "mdW": 249,
+    "smW": 149
+  },
+  "schmitt-williams-birne-40-vol-0-5l": {
+    "src": "/products/schmitt-williams-birne-40-vol-0-5l.webp",
+    "md": "/products/schmitt-williams-birne-40-vol-0-5l-md.webp",
+    "sm": "/products/schmitt-williams-birne-40-vol-0-5l-sm.webp",
+    "aspect": 0.1736,
+    "w": 184,
+    "mdW": 174,
+    "smW": 104
+  },
+  "schmitt-winzerschoppen-mueller-thurgau-silvaner-1l": {
+    "src": "/products/schmitt-winzerschoppen-mueller-thurgau-silvaner-1l.webp",
+    "md": "/products/schmitt-winzerschoppen-mueller-thurgau-silvaner-1l-md.webp",
+    "sm": "/products/schmitt-winzerschoppen-mueller-thurgau-silvaner-1l-sm.webp",
+    "aspect": 0.2736,
+    "w": 290,
+    "mdW": 274,
+    "smW": 164
+  },
+  "schmitt-winzerschoppen-rotwein-trocken-1l": {
+    "src": "/products/schmitt-winzerschoppen-rotwein-trocken-1l.webp",
+    "md": "/products/schmitt-winzerschoppen-rotwein-trocken-1l-md.webp",
+    "sm": "/products/schmitt-winzerschoppen-rotwein-trocken-1l-sm.webp",
+    "aspect": 0.2774,
+    "w": 294,
+    "mdW": 277,
+    "smW": 166
+  },
+  "schmitt-zwetschgenwasser-42-vol-0-5l": {
+    "src": "/products/schmitt-zwetschgenwasser-42-vol-0-5l.webp",
+    "md": "/products/schmitt-zwetschgenwasser-42-vol-0-5l-md.webp",
+    "sm": "/products/schmitt-zwetschgenwasser-42-vol-0-5l-sm.webp",
+    "aspect": 0.1736,
+    "w": 184,
+    "mdW": 174,
+    "smW": 104
   },
   "spezi-original": {
     "src": "/products/spezi-original.webp",
@@ -683,6 +1871,60 @@
     "mdW": 199,
     "smW": 158
   },
+  "sprite-12x1l": {
+    "src": "/products/sprite-12x1l.webp",
+    "md": "/products/sprite-12x1l-md.webp",
+    "sm": "/products/sprite-12x1l-sm.webp",
+    "aspect": 0.2714,
+    "w": 171,
+    "mdW": 171,
+    "smW": 163
+  },
+  "sprite-24x0-2l": {
+    "src": "/products/sprite-24x0-2l.webp",
+    "md": "/products/sprite-24x0-2l-md.webp",
+    "sm": "/products/sprite-24x0-2l-sm.webp",
+    "aspect": 0.2949,
+    "w": 151,
+    "mdW": 151,
+    "smW": 151
+  },
+  "sprite-24x0-33l": {
+    "src": "/products/sprite-24x0-33l.webp",
+    "md": "/products/sprite-24x0-33l-md.webp",
+    "sm": "/products/sprite-24x0-33l-sm.webp",
+    "aspect": 0.2492,
+    "w": 157,
+    "mdW": 157,
+    "smW": 150
+  },
+  "st-leonhard-sonnenquelle-6x1l": {
+    "src": "/products/st-leonhard-sonnenquelle-6x1l.webp",
+    "md": "/products/st-leonhard-sonnenquelle-6x1l-md.webp",
+    "sm": "/products/st-leonhard-sonnenquelle-6x1l-sm.webp",
+    "aspect": 0.2612,
+    "w": 157,
+    "mdW": 157,
+    "smW": 157
+  },
+  "st-leonhardsquelle-medium-6x1l": {
+    "src": "/products/st-leonhardsquelle-medium-6x1l.webp",
+    "md": "/products/st-leonhardsquelle-medium-6x1l-md.webp",
+    "sm": "/products/st-leonhardsquelle-medium-6x1l-sm.webp",
+    "aspect": 0.2589,
+    "w": 263,
+    "mdW": 259,
+    "smW": 155
+  },
+  "st-leonhardsquelle-still-6x1l": {
+    "src": "/products/st-leonhardsquelle-still-6x1l.webp",
+    "md": "/products/st-leonhardsquelle-still-6x1l-md.webp",
+    "sm": "/products/st-leonhardsquelle-still-6x1l-sm.webp",
+    "aspect": 0.2589,
+    "w": 263,
+    "mdW": 259,
+    "smW": 155
+  },
   "veldensteiner-landbier-20x0-5l": {
     "src": "/products/veldensteiner-landbier-20x0-5l.webp",
     "md": "/products/veldensteiner-landbier-20x0-5l-md.webp",
@@ -701,6 +1943,24 @@
     "mdW": 260,
     "smW": 156
   },
+  "veldensteiner-weissbier-hell-20x0-5l": {
+    "src": "/products/veldensteiner-weissbier-hell-20x0-5l.webp",
+    "md": "/products/veldensteiner-weissbier-hell-20x0-5l-md.webp",
+    "sm": "/products/veldensteiner-weissbier-hell-20x0-5l-sm.webp",
+    "aspect": 0.514,
+    "w": 405,
+    "mdW": 405,
+    "smW": 308
+  },
+  "vita-malz-20x0-5l": {
+    "src": "/products/vita-malz-20x0-5l.webp",
+    "md": "/products/vita-malz-20x0-5l-md.webp",
+    "sm": "/products/vita-malz-20x0-5l-sm.webp",
+    "aspect": 0.2542,
+    "w": 407,
+    "mdW": 254,
+    "smW": 153
+  },
   "volvic-naturelle": {
     "src": "/products/volvic-naturelle.webp",
     "md": "/products/volvic-naturelle-md.webp",
@@ -714,6 +1974,33 @@
     "src": "/products/volvic-tee-pfirsich-6x1-5l.webp",
     "md": "/products/volvic-tee-pfirsich-6x1-5l-md.webp",
     "sm": "/products/volvic-tee-pfirsich-6x1-5l-sm.webp",
+    "aspect": 0.2655,
+    "w": 425,
+    "mdW": 265,
+    "smW": 159
+  },
+  "volvic-tee-zitrone-6x1-5l": {
+    "src": "/products/volvic-tee-zitrone-6x1-5l.webp",
+    "md": "/products/volvic-tee-zitrone-6x1-5l-md.webp",
+    "sm": "/products/volvic-tee-zitrone-6x1-5l-sm.webp",
+    "aspect": 0.2643,
+    "w": 166,
+    "mdW": 166,
+    "smW": 159
+  },
+  "volvic-touch-kirsche-6x1-5l": {
+    "src": "/products/volvic-touch-kirsche-6x1-5l.webp",
+    "md": "/products/volvic-touch-kirsche-6x1-5l-md.webp",
+    "sm": "/products/volvic-touch-kirsche-6x1-5l-sm.webp",
+    "aspect": 0.2746,
+    "w": 173,
+    "mdW": 173,
+    "smW": 165
+  },
+  "volvic-touch-rote-fruechte-6x1-5l": {
+    "src": "/products/volvic-touch-rote-fruechte-6x1-5l.webp",
+    "md": "/products/volvic-touch-rote-fruechte-6x1-5l-md.webp",
+    "sm": "/products/volvic-touch-rote-fruechte-6x1-5l-sm.webp",
     "aspect": 0.2655,
     "w": 425,
     "mdW": 265,

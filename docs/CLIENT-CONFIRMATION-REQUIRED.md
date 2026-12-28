@@ -75,6 +75,8 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Q26 | Alasia: which bottler supplies you, Bad Liebenwerda ("Ambassador Quelle") or RhönSprudel? The two labels differ and neither says "Perle". A look at the crate (GTIN) settles it | N |
 | Q27 | Höllensprudel: their public image download is for editorial use only. Please ask your contact there for written permission for the web shop photos (5 articles) | N |
 | Q28 | König Otto / Neue Otto Quelle and Plassenburg: the available images are too small (132 × 350 px) or contain decorative illustrations. Please request clean packshots (≥ 1000 px tall) from your contacts: 17 + 9 articles | N |
+| Q30 | Image import 2026-12-28: please confirm in writing (e-mail is enough) that the owners approve the use of the 143 product photos from the research package, including retailer photos, and that background removal/cropping is allowed. Höllensprudel's own terms say editorial use only: a short OK from Höllensprudel is advisable | L |
+| Q31 | Open for 21 articles before a photo can be chosen: Aktien Landbier = Landbier Dunkel?; Frankenbrunnen Gold/Silber 0.5 l = glass or PET?; Frankenbrunnen Silber 0.5 l PET now labelled "Zitrone Limonade"?; fritz-kola "Ohne Zucker" = Classic Light or Super Zero?; König Otto Apfelschorle = Apfel-Spritz or Apfel-Vital?; NOQ "Still" or "Extra Still"?; Bad Brambacher 0.7 l glass and Gourmet 0.25 l: current single-bottle photos; Schmitt Bocksbeutel/Henkelbocksbeutel wines and "Harfensekt" (now Blauer Silvaner Sekt?); Residenz Quelle Naturell 0.75 l glass photo. Full list: `docs/image-gaps.csv` | N |
 
 ## E. Catalogue (unchanged from earlier rounds)
 
