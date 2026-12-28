@@ -41,7 +41,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
           <div className="lg:sticky lg:top-[96px]">
             <ProductGallery product={toSummary(product)} />
             <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
-              {product.image ? "Abbildung: Einzelflasche, Etikett und Ausstattung können abweichen. Verkauf im angegebenen Gebinde." : "Für diesen Artikel liegt noch kein Produktfoto vor."}
+              {product.image ? "Abbildung beispielhaft (Flasche, ggf. mit Glas der Marke), Etikett und Ausstattung können abweichen. Verkauf im angegebenen Gebinde." : "Für diesen Artikel liegt noch kein Produktfoto vor."}
             </p>
           </div>
         </div>

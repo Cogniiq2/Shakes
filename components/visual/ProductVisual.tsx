@@ -55,7 +55,8 @@ export function ProductVisual({ product, variant = "card", className, priority }
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[17%] bg-gradient-to-b from-black/[0.035] to-black/[0.07]" />
       <div aria-hidden className="absolute inset-x-0 bottom-[17%] -z-10 h-px bg-gradient-to-r from-transparent via-black/[0.06] to-transparent" />
-      <div className="relative mb-[12%]" style={{ height: `${Math.round(stage * scale * 100)}%` }}>
+      {/* Detailansicht: nie größer als die native Bildhöhe darstellen (kleinere Originale bleiben scharf) */}
+      <div className="relative mb-[12%]" style={{ height: `${Math.round(stage * scale * 100)}%`, maxHeight: variant === "detail" ? `${Math.round(product.image.w / product.image.aspect)}px` : undefined }}>
         <ProductPhoto product={product} size={variant === "detail" ? "lg" : "sm"} priority={priority} />
       </div>
     </div>

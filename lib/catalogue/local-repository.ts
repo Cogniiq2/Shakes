@@ -17,7 +17,8 @@ function bottleHeight(r: VariantRecord): number {
 }
 
 function attach(r: VariantRecord): Variant {
-  const asset = (imageMap as Record<string, string>)[r.articleNumber];
+  // Stabile Artikel-ID vor Artikelnummer: 4912 steht in der Preisliste für zwei verschiedene Produkte
+  const asset = (imageMap as Record<string, string>)[r.id] ?? (imageMap as Record<string, string>)[r.articleNumber];
   const img = asset ? (imageManifest as Manifest)[asset] : undefined;
   return { ...r, image: asset && img ? { asset, ...img } : null, heightCm: bottleHeight(r) };
 }
