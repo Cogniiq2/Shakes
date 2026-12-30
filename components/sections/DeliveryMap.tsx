@@ -36,7 +36,7 @@ export function DeliveryMap({ highlight, className, dark }: { highlight?: string
       viewBox={`0 0 ${W} ${H}`}
       className={cn("h-auto w-full", className)}
       role="img"
-      aria-label="Karte des Liefergebiets: Bayreuth in der Mitte, ab zwei Kästen ohne Liefergebühr. Darum ein Kreis von etwa 15 Kilometern mit den Umlandgemeinden, dort Liefergebühr je nach Entfernung. Orte am Kreisrand werden einzeln geprüft. Firmensitz in Bindlach."
+      aria-label="Karte des Liefergebiets: Bayreuth in der Mitte, Liefergebühr 2,50 €. Darum die Umlandgemeinden bis etwa 10 Kilometer, Liefergebühr 5 €. Orte weiter draußen auf Anfrage. Firmensitz in Bindlach."
     >
       <defs>
         <pattern id="map-grid" width={km5} height={km5} patternUnits="userSpaceOnUse">
@@ -102,9 +102,9 @@ export function DeliveryMap({ highlight, className, dark }: { highlight?: string
 export function MapLegend({ className, dark }: { className?: string; dark?: boolean }) {
   return (
     <ul className={cn("flex flex-wrap gap-x-5 gap-y-2 text-[0.76rem] font-semibold", dark ? "text-ivory/85" : "text-ink/85", className)}>
-      <li className="inline-flex items-center gap-2"><span aria-hidden className="size-3 rounded-full bg-amber/60" /> Bayreuth: frei ab 2 Kästen</li>
-      <li className="inline-flex items-center gap-2"><span aria-hidden className={cn("size-2.5 rounded-full", dark ? "bg-ivory" : "bg-bottle")} /> Umland: Gebühr je nach Entfernung</li>
-      <li className="inline-flex items-center gap-2"><span aria-hidden className={cn("size-2.5 rounded-full border-[1.5px]", dark ? "border-ivory" : "border-bottle bg-paper")} /> Randlage: auf Anfrage</li>
+      <li className="inline-flex items-center gap-2"><span aria-hidden className="size-3 rounded-full bg-amber/60" /> Bayreuth: 2,50 €</li>
+      <li className="inline-flex items-center gap-2"><span aria-hidden className={cn("size-2.5 rounded-full", dark ? "bg-ivory" : "bg-bottle")} /> bis 10 km: 5 €</li>
+      <li className="inline-flex items-center gap-2"><span aria-hidden className={cn("size-2.5 rounded-full border-[1.5px]", dark ? "border-ivory" : "border-bottle bg-paper")} /> weiter: auf Anfrage</li>
       <li className="inline-flex items-center gap-2"><span aria-hidden className="size-2 rotate-45 bg-amber" /> Firmensitz Bindlach</li>
     </ul>
   );

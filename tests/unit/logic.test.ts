@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { catalogue, toSummary } from "@/lib/catalogue";
 import { normalize, searchVariants } from "@/lib/catalogue/search";
 import { applyFilters, defaultFilters, filtersFromParams, indexItems, paramsFromFilters, sortItems } from "@/components/shop/filters";
 import { checkPostcode, mailto, site } from "@/lib/site";
-import { centre, cityPlace, deliveryTerms, distanceKm, edgePlaces, feeRangeLabel, leadTimeText, places, surroundingPlaces } from "@/lib/delivery";
+import { centre, cityFeeLabel, cityPlace, deliveryTerms, deliverySummary, distanceKm, edgePlaces, emptiesFeeLabel, feeLine, leadTimeText, nearFeeLabel, places, surroundingPlaces } from "@/lib/delivery";
 import { company } from "@/lib/business";
 import { categories } from "@/data/categories";
 
@@ -32,7 +33,7 @@ describe("Suche", () => {
 });
 
 describe("Filter", () => {
-  it("Standardfilter zeigt alles", () => expect(applyFilters(indexed, defaultFilters)).toHaveLength(274));
+  it("Standardfilter zeigt alles", () => expect(applyFilters(indexed, defaultFilters)).toHaveLength(276));
   it("Kategorie, Material und Pfandart kombinieren", () => {
     const r = applyFilters(indexed, { ...defaultFilters, category: "wasser", material: ["pet"], returnType: ["einweg"] });
     expect(r.length).toBeGreaterThan(0);
@@ -80,9 +81,9 @@ describe("Liefergebiet", () => {
     const r = checkPostcode("80331");
     expect(r.status === "unconfirmed" && r.places).toEqual([]);
   });
-  it("Umland liegt sicher innerhalb, Rand außerhalb der Sicherheitsgrenze", () => {
-    for (const p of surroundingPlaces()) expect(distanceKm(centre, p)).toBeLessThanOrEqual(12);
-    for (const p of edgePlaces()) expect(distanceKm(centre, p)).toBeGreaterThan(12);
+  it("Umkreis bis 10 km (Gebühr laut Preisliste) und weiter entfernte Orte sind sauber getrennt", () => {
+    for (const p of surroundingPlaces()) expect(distanceKm(centre, p)).toBeLessThanOrEqual(10);
+    for (const p of edgePlaces()) expect(distanceKm(centre, p)).toBeGreaterThan(10);
   });
   it("Koordinaten liegen im Raum Bayreuth, PLZ sind fünfstellig", () => {
     for (const a of [cityPlace, ...places]) {
@@ -93,21 +94,34 @@ describe("Liefergebiet", () => {
   });
 });
 
-describe("Lieferkonditionen (vom Kunden bestätigt)", () => {
-  it("entsprechen den bestätigten Werten", () => {
-    expect(deliveryTerms.minCrates).toBe(2);
-    expect(deliveryTerms.city.feeCents).toBe(0);
-    expect(deliveryTerms.surrounding.feeMinCents).toBe(500);
-    expect(deliveryTerms.surrounding.feeMaxCents).toBe(1500);
+describe("Lieferkonditionen (Preisliste 01/2027)", () => {
+  it("entsprechen exakt der Preisliste", () => {
+    // „Alle Preise inkl. MWST., 2,50€ Liefergebühr innerhalb Bayeuth, bis 10km 5€“
+    expect(deliveryTerms.city.feeCents).toBe(250);
+    expect(deliveryTerms.feeTable).toEqual([{ upToKm: 10, feeCents: 500 }]);
+    // „Preise gelten bei Lieferung ab drei Kästen.“
+    expect(deliveryTerms.minCrates).toBe(3);
+    // „Bei Leergutabholung ohne Lieferung neuer Ware müssen wir eine Gebühr von 5€ erheben“
+    expect(deliveryTerms.emptiesPickupOnlyFeeCents).toBe(500);
+    // „Lieferzeit 1-2 Werktage“
+    expect(deliveryTerms.leadTime).toEqual({ min: 1, max: 2, unit: "workdays" });
+    expect([cityFeeLabel, nearFeeLabel, emptiesFeeLabel].map((s) => s.replace(/\s/gu, " "))).toEqual(["2,50 €", "5 €", "5 €"]);
+    expect(feeLine.replace(/\s/gu, " ")).toBe("Bayreuth 2,50 € · bis 10 km 5 € · darüber auf Anfrage");
+  });
+  it("übernimmt die übrigen bestätigten Werte unverändert und erfindet keine Gebühr über 10 km", () => {
     expect(deliveryTerms.window).toEqual({ from: "7:30", to: "16:00" });
     expect(deliveryTerms.radius.km).toBe(15);
     expect(deliveryTerms.payment.card).toBe("planned");
-    expect(feeRangeLabel.replace(/\s/gu, " ")).toBe("5–15 €");
+    expect(deliveryTerms.beyondTable).toBe("auf Anfrage");
+    expect(leadTimeText()).toBe("innerhalb von 1–2 Werktagen");
+    expect(deliverySummary()).not.toMatch(/ohne Liefergebühr|kostenlos|frei Haus/);
   });
-  it("erfindet keine Gebührenzonen und keine Werktage", () => {
-    expect(deliveryTerms.feeTable).toBeNull();
-    expect(deliveryTerms.leadTime.unit).toBe("unspecified");
-    expect(leadTimeText()).not.toMatch(/Werktag/);
+  it("keine Seite verspricht mehr eine kostenlose Lieferung oder die alte Staffel", () => {
+    const files = execSync("git ls-files app components lib", { encoding: "utf8" }).split("\n").filter((f) => /\.(tsx?|mdx?)$/.test(f));
+    for (const f of files) {
+      const src = readFileSync(f, "utf8");
+      expect(src, f).not.toMatch(/ohne Liefergebühr|5[–-]15 ?€|5 bis 15 Euro|ab zwei Kästen|ab 2 Kästen/);
+    }
   });
 });
 

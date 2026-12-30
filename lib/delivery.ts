@@ -1,28 +1,37 @@
 /**
- * Liefergebiet und Lieferkonditionen – vom Kunden bestätigt (Dezember 2026).
+ * Liefergebiet und Lieferkonditionen.
  *
- * Bestätigt: Mindestmenge 2 Kästen · in Bayreuth keine Liefergebühr · außerhalb 5–15 € je nach Entfernung ·
- * Lieferung Mo–Fr, 7:30–16:00 Uhr · „maximal zwei Tage“ · Umkreis „ca. 15 km“ · Tragen bis zum Wunschort ·
- * Leergut aus dem Sortiment wird mitgenommen · Selbstabholung nach Absprache · Barzahlung und Rechnung/Lieferschein.
+ * Preisliste 01/2027 (gültig ab 01.01.2027, vom Kunden übergeben) – maßgeblich für Gebühren und Mindestmenge:
+ *   „2,50 € Liefergebühr innerhalb Bayreuth, bis 10 km 5 €“ · „Preise gelten bei Lieferung ab drei Kästen“ ·
+ *   „Bei Leergutabholung ohne Lieferung neuer Ware … Gebühr von 5 €“ · „Lieferzeit 1–2 Werktage“ ·
+ *   Liefergebiet Mo–Fr: Bayreuth, Bindlach, Heinersreuth; alle 4 Wochen mittwochs: Creußen.
  *
- * Offen (nicht als Tatsache darstellen): ob „zwei Tage“ Werk- oder Kalendertage sind; ob 15 km Luftlinie oder
- * Fahrstrecke meint und von wo gemessen wird; die genaue Staffel der Liefergebühr; welche Orte genau dazugehören.
+ * Vom Kunden bestätigt (Dezember 2026), von der Preisliste nicht berührt: Lieferung Mo–Fr 7:30–16:00 Uhr ·
+ * Umkreis „ca. 15 km“ · Tragen bis zum Wunschort · Leergut aus dem Sortiment wird mitgenommen ·
+ * Selbstabholung nach Absprache · Barzahlung und Rechnung/Lieferschein.
+ *
+ * Offen (nicht als Tatsache darstellen): Gebühr über 10 km (Preisliste nennt keine) – daher „auf Anfrage“;
+ * ob 10 km Luftlinie oder Fahrstrecke meint und von wo gemessen wird; welche Orte genau dazugehören.
  */
 import { formatCents } from "./catalogue/format";
 
 export type LeadTimeUnit = "unspecified" | "workdays" | "days";
 
 export const deliveryTerms = {
-  minCrates: 2,
-  city: { name: "Bayreuth", feeCents: 0 },
-  surrounding: { feeMinCents: 500, feeMaxCents: 1500, basis: "je nach Entfernung" },
-  /** Feste Staffel nach Entfernung: noch nicht bekannt. Nicht erfinden. */
-  feeTable: null as null | Array<{ upToKm: number; feeCents: number }>,
-  leadTime: { max: 2, unit: "unspecified" as LeadTimeUnit },
+  /** „Preise gelten bei Lieferung ab drei Kästen“ (Preisliste 01/2027) */
+  minCrates: 3,
+  city: { name: "Bayreuth", feeCents: 250 },
+  /** Staffel laut Preisliste 01/2027 – darüber hinaus keine Angabe, daher „auf Anfrage“ */
+  feeTable: [{ upToKm: 10, feeCents: 500 }] as Array<{ upToKm: number; feeCents: number }>,
+  beyondTable: "auf Anfrage",
+  emptiesPickupOnlyFeeCents: 500,
+  leadTime: { min: 1, max: 2, unit: "workdays" as LeadTimeUnit },
   days: "Montag bis Freitag",
   daysShort: "Mo–Fr",
   window: { from: "7:30", to: "16:00" },
   radius: { km: 15, approximate: true, basis: "unspecified" as "unspecified" | "straight-line" | "driving", centre: "Bayreuth" },
+  /** Laut Preisliste: alle vier Wochen mittwochs */
+  periodic: [{ place: "Creußen", rhythm: "alle vier Wochen mittwochs" }],
   carryToLocation: true,
   emptiesPickup: true,
   selfCollection: "nach Absprache",
@@ -30,25 +39,36 @@ export const deliveryTerms = {
 } as const;
 
 const t = deliveryTerms;
-/** „5–15 €“ */
-export const feeRangeLabel = `${t.surrounding.feeMinCents / 100}–${formatCents(t.surrounding.feeMaxCents).replace(",00", "")}`;
+const euro = (c: number) => formatCents(c).replace(",00", "");
+/** „2,50 €“ */
+export const cityFeeLabel = euro(t.city.feeCents);
+/** „5 €“ */
+export const nearFeeLabel = euro(t.feeTable[0].feeCents);
+/** „10 km“ */
+export const nearKmLabel = `${t.feeTable[0].upToKm} km`;
+/** „5 €“ Leergutabholung ohne neue Lieferung */
+export const emptiesFeeLabel = euro(t.emptiesPickupOnlyFeeCents);
+/** „drei“ */
+export const minCratesWord = (["null", "einem", "zwei", "drei", "vier", "fünf"] as const)[t.minCrates] ?? String(t.minCrates);
 export const windowLabel = `${t.daysShort}, ${t.window.from}–${t.window.to} Uhr`;
+/** „Bayreuth 2,50 € · bis 10 km 5 € · darüber auf Anfrage“ */
+export const feeLine = `${t.city.name} ${cityFeeLabel} · bis ${nearKmLabel} ${nearFeeLabel} · darüber ${t.beyondTable}`;
 
 export function leadTimeText(): string {
   const unit = t.leadTime.unit === "workdays" ? "Werktagen" : "Tagen";
-  return `innerhalb von maximal ${t.leadTime.max === 2 ? "zwei" : t.leadTime.max} ${unit}`;
+  return `innerhalb von ${t.leadTime.min}–${t.leadTime.max} ${unit}`;
 }
 
 /** Ein Satz für FAQ, Produktseiten und Merkliste */
 export function deliverySummary(): string {
-  return `Ab ${t.minCrates === 2 ? "zwei" : t.minCrates} Kästen liefern wir in ${t.city.name} ohne Liefergebühr, im Umland kostet die Lieferung ${feeRangeLabel} je nach Entfernung. Geliefert wird ${t.days} zwischen ${t.window.from} und ${t.window.to} Uhr, in der Regel ${leadTimeText()}.`;
+  return `Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Die Liefergebühr beträgt in ${t.city.name} ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}, darüber ${t.beyondTable}. Geliefert wird ${t.days} zwischen ${t.window.from} und ${t.window.to} Uhr, in der Regel ${leadTimeText()}.`;
 }
 
 /** Kennzahlen für die prominente Darstellung */
 export function deliveryFacts(): Array<{ value: string; label: string }> {
   return [
-    { value: `ab ${t.minCrates} Kästen`, label: `frei Haus in ${t.city.name}` },
-    { value: "max. 2 Tage", label: `Lieferzeit, ${t.daysShort}` },
+    { value: `ab ${t.minCrates} Kästen`, label: `Lieferung, in ${t.city.name} ${cityFeeLabel} Liefergebühr` },
+    { value: `${t.leadTime.min}–${t.leadTime.max} Werktage`, label: `Lieferzeit, ${t.daysShort}` },
     { value: "bis zum Wunschort", label: "getragen, z. B. in Keller oder Garage" },
   ];
 }
@@ -106,9 +126,9 @@ export const places: Place[] = [
   { name: "Speichersdorf", postcodes: ["95469"], lat: 49.8706, lng: 11.7781, labelBelow: true },
 ];
 
-/** Bis hier gilt ein Ort als „Umland“ – bewusst unter 15 km, weil Fahrstrecken länger sind als die Luftlinie */
-export const SURE_KM = 12;
-/** Bis hier „Grenzbereich – wir prüfen“; darüber außerhalb des üblichen Gebiets */
+/** Bis hier gilt ein Ort als „Umland bis 10 km“ (Gebühr laut Preisliste) – Luftlinie ab Stadtmitte, Orientierung */
+export const SURE_KM = 10;
+/** Bis hier „über 10 km – Gebühr auf Anfrage, wir prüfen“; darüber außerhalb des üblichen Gebiets */
 export const EDGE_KM = 18;
 
 export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {

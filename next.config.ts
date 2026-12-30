@@ -52,7 +52,7 @@ const prototypeSlugs = Object.entries(imageMap as Record<string, string>).filter
   return v && v.slug !== asset ? [{ source: `/sortiment/${asset}`, destination: `/sortiment/${v.slug}/`, permanent: true }] : [];
 }).filter((r, i, a) => a.findIndex((x) => x.source === r.source) === i);
 
-const priceList = "/downloads/schakes-bier-preisliste-2026-03.pdf";
+const priceList = "/downloads/schake-volz-preisliste-2027-01.pdf";
 
 /** Pfad-Weiterleitungen, die auf jedem Host gelten (alte Jimdo-Adressen, Prototyp-Routen). */
 const pathRedirects = [
@@ -70,6 +70,8 @@ const pathRedirects = [
   { source: "/kontakt-impressum/:rest*", destination: "/kontakt/", permanent: true },
   { source: "/sitemap", destination: "/sortiment/", permanent: true },
   { source: "/app/download/:id/:file*", destination: priceList, permanent: false },
+  // Frühere Preisliste 03/2026 → aktuelle Preisliste
+  { source: "/downloads/schakes-bier-preisliste-2026-03.pdf", destination: priceList, permanent: false },
   ...prototypeSlugs,
 ];
 

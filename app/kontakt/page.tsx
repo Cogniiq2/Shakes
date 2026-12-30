@@ -6,7 +6,7 @@ import { EnquiryComposer } from "@/components/sections/EnquiryComposer";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { SpecialRequest } from "@/components/sections/SpecialRequest";
-import { deliveryTerms, feeRangeLabel, windowLabel } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, emptiesFeeLabel, nearFeeLabel, nearKmLabel, windowLabel } from "@/lib/delivery";
 import { company } from "@/lib/business";
 import { mailto, mapsHref, site } from "@/lib/site";
 
@@ -73,9 +73,11 @@ export default function KontaktPage() {
               <dl className="mt-8 divide-y divide-line border-y border-line">
                 {[
                   ["Liefertage", windowLabel],
-                  ["Mindestmenge", `${deliveryTerms.minCrates} Kästen`],
-                  ["Bayreuth", "ohne Liefergebühr"],
-                  ["Umland", `${feeRangeLabel} je nach Entfernung`],
+                  ["Preise gelten", `ab ${deliveryTerms.minCrates} Kästen`],
+                  ["Liefergebühr Bayreuth", cityFeeLabel],
+                  [`Bis ${nearKmLabel}`, nearFeeLabel],
+                  ["Weiter entfernt", "auf Anfrage"],
+                  ["Nur Leergut abholen", emptiesFeeLabel],
                   ["Zahlung", "bar oder auf Rechnung"],
                   ["Selbstabholung", deliveryTerms.selfCollection],
                 ].map(([k, v]) => (

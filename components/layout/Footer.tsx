@@ -78,7 +78,7 @@ export function Footer() {
               <h2 className="eyebrow text-ivory/65">Lieferung</h2>
               <dl className="mt-5 space-y-3 text-[0.95rem] text-ivory/80">
                 <div><dt className="text-ivory/65">Liefertage</dt><dd className="tabular-nums">{windowLabel}</dd></div>
-                <div><dt className="text-ivory/65">Bayreuth</dt><dd>ab 2 Kästen ohne Liefergebühr</dd></div>
+                <div><dt className="text-ivory/65">Liefergebühr</dt><dd>Bayreuth 2,50 € · bis 10 km 5 €</dd></div>
               </dl>
             </div>
           </div>
@@ -89,7 +89,7 @@ export function Footer() {
         </div>
 
         <p className="mt-6 max-w-3xl text-[0.78rem] leading-relaxed text-ivory/60">
-          Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Außerhalb Bayreuths zzgl. Liefergebühr je nach Entfernung. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
+          Alle Preise inkl. MwSt., zzgl. Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}. Preise gelten bei Lieferung ab drei Kästen, zzgl. Liefergebühr (Bayreuth 2,50 €, bis 10 km 5 €, darüber auf Anfrage). Leergutabholung ohne neue Lieferung 5 €. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
         </p>
         <div className="mt-6 flex flex-col gap-5 border-t border-ivory/10 pt-7 text-[0.85rem] text-ivory/65 md:flex-row md:items-center md:justify-between">
           <p>© {year} {company.legalName} · Bindlach</p>

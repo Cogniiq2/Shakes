@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import { EASE } from "@/components/ui/Reveal";
 
 const trust = [
-  { icon: Truck, label: "Ab 2 Kästen frei in Bayreuth" },
+  { icon: Truck, label: "Ab 3 Kästen · Bayreuth 2,50 €" },
   { icon: ArrowDownToLine, label: "Bis an den Wunschort getragen" },
   { icon: Recycle, label: "Leergut geht wieder mit" },
 ];
@@ -40,7 +40,7 @@ export function Hero({ bottles, articleCount, brandCount }: { bottles: VariantSu
             </span>
           </h1>
           <p className="lede mt-7 max-w-[34rem] text-muted">
-            {articleCount} Getränke von {brandCount} Marken, von Mineralwasser bis zum Bier aus der Region – geliefert in Bayreuth und Umgebung. Ab zwei Kästen ohne Liefergebühr in der Stadt, getragen bis in Keller, Garage oder Vorratsraum.
+            {articleCount} Getränke von {brandCount} Marken, von Mineralwasser bis zum Bier aus der Region – geliefert in Bayreuth und Umgebung. Ab drei Kästen, in der Stadt für 2,50 € Liefergebühr, getragen bis in Keller, Garage oder Vorratsraum.
           </p>
           <div {...rise(0.42)} className="hero-rise mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Button href="/sortiment" size="lg" arrow magnetic className="w-full sm:w-auto">Sortiment entdecken</Button>

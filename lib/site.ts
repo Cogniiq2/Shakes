@@ -20,16 +20,16 @@ export const site = {
   phone: company.phone,
   email: company.email,
   /**
-   * Preisliste: Preise vom Kunden als aktuell bestätigt (Dezember 2026). Das Dokument wurde noch unter dem
-   * früheren Namen „Schake's Bier“ herausgegeben und nennt überholte Lieferbedingungen – es bleibt unverändert
-   * als historisches Original verfügbar, mit klarem Hinweis.
+   * Preisliste 01/2027: vom Kunden übergeben (Dezember 2026), bereits unter dem neuen Namen herausgegeben.
+   * Preise, Pfand und Liefergebühren der Website entsprechen exakt diesem Dokument (lib/delivery.ts).
+   * Das PDF nennt noch die frühere E-Mail-Adresse – für den Kontakt gilt die Adresse dieser Website.
    */
   priceList: {
-    label: "Preisliste, gültig ab 01.03.2026",
-    validFrom: "2026-03-01",
-    validFromLabel: "01.03.2026",
-    file: "/downloads/schakes-bier-preisliste-2026-03.pdf",
-    note: "Die Preisliste wurde noch unter dem früheren Namen Schake's Bier herausgegeben. Die Preise sind aktuell; für Lieferung und Zahlung gelten die Angaben auf dieser Website.",
+    label: "Preisliste, gültig ab 01.01.2027",
+    validFrom: "2027-01-01",
+    validFromLabel: "01.01.2027",
+    file: "/downloads/schake-volz-preisliste-2027-01.pdf",
+    note: "Preise gelten bei Lieferung ab drei Kästen. Für Rückfragen erreichen Sie uns über die Kontaktdaten auf dieser Website.",
   },
 } as const;
 

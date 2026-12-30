@@ -9,18 +9,18 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Scene } from "@/components/visual/Scene";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { pickArticles, toSummary } from "@/lib/catalogue";
-import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, emptiesFeeLabel, minCratesWord, nearFeeLabel, nearKmLabel, leadTimeText } from "@/lib/delivery";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getränkelieferung für Privatkunden in Bayreuth",
-  description: "Getränke nach Hause liefern lassen in Bayreuth: ab zwei Kästen ohne Liefergebühr, bis in Keller oder Garage getragen, Leergut nehmen wir mit. Mineralwasser, Bier, Limonaden, Säfte und Wein.",
+  description: "Getränke nach Hause liefern lassen in Bayreuth: ab drei Kästen, Liefergebühr 2,50 € im Stadtgebiet, bis in Keller oder Garage getragen, Leergut nehmen wir mit. Mineralwasser, Bier, Limonaden, Säfte und Wein.",
   alternates: { canonical: "/privatkunden/" },
 };
 
 const benefits = [
   { icon: PackageOpen, title: "Bis an den Wunschort", copy: "Wir tragen die Kästen dorthin, wo sie stehen sollen: in den Keller, die Garage oder die Speisekammer." },
-  { icon: LayoutGrid, title: "Ab zwei Kästen frei", copy: `In Bayreuth ohne Liefergebühr ab ${deliveryTerms.minCrates} Kästen. Im Umland ${feeRangeLabel} je nach Entfernung.` },
+  { icon: LayoutGrid, title: `Ab ${minCratesWord} Kästen`, copy: `Liefergebühr in Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Die Preise gelten bei Lieferung ab ${deliveryTerms.minCrates} Kästen.` },
   { icon: Recycle, title: "Leergut geht mit", copy: "Leere Flaschen und Kästen aus unserem Sortiment nehmen wir bei der Lieferung wieder mit." },
   { icon: UserRound, title: "Direkt bei den Inhabern", copy: "Am Telefon sprechen Sie mit Achim Schake oder Markus Volz – ohne Warteschleife und Zentrale." },
 ];
@@ -34,8 +34,8 @@ const process = [
 
 const faq = [
   { q: "Wie kann ich bestellen?", a: <>Telefonisch unter {site.phone.display} oder per E-Mail an {site.email}. Eine Online-Bestellung gibt es derzeit nicht.</> },
-  { q: "Wie viel muss ich mindestens bestellen?", a: `Wir liefern ab ${deliveryTerms.minCrates} Kästen. Verschiedene Sorten können Sie dabei frei kombinieren, jeder Kasten ist sortenrein.` },
-  { q: "Was kostet die Lieferung?", a: `Innerhalb von Bayreuth nichts. Im Umland bis etwa 15 Kilometer kostet die Lieferung ${feeRangeLabel} je nach Entfernung; den Betrag nennen wir Ihnen vor der Bestellung.` },
+  { q: "Wie viel muss ich mindestens bestellen?", a: `Unsere Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Verschiedene Sorten können Sie dabei frei kombinieren, jeder Kasten ist sortenrein – Mischkästen gibt es nicht.` },
+  { q: "Was kostet die Lieferung?", a: `Innerhalb von Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für weiter entfernte Orte nennen wir Ihnen den Betrag vor der Bestellung. Holen wir nur Leergut ab, ohne neue Ware zu liefern, berechnen wir ${emptiesFeeLabel}.` },
   { q: "Wann wird geliefert?", a: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
   { q: "Kann ich auch selbst abholen?", a: "Ja, nach vorheriger Absprache am Telefon." },
   { q: "Wie bezahle ich?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },
@@ -55,7 +55,7 @@ export default function PrivatkundenPage() {
             <span className="serif-accent block text-bottle">Weniger Schleppen.</span>
           </>
         }
-        lede="Mineralwasser für die Woche, Bier fürs Wochenende, Getränke für den Geburtstag: Wir bringen Ihre Kästen in Bayreuth ab zwei Stück ohne Liefergebühr – und tragen sie bis in den Keller."
+        lede="Mineralwasser für die Woche, Bier fürs Wochenende, Getränke für den Geburtstag: Wir bringen Ihre Kästen ab drei Stück nach Hause – in Bayreuth für 2,50 € Liefergebühr – und tragen sie bis in den Keller."
         aside={
           <div className="overflow-hidden rounded-[14px]">
             {/* REAL BUSINESS PHOTO RECOMMENDED HERE: Lieferung an eine Haustür in Bayreuth */}

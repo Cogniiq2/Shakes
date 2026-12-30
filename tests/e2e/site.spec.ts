@@ -82,10 +82,10 @@ test.describe("Sicherheit und Indexierung", () => {
     await page.goto("/");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
-  test("Sitemap listet nur kanonische Seiten: 274 Artikel, 7 Kategorien, 6 Zusammenstellungen", async ({ request }) => {
+  test("Sitemap listet nur kanonische Seiten: 276 Artikel, 7 Kategorien, 6 Zusammenstellungen", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.filter((l) => /\/sortiment\/[^/]+\/$/.test(l))).toHaveLength(274 + 7);
+    expect(locs.filter((l) => /\/sortiment\/[^/]+\/$/.test(l))).toHaveLength(276 + 7);
     expect(locs.filter((l) => /\/auswahl\/[^/]+\/$/.test(l))).toHaveLength(6);
     expect(locs.some((l) => /merkliste|getraenkeplaner|\?/.test(l))).toBe(false);
     const origin = new URL(locs[0]).origin;
@@ -158,7 +158,7 @@ test.describe("SEO-Architektur", () => {
     expect(problems).toEqual([]);
   });
 
-  test("alle 274 Artikel sind ohne JavaScript über Kategorieseiten verlinkt", async ({ request }) => {
+  test("alle 276 Artikel sind ohne JavaScript über Kategorieseiten verlinkt", async ({ request }) => {
     const found = new Set<string>();
     for (const cat of ["wasser", "limonaden-cola", "saefte-schorlen", "bier", "alkoholfrei-malz", "wein-spirituosen", "gastro"]) {
       const html = await (await request.get(`/sortiment/${cat}/`)).text();
@@ -166,7 +166,7 @@ test.describe("SEO-Architektur", () => {
     }
     const xml = await (await request.get("/sitemap.xml")).text();
     const products = [...xml.matchAll(/<loc>[^<]+\/sortiment\/([^/<]+)\/<\/loc>/g)].map((m) => m[1]).filter((s) => !["wasser", "limonaden-cola", "saefte-schorlen", "bier", "alkoholfrei-malz", "wein-spirituosen", "gastro"].includes(s));
-    expect(products).toHaveLength(274);
+    expect(products).toHaveLength(276);
     expect(products.filter((p) => !found.has(p))).toEqual([]);
   });
 

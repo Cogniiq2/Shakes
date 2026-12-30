@@ -43,8 +43,9 @@ describe("Freigaben", () => {
     expect(features.planner).toBe(true); // Veranstaltungsangebot vom Kunden bestätigt
     expect(features.reviews).toBe(false);
     expect(features.analytics).toBe(false);
-    expect(deliveryTermsText()).toMatch(/zwei Kästen/);
-    expect(deliveryTermsText()).not.toMatch(/Werktag|4,95|vier Wochen/);
+    expect(deliveryTermsText()).toMatch(/ab drei Kästen/);
+    expect(deliveryTermsText()).toMatch(/2,50\s€/);
+    expect(deliveryTermsText()).not.toMatch(/4,95|ohne Liefergebühr/);
   });
   it("Messung ist ohne Freigabe wirkungslos", () => {
     let calls = 0;
@@ -123,35 +124,35 @@ describe("Merkliste", () => {
     const hell = art("5425");
     let list = addEntry([], hell, 2);
     list = addEntry(list, hell);
-    expect(list).toEqual([{ id: hell.id, qty: 3, p: 2400 }]);
+    expect(list).toEqual([{ id: hell.id, qty: 3, p: 2500 }]);
     list = setEntryQty(list, hell.id, 0);
     expect(list[0].qty).toBe(1);
     expect(removeEntry(list, hell.id)).toEqual([]);
   });
   it("rechnet in ganzen Cent, Pfand getrennt, fehlendes Pfand nie als 0 ausgewiesen", () => {
     const wine = items.find((v) => v.depositCents === null)!;
-    const s = summarize([{ id: art("5425").id, qty: 2, p: 2400 }, { id: art("1014").id, qty: 3, p: 1200 }, { id: wine.id, qty: 1, p: wine.priceCents }], byId);
-    expect(s.goodsCents).toBe(2 * 2400 + 3 * 1200 + wine.priceCents);
+    const s = summarize([{ id: art("5425").id, qty: 2, p: 2500 }, { id: art("1014").id, qty: 3, p: 1300 }, { id: wine.id, qty: 1, p: wine.priceCents }], byId);
+    expect(s.goodsCents).toBe(2 * 2500 + 3 * 1300 + wine.priceCents);
     expect(s.depositCents).toBe(2 * 310 + 3 * 330);
     expect(s.linesWithoutDeposit).toBe(1);
     expect(s.units).toBe(6);
     expect(Number.isInteger(s.goodsCents) && Number.isInteger(s.depositCents)).toBe(true);
-    const text = toText(s, "01.03.2026");
+    const text = toText(s, "01.01.2027");
     expect(text).toContain("2 × Bayreuther Hell, 20 × 0,5 L (Art.-Nr. 5425)");
     expect(text).toContain("unverbindliche Anfrage");
     expect(text).not.toMatch(/Bestellnummer|bestellt|Bestellung wurde/i);
   });
   it("entfernte Artikel und geänderte Preise werden offen ausgewiesen", () => {
-    const s = summarize([{ id: "sb-gibt-es-nicht", qty: 1, p: 100 }, { id: art("5425").id, qty: 1, p: 2200 }], byId);
+    const s = summarize([{ id: "sb-gibt-es-nicht", qty: 1, p: 100 }, { id: art("5425").id, qty: 1, p: 2400 }], byId);
     expect(s.missing).toEqual(["sb-gibt-es-nicht"]);
-    expect(s.lines[0].priceChangedFrom).toBe(2200);
-    expect(s.goodsCents).toBe(2400);
+    expect(s.lines[0].priceChangedFrom).toBe(2400);
+    expect(s.goodsCents).toBe(2500);
   });
   it("zu lange Entwürfe erzeugen keinen mailto-Link (Kopier-Fallback)", () => {
     const many = items.slice(0, 40).map((v) => ({ id: v.id, qty: 2, p: v.priceCents }));
-    const long = toText(summarize(many, byId), "01.03.2026");
+    const long = toText(summarize(many, byId), "01.01.2027");
     expect(mailtoHref("info@example.de", "Anfrage", long)).toBeNull();
-    const short = mailtoHref("info@example.de", "Anfrage", toText(summarize(many.slice(0, 3), byId), "01.03.2026"))!;
+    const short = mailtoHref("info@example.de", "Anfrage", toText(summarize(many.slice(0, 3), byId), "01.01.2027"))!;
     expect(short.length).toBeLessThanOrEqual(MAILTO_MAX_LENGTH);
     expect(short.startsWith("mailto:info@example.de?subject=Anfrage&body=")).toBe(true);
   });

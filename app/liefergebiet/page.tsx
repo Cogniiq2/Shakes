@@ -5,25 +5,25 @@ import { AreaExplorer } from "@/components/sections/AreaExplorer";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, emptiesFeeLabel, minCratesWord, nearFeeLabel, nearKmLabel, leadTimeText } from "@/lib/delivery";
 
 export const metadata: Metadata = {
   title: "Liefergebiet und Lieferkosten – Getränkelieferung Bayreuth",
-  description: "Getränkelieferung in Bayreuth ab zwei Kästen ohne Liefergebühr, im Umland bis ca. 15 km für 5–15 € je nach Entfernung. Montag bis Freitag, 7:30–16 Uhr. Postleitzahl prüfen.",
+  description: "Getränkelieferung in Bayreuth und Umgebung ab drei Kästen: Liefergebühr 2,50 € in Bayreuth, bis 10 km 5 €. Montag bis Freitag, 7:30–16 Uhr. Postleitzahl prüfen.",
   alternates: { canonical: "/liefergebiet/" },
 };
 
 const facts = [
   { icon: CalendarDays, t: `${deliveryTerms.days}`, c: `Geliefert wird von ${deliveryTerms.window.from} bis ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}.` },
   { icon: ArrowDownToLine, t: "Bis an den Wunschort", c: "Wir tragen die Kästen in Keller, Garage oder Vorratsraum." },
-  { icon: Recycle, t: "Leergut-Rücknahme", c: "Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },
+  { icon: Recycle, t: "Leergut-Rücknahme", c: `Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit. Abholung nur von Leergut ohne neue Lieferung: ${emptiesFeeLabel}.` },
   { icon: Store, t: "Selbstabholung", c: "Nach vorheriger Absprache in Bindlach." },
 ];
 
 const faq = [
-  { q: "Was kostet die Lieferung?", a: `Im Stadtgebiet Bayreuth liefern wir ab ${deliveryTerms.minCrates} Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer kostet die Lieferung ${feeRangeLabel}, abhängig von der Entfernung. Den genauen Betrag nennen wir Ihnen vor der Bestellung.` },
-  { q: "Gibt es eine Mindestmenge?", a: `Ja, wir liefern ab ${deliveryTerms.minCrates} Kästen. Die Sorten können Sie frei kombinieren, jeder Kasten ist sortenrein.` },
-  { q: "Welche Orte gehören zum Umland?", a: "Gemeinden im Umkreis von etwa 15 Kilometern um Bayreuth, zum Beispiel Bindlach, Heinersreuth, Eckersdorf oder Weidenberg. Die Liste auf dieser Seite ist eine Orientierung; bei Orten am Rand prüfen wir gern, ob wir liefern." },
+  { q: "Was kostet die Lieferung?", a: `Im Stadtgebiet Bayreuth beträgt die Liefergebühr ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für Orte weiter draußen nennen wir Ihnen den Betrag vor der Bestellung. Holen wir nur Leergut ab, ohne neue Ware zu liefern, berechnen wir ${emptiesFeeLabel}.` },
+  { q: "Gibt es eine Mindestmenge?", a: `Unsere Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Die Sorten können Sie frei kombinieren, jeder Kasten ist sortenrein.` },
+  { q: "Welche Orte gehören zum Umland?", a: `Gemeinden im Umkreis von etwa 15 Kilometern um Bayreuth, zum Beispiel Bindlach, Heinersreuth oder Eckersdorf. Creußen beliefern wir ${deliveryTerms.periodic[0].rhythm}. Die Liste auf dieser Seite ist eine Orientierung; bei Orten am Rand prüfen wir gern, ob wir liefern.` },
   { q: "Wann wird geliefert?", a: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir bei Ihrer Bestellung mit Ihnen ab.` },
   { q: "Wohin genau bringen Sie die Getränke?", a: "Dorthin, wo Sie sie haben möchten: in den Keller, die Garage, die Speisekammer oder die Büroküche." },
   { q: "Mein Ort ist nicht dabei. Was nun?", a: "Rufen Sie uns an. Wir sagen Ihnen, ob eine Lieferung möglich ist und was sie kostet." },
@@ -42,7 +42,7 @@ export default function LiefergebietPage() {
             <span className="serif-accent block text-bottle">15 Kilometer drumherum.</span>
           </>
         }
-        lede="In Bayreuth ab zwei Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer für 5 bis 15 Euro, je nach Entfernung. Geliefert wird Montag bis Freitag, bis an Ihren Wunschort."
+        lede={`Lieferung ab ${minCratesWord} Kästen: in Bayreuth für ${cityFeeLabel}, bis ${nearKmLabel} Entfernung für ${nearFeeLabel}. Weiter draußen auf Anfrage. Geliefert wird Montag bis Freitag, bis an Ihren Wunschort.`}
       />
 
       <section className="pb-24 md:pb-32">

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DeliveryMap, MapLegend } from "./DeliveryMap";
 import { DeliveryChecker } from "./DeliveryChecker";
-import { cityPlace, deliveryTerms, edgePlaces, feeRangeLabel, surroundingPlaces, type Place } from "@/lib/delivery";
+import { cityFeeLabel, cityPlace, edgePlaces, nearFeeLabel, nearKmLabel, surroundingPlaces, type Place } from "@/lib/delivery";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/format";
 
@@ -42,15 +42,15 @@ export function AreaExplorer() {
       <div className="min-w-0 lg:col-span-6">
         <DeliveryChecker onResult={setHl} />
         <div className="mt-12">
-          <h2 className="eyebrow text-amber-deep">Stadtgebiet · ab {deliveryTerms.minCrates} Kästen ohne Liefergebühr</h2>
+          <h2 className="eyebrow text-amber-deep">Stadtgebiet · Liefergebühr {cityFeeLabel}</h2>
           <ul className="mt-2"><Row p={cityPlace} kind="city" active={hl.includes(cityPlace.name)} onSelect={select} /></ul>
         </div>
         <div className="mt-10">
-          <h2 className="eyebrow text-amber-deep">Umland · Liefergebühr {feeRangeLabel} je nach Entfernung</h2>
+          <h2 className="eyebrow text-amber-deep">Umkreis bis {nearKmLabel} · Liefergebühr {nearFeeLabel}</h2>
           <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">{surrounding.map((p) => <Row key={p.name} p={p} kind="surrounding" active={hl.includes(p.name)} onSelect={select} />)}</ul>
         </div>
         <div className="mt-10">
-          <h2 className="eyebrow text-amber-deep">Am Rand des Gebiets · bitte kurz anfragen</h2>
+          <h2 className="eyebrow text-amber-deep">Weiter entfernt · Liefergebühr auf Anfrage</h2>
           <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">{edge.map((p) => <Row key={p.name} p={p} kind="edge" active={hl.includes(p.name)} onSelect={select} />)}</ul>
           <p className="mt-5 text-[0.88rem] leading-relaxed text-muted">
             Ihr Ort fehlt oder liegt am Rand? Rufen Sie an, wir sagen Ihnen gern, ob wir liefern und was es kostet:{" "}

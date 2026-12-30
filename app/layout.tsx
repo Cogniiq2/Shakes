@@ -12,7 +12,7 @@ import { centre, deliveryTerms } from "@/lib/delivery";
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
 
-const description = "Getränkeservice Schake & Volz liefert Mineralwasser, regionale Biere, Limonaden, Säfte und Wein in Bayreuth und Umgebung. In Bayreuth ab zwei Kästen ohne Liefergebühr, bis an den Wunschort getragen.";
+const description = "Getränkeservice Schake & Volz liefert Mineralwasser, regionale Biere, Limonaden, Säfte und Wein in Bayreuth und Umgebung. Lieferung ab drei Kästen, in Bayreuth für 2,50 €, bis an den Wunschort getragen.";
 const defaultTitle = "Getränkeservice & Getränkelieferdienst Bayreuth | Schake & Volz";
 
 export const metadata: Metadata = {

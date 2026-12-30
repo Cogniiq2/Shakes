@@ -2,7 +2,7 @@
  * Importiert eine offizielle Schake's-Bier-Preisliste (PDF → Text → strukturierte Katalogdaten).
  *
  * Aufruf:
- *   npm run catalogue:import                       (Standard: Preisliste 03/2026)
+ *   npm run catalogue:import                       (Standard: Preisliste 01/2027)
  *   node scripts/import-pricelist.mjs --pdf <datei.pdf> --version 2026-09 --valid-from 2026-09-01
  *
  * Ausgabe:
@@ -17,10 +17,11 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith("--") ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
-const PDF = args.pdf ?? "sources/schakesbier.de/Preisliste-0326.pdf";
-const VERSION = args.version ?? "2026-03";
-const VALID_FROM = args["valid-from"] ?? "2026-03-01";
-const SOURCE_URL = args.url ?? "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf";
+const PDF = args.pdf ?? "sources/schakesbier.de/Preisliste-0127.pdf";
+const VERSION = args.version ?? "2027-01";
+const VALID_FROM = args["valid-from"] ?? "2027-01-01";
+// Vom Kunden direkt übergeben (Dezember 2026), auf der Website unter /downloads veröffentlicht
+const SOURCE_URL = args.url ?? "/downloads/schake-volz-preisliste-2027-01.pdf";
 const TXT = PDF.replace(/\.pdf$/, ".layout.txt");
 const OUT = "data/catalogue";
 

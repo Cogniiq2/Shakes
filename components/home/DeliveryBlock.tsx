@@ -6,7 +6,7 @@ import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowLink } from "@/components/ui/Button";
-import { deliveryTerms, feeRangeLabel, surroundingPlaces } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, nearFeeLabel, nearKmLabel, surroundingPlaces } from "@/lib/delivery";
 
 export function DeliveryBlock({ showLink = true, headingLevel = "h2", checker = true }: { showLink?: boolean; headingLevel?: "h2" | "h3"; checker?: boolean }) {
   const [hl, setHl] = useState<string[]>([]);
@@ -31,7 +31,7 @@ export function DeliveryBlock({ showLink = true, headingLevel = "h2", checker = 
           </H>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="lede mt-6 max-w-[34rem] text-muted">In Bayreuth liefern wir ab {deliveryTerms.minCrates} Kästen ohne Liefergebühr. Im Umland bis etwa 15 Kilometer kostet die Lieferung {feeRangeLabel}, je nach Entfernung. Geliefert wird {deliveryTerms.days} von {deliveryTerms.window.from} bis {deliveryTerms.window.to} Uhr.</p>
+          <p className="lede mt-6 max-w-[34rem] text-muted">Wir liefern ab {deliveryTerms.minCrates} Kästen. Die Liefergebühr beträgt in Bayreuth {cityFeeLabel}, bis {nearKmLabel} Entfernung {nearFeeLabel}, weiter draußen nennen wir sie auf Anfrage. Geliefert wird {deliveryTerms.days} von {deliveryTerms.window.from} bis {deliveryTerms.window.to} Uhr.</p>
         </Reveal>
         <Reveal delay={0.16} className="mt-9">
           <p className="text-[2rem] font-semibold tracking-[-0.03em] sm:text-[2.3rem]">Bayreuth</p>

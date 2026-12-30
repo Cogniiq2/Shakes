@@ -12,34 +12,38 @@ import { isCategory, categories } from "@/data/categories";
 const all = records as VariantRecord[];
 const byArticle = (n: string) => all.filter((v) => v.articleNumber === n);
 
-/** Regressionsfälle: von Hand aus der Preisliste 03/2026 abgelesen */
+/** Regressionsfälle: von Hand aus der Preisliste 01/2027 abgelesen (gerenderte PDF-Seiten) */
 const REGRESSION: Array<[string, string, number, number, number, number]> = [
   // Artikel, Namensbestandteil, Anzahl, ml, Preis (Cent), Pfand (Cent)
-  ["1014", "Adelholzener Sanft", 12, 750, 1200, 330],
-  ["1131", "Plose Naturale", 6, 1000, 1200, 240],
-  ["1182", "Volvic", 6, 1500, 1400, 300],
-  ["3193", "Bionade Holunder", 12, 330, 1600, 246],
-  ["3204", "Coca-Cola", 24, 330, 2400, 510],
-  ["1097", "Gerolsteiner Sprudel", 12, 750, 1500, 330],
+  ["1014", "Adelholzener Sanft", 12, 750, 1300, 330],
+  ["1131", "Plose Naturale", 6, 1000, 1300, 240],
+  ["1182", "Volvic", 6, 1500, 1500, 300],
+  ["3193", "Bionade Holunder", 12, 330, 1700, 246],
+  ["3204", "Coca-Cola", 24, 330, 2500, 510],
+  ["1097", "Gerolsteiner Sprudel", 12, 750, 1600, 330],
+  // Auffällig, aber so gedruckt: 20 × 0,5 l Coca-Cola für 20,00 € (03/2026: 26,00 €) – mit dem Kunden zu klären
+  ["3203", "Coca-Cola", 20, 500, 2000, 450],
+  // Neu in 01/2027
+  ["1122", "Kondrauer Medium", 12, 750, 1300, 330],
 ];
 
 describe("Katalog: Vollständigkeit", () => {
-  it("enthält alle 274 Zeilen der Preisliste", () => {
-    expect(all).toHaveLength(274);
-    expect(report.sourceRows).toBe(274);
-    expect(report.importedVariants).toBe(274);
+  it("enthält alle 276 Zeilen der Preisliste 01/2027", () => {
+    expect(all).toHaveLength(276);
+    expect(report.sourceRows).toBe(276);
+    expect(report.importedVariants).toBe(276);
     expect(report.unparsed).toHaveLength(0);
     expect(report.problems).toHaveLength(0);
   });
 
   it("stimmt mit einer unabhängigen Zählung im PDF-Text überein", () => {
-    const text = readFileSync("sources/schakesbier.de/Preisliste-0326.layout.txt", "utf8");
+    const text = readFileSync("sources/schakesbier.de/Preisliste-0127.layout.txt", "utf8");
     const rows = text.split("\n").filter((l) => /^\s*\d{1,4}\s+\S.*\s\d{1,3},\d{2}\s+(-|\d{1,2},\d{2})\s+(Glas-MW|PET-MW|PET-EW|Glas)\s*$/.test(l));
     expect(rows).toHaveLength(all.length);
   });
 
   it("jede Artikelnummer der Quelle ist importiert", () => {
-    const text = readFileSync("sources/schakesbier.de/Preisliste-0326.layout.txt", "utf8");
+    const text = readFileSync("sources/schakesbier.de/Preisliste-0127.layout.txt", "utf8");
     const row = /^\s*(\d{1,4})\s+\S.*\s\d{1,3},\d{2}\s+(?:-|\d{1,2},\d{2})\s+(?:Glas-MW|PET-MW|PET-EW|Glas)\s*$/;
     const source = text.split("\n").flatMap((l) => { const m = row.exec(l); return m ? [m[1]] : []; }).sort();
     expect(all.map((v) => v.articleNumber).sort()).toEqual(source);
@@ -96,7 +100,7 @@ describe("Katalog: Datenqualität", () => {
     for (const v of all) {
       expect(v.source.page).toBeGreaterThanOrEqual(1);
       expect(v.source.page).toBeLessThanOrEqual(13);
-      expect(v.priceValidFrom).toBe("2026-03-01");
+      expect(v.priceValidFrom).toBe("2027-01-01");
       expect(v.officialName.length).toBeGreaterThan(2);
     }
   });
@@ -128,8 +132,8 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
 
   it("Grundpreis: Preis je Liter ohne Pfand", () => {
     const v = catalogue.bySlug("adelholzener-classic-12x0-75l")!;
-    expect(unitPriceCents(v)).toBe(133); // 12,00 € / 9 L
-    expect(formatCents(v.priceCents)).toMatch(/^12,00\s€$/);
+    expect(unitPriceCents(v)).toBe(144); // 13,00 € / 9 L
+    expect(formatCents(v.priceCents)).toMatch(/^13,00\s€$/);
     expect(packLabel(v)).toBe("12 × 0,75 L");
   });
 
@@ -160,10 +164,11 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
   });
 
   it.each([["2026-12b", 143], ["2026-12c", 30]])("Bildimport %s: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", (batch, count) => {
-    const sources = JSON.parse(readFileSync(`assets/product-photos/SOURCES-${batch}.json`, "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string }>;
+    const sources = JSON.parse(readFileSync(`assets/product-photos/SOURCES-${batch}.json`, "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string; delisted?: string }>;
     const map = imageMap as Record<string, string>;
     expect(Object.keys(sources).length).toBe(count);
     for (const [asset, s] of Object.entries(sources)) {
+      if (s.delisted) { expect(catalogue.all().some((v) => v.id === s.variantId), asset).toBe(false); expect(Object.values(imageMap)).not.toContain(asset); continue; }
       const v = catalogue.bySlug(asset);
       expect(v?.id, asset).toBe(s.variantId);
       expect(v?.image?.asset, asset).toBe(asset);

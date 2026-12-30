@@ -1,13 +1,13 @@
 {
   "source": {
-    "pdf": "sources/schakesbier.de/Preisliste-0326.pdf",
-    "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf",
-    "version": "2026-03",
-    "validFrom": "2026-03-01",
+    "pdf": "sources/schakesbier.de/Preisliste-0127.pdf",
+    "url": "/downloads/schake-volz-preisliste-2027-01.pdf",
+    "version": "2027-01",
+    "validFrom": "2027-01-01",
     "pages": 13
   },
-  "sourceRows": 274,
-  "importedVariants": 274,
+  "sourceRows": 276,
+  "importedVariants": 276,
   "productFamilies": 224,
   "brands": 52,
   "byCategory": {
@@ -16,7 +16,7 @@
     "gastro": 17,
     "limonaden-cola": 61,
     "saefte-schorlen": 39,
-    "wasser": 69,
+    "wasser": 71,
     "wein-spirituosen": 26
   },
   "bySubcategory": {
@@ -25,12 +25,12 @@
     "gastro-flaschen": 17,
     "leicht-alkoholfrei-malz": 13,
     "limonaden-cola": 61,
-    "mineralwasser": 62,
+    "mineralwasser": 65,
     "rotwein-rose": 6,
     "saefte-schorlen": 36,
     "spezialitaeten": 9,
     "teegetraenke": 3,
-    "wasser-mit-geschmack": 7,
+    "wasser-mit-geschmack": 6,
     "weisswein": 11
   },
   "bySourceCategory": {
@@ -44,13 +44,13 @@
     "Privat-Weingut Schmitt – Weißweine": 11,
     "Säfte, ACE-Getränke, Schorlen, Sportschorlen": 36,
     "Teegetränke": 3,
-    "Wasser mit Geschmack": 7,
-    "Wasser": 62
+    "Wasser mit Geschmack": 6,
+    "Wasser": 65
   },
   "byPackCode": {
     "Glas": 26,
-    "Glas-MW": 176,
-    "PET-EW": 30,
+    "Glas-MW": 179,
+    "PET-EW": 29,
     "PET-MW": 42
   },
   "duplicateArticleNumbers": [

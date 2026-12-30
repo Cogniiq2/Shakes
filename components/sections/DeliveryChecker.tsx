@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, MapPin, Phone, Route } from "lucide-react";
 import { useId, useState } from "react";
 import { site } from "@/lib/site";
-import { checkPostcode, deliveryTerms, feeRangeLabel, leadTimeText, placeTier, type Place, type PostcodeResult } from "@/lib/delivery";
+import { checkPostcode, cityFeeLabel, deliveryTerms, leadTimeText, nearFeeLabel, nearKmLabel, placeTier, type Place, type PostcodeResult } from "@/lib/delivery";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/format";
 
@@ -116,7 +116,7 @@ function ResultCard({ result, dark }: { result: PostcodeResult; dark?: boolean }
           <Check className="size-5" strokeWidth={2.6} aria-hidden />
         </motion.span>
         <div>
-          <p className="text-[1.05rem] font-semibold">Bayreuth: ab {t.minCrates} Kästen ohne Liefergebühr.</p>
+          <p className="text-[1.05rem] font-semibold">Bayreuth: Liefergebühr {cityFeeLabel}, ab {t.minCrates} Kästen.</p>
           <p className={sub}>
             Wir liefern {t.days}, {t.window.from}–{t.window.to} Uhr, in der Regel {leadTimeText()}, und tragen die Kästen bis an Ihren Wunschort.
           </p>
@@ -134,9 +134,9 @@ function ResultCard({ result, dark }: { result: PostcodeResult; dark?: boolean }
           <Route className="size-5" strokeWidth={1.8} aria-hidden />
         </span>
         <div>
-          <p className="text-[1.05rem] font-semibold">{result.places.map((p) => p.name).join(" / ")} liegt im Umland von Bayreuth.</p>
+          <p className="text-[1.05rem] font-semibold">{result.places.map((p) => p.name).join(" / ")} liegt im Umkreis bis {nearKmLabel}.</p>
           <p className={softSub}>
-            Hierhin liefern wir in der Regel ab {t.minCrates} Kästen, die Liefergebühr beträgt {feeRangeLabel} je nach Entfernung. Den genauen Betrag und den Termin nennen wir Ihnen vor der Bestellung: {phone}
+            Hierhin liefern wir ab {t.minCrates} Kästen, die Liefergebühr beträgt {nearFeeLabel}. Den Termin stimmen wir bei der Bestellung mit Ihnen ab: {phone}
           </p>
         </div>
       </div>
@@ -168,6 +168,6 @@ function unconfirmedReason(ps: Place[]): string {
   const near = ps.filter((p) => placeTier(p) === "surrounding");
   const far = ps.filter((p) => placeTier(p) !== "surrounding");
   if (near.length && far.length)
-    return `${names(near)} ${near.length > 1 ? "liegen" : "liegt"} im Umland, ${names(far)} am Rand unseres Gebiets. Weil sich die Orte diese Postleitzahl teilen, prüfen wir Ihre Adresse kurz. `;
-  return `${names(far)} ${far.length > 1 ? "liegen" : "liegt"} am Rand unseres Liefergebiets. `;
+    return `${names(near)} ${near.length > 1 ? "liegen" : "liegt"} im Umkreis bis ${nearKmLabel}, ${names(far)} weiter entfernt. Weil sich die Orte diese Postleitzahl teilen, prüfen wir Ihre Adresse kurz. `;
+  return `${names(far)} ${far.length > 1 ? "liegen" : "liegt"} mehr als ${nearKmLabel} entfernt – die Liefergebühr nennen wir auf Anfrage. `;
 }

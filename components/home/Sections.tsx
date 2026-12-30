@@ -16,7 +16,7 @@ import { CollectionCard } from "./CollectionCard";
 import { collections } from "@/data/collections";
 import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
 import { deliveryTermsFacts } from "@/components/sections/DeliveryTerms";
-import { deliveryTerms, feeRangeLabel, leadTimeText } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, nearFeeLabel, nearKmLabel, leadTimeText } from "@/lib/delivery";
 import { company } from "@/lib/business";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { formatCents } from "@/lib/catalogue";
@@ -254,7 +254,7 @@ export function DeliveryStrip() {
       <div className="container-x grid gap-8 py-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12">
         <div className="min-w-0 lg:col-span-5">
           <h2 className="display-4">Liefern Sie auch zu mir?</h2>
-          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">Geben Sie Ihre Postleitzahl ein. In Bayreuth liefern wir ab zwei Kästen ohne Liefergebühr, im Umland für {feeRangeLabel} je nach Entfernung.</p>
+          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-muted">Geben Sie Ihre Postleitzahl ein. Wir liefern ab {deliveryTerms.minCrates} Kästen: in Bayreuth für {cityFeeLabel}, bis {nearKmLabel} Entfernung für {nearFeeLabel}.</p>
           {facts && (
             <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
               {facts.map((f) => (
@@ -291,7 +291,7 @@ export function CollectionsSection() {
 export function ReasonsSection() {
   const meta = catalogue.meta();
   const reasons = [
-    { k: "0 €", t: "Liefergebühr in Bayreuth", c: `Ab ${deliveryTerms.minCrates} Kästen liefern wir im Stadtgebiet ohne Aufpreis. Im Umland kostet die Lieferung ${feeRangeLabel}, je nach Entfernung – Sie erfahren den Betrag vorher.` },
+    { k: cityFeeLabel, t: "Liefergebühr in Bayreuth", c: `Ab ${deliveryTerms.minCrates} Kästen liefern wir im Stadtgebiet für ${cityFeeLabel}, bis ${nearKmLabel} Entfernung für ${nearFeeLabel}. Weiter draußen erfahren Sie den Betrag vorher.` },
     { k: "02", t: "Bis an den Wunschort", c: "Wir stellen die Kästen nicht vor die Tür, sondern tragen sie dorthin, wo sie hingehören: in den Keller, die Garage oder die Speisekammer." },
     { k: "03", t: "Leergut geht wieder mit", c: "Leere Flaschen und Kästen aus unserem Sortiment nehmen wir bei der Lieferung mit. Kein Weg mehr zum Getränkemarkt." },
     { k: "04", t: "Wunschgetränk? Fragen Sie nach", c: `${meta.count} Artikel stehen in der Preisliste. Über unsere Lieferanten können wir auch zahlreiche Getränke außerhalb des regulären Sortiments beziehen – wir prüfen gerne, ob Ihres verfügbar ist.` },
@@ -325,7 +325,7 @@ export function ReasonsSection() {
 export function HomeFaqSection() {
   const faq = [
     { q: "Wie bestelle ich?", a: <>Telefonisch unter {site.phone.display} oder per E-Mail. Mit der Merkliste stellen Sie Ihre Auswahl vorher zusammen und schicken sie als Anfrage. Eine Online-Bestellung gibt es derzeit nicht.</> },
-    { q: "Was kostet die Lieferung?", a: `In Bayreuth nichts, ab ${deliveryTerms.minCrates} Kästen. Im Umland bis etwa 15 Kilometer berechnen wir ${feeRangeLabel} je nach Entfernung und nennen Ihnen den Betrag vor der Bestellung.` },
+    { q: "Was kostet die Lieferung?", a: `In Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für Orte weiter draußen nennen wir Ihnen den Betrag vor der Bestellung. Die Preise gelten bei Lieferung ab ${deliveryTerms.minCrates} Kästen.` },
     { q: "Wie schnell kommt meine Lieferung?", a: `Wir liefern ${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
     { q: "Stellen Sie die Kästen nur vor die Tür?", a: "Nein. Wir tragen die Getränke an den Ort, den Sie uns nennen, zum Beispiel in den Keller, die Garage oder die Speisekammer." },
     { q: "Nehmen Sie Leergut mit?", a: "Ja, Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },

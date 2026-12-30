@@ -67,7 +67,7 @@ export default function ImpressumPage() {
 
       <h2>Preisangaben</h2>
       <p>
-        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Außerhalb des Bayreuther Stadtgebiets kommt eine Liefergebühr von 5 bis 15 Euro je nach Entfernung hinzu, die wir vor der Bestellung nennen. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch die telefonische oder schriftliche Bestellung und deren Annahme zustande.
+        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Die Preise gelten bei Lieferung ab drei Kästen. Hinzu kommt eine Liefergebühr von 2,50 Euro innerhalb Bayreuths und von 5 Euro bis 10 Kilometer Entfernung; für weiter entfernte Orte nennen wir sie vor der Bestellung. Für die Abholung von Leergut ohne Lieferung neuer Ware berechnen wir 5 Euro. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch die telefonische oder schriftliche Bestellung und deren Annahme zustande.
       </p>
 
       <h2>Jugendschutz</h2>

@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Sortiment", () => {
-  test("zeigt 274 Artikel seitenweise und lädt weitere nach", async ({ page }) => {
+  test("zeigt 276 Artikel seitenweise und lädt weitere nach", async ({ page }) => {
     await page.goto("/sortiment/", { waitUntil: "networkidle" });
-    await expect(page.getByRole("status").filter({ hasText: "Artikel" })).toContainText("274");
+    await expect(page.getByRole("status").filter({ hasText: "Artikel" })).toContainText("276");
     await expect(page.locator("main ul li article")).toHaveCount(24);
     await page.getByRole("button", { name: /Weitere 24 anzeigen/ }).click();
     await expect(page.locator("main ul li article")).toHaveCount(48);

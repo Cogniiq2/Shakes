@@ -6,7 +6,7 @@ import { catalogue, pickArticles, toSummary } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: { absolute: "Getränkeservice & Getränkelieferdienst Bayreuth | Schake & Volz" },
-  description: "Getränkelieferdienst für Bayreuth und Umgebung: in Bayreuth ab zwei Kästen ohne Liefergebühr, bis an den Wunschort getragen, Leergut nehmen wir mit. Mineralwasser, Bier aus der Region und mehr für Haushalte, Firmen, Vereine und Gastronomie.",
+  description: "Getränkelieferdienst für Bayreuth und Umgebung: ab drei Kästen, in Bayreuth für 2,50 € Liefergebühr, bis an den Wunschort getragen, Leergut nehmen wir mit. Mineralwasser, Bier aus der Region und mehr für Haushalte, Firmen, Vereine und Gastronomie.",
   alternates: { canonical: "/" },
 };
 

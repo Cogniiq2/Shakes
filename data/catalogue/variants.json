@@ -14,7 +14,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -27,12 +27,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -50,7 +50,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -63,12 +63,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -86,7 +86,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -99,12 +99,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -122,7 +122,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -135,12 +135,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -158,7 +158,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -171,12 +171,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -194,7 +194,7 @@
   "quantity": 9,
   "volumeMl": 1000,
   "totalVolumeMl": 9000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 375,
   "depositStatus": "listed",
   "material": "pet",
@@ -207,12 +207,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -230,7 +230,7 @@
   "quantity": 9,
   "volumeMl": 1000,
   "totalVolumeMl": 9000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 375,
   "depositStatus": "listed",
   "material": "pet",
@@ -243,12 +243,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -266,7 +266,7 @@
   "quantity": 9,
   "volumeMl": 1000,
   "totalVolumeMl": 9000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 375,
   "depositStatus": "listed",
   "material": "pet",
@@ -279,12 +279,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -302,7 +302,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -315,12 +315,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -338,7 +338,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -351,12 +351,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -374,7 +374,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -387,12 +387,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -410,7 +410,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -423,12 +423,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -446,7 +446,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -459,12 +459,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -482,7 +482,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -495,12 +495,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -518,7 +518,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -531,12 +531,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -554,7 +554,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1000,
+  "priceCents": 1100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -567,12 +567,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -590,7 +590,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1000,
+  "priceCents": 1100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -603,12 +603,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -626,7 +626,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 950,
+  "priceCents": 1050,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -639,12 +639,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -662,7 +662,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 950,
+  "priceCents": 1050,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -675,12 +675,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -698,7 +698,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 950,
+  "priceCents": 1050,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -711,12 +711,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 1,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -734,7 +734,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -747,12 +747,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 1,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -770,7 +770,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -783,12 +783,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -806,7 +806,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -819,12 +819,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -842,7 +842,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -855,12 +855,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -878,7 +878,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -891,12 +891,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -914,7 +914,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -927,12 +927,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -950,7 +950,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -963,12 +963,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -986,7 +986,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -999,12 +999,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1022,7 +1022,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1035,12 +1035,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1058,7 +1058,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1071,12 +1071,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1094,7 +1094,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1107,12 +1107,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1130,7 +1130,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1143,12 +1143,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1166,7 +1166,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1179,12 +1179,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1202,7 +1202,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1215,12 +1215,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1238,7 +1238,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1251,12 +1251,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1274,7 +1274,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1287,12 +1287,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1310,7 +1310,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1323,12 +1323,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1346,7 +1346,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1359,12 +1359,84 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-1121",
+  "articleNumber": "1121",
+  "familyId": "kondrauer-prickelnd",
+  "slug": "kondrauer-prickelnd-12x0-75l",
+  "officialName": "Kondrauer Prickelnd 12x0,75",
+  "name": "Kondrauer Prickelnd",
+  "brand": "Kondrauer",
+  "variety": "Prickelnd",
+  "category": "wasser",
+  "subcategory": "mineralwasser",
+  "sourceCategory": "Wasser",
+  "quantity": 12,
+  "volumeMl": 750,
+  "totalVolumeMl": 9000,
+  "priceCents": 1300,
+  "depositCents": 330,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": null,
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 2,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-1122",
+  "articleNumber": "1122",
+  "familyId": "kondrauer-medium",
+  "slug": "kondrauer-medium-12x0-75l",
+  "officialName": "Kondrauer Medium 12x0,75",
+  "name": "Kondrauer Medium",
+  "brand": "Kondrauer",
+  "variety": "Medium",
+  "category": "wasser",
+  "subcategory": "mineralwasser",
+  "sourceCategory": "Wasser",
+  "quantity": 12,
+  "volumeMl": 750,
+  "totalVolumeMl": 9000,
+  "priceCents": 1300,
+  "depositCents": 330,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": null,
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 2,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1382,7 +1454,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1395,12 +1467,48 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-1128",
+  "articleNumber": "1128",
+  "familyId": "kondrauer-prickelnd",
+  "slug": "kondrauer-prickelnd-20x0-5l",
+  "officialName": "Kondrauer Prickelnd 20x0,5",
+  "name": "Kondrauer Prickelnd",
+  "brand": "Kondrauer",
+  "variety": "Prickelnd",
+  "category": "wasser",
+  "subcategory": "mineralwasser",
+  "sourceCategory": "Wasser",
+  "quantity": 20,
+  "volumeMl": 500,
+  "totalVolumeMl": 10000,
+  "priceCents": 1400,
+  "depositCents": 310,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": null,
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 2,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1418,7 +1526,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1431,12 +1539,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1454,7 +1562,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1467,12 +1575,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1490,7 +1598,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1503,12 +1611,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1526,7 +1634,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1539,12 +1647,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1562,7 +1670,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1575,12 +1683,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1598,7 +1706,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1611,12 +1719,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 2,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 3,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1634,7 +1742,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1647,12 +1755,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1670,7 +1778,7 @@
   "quantity": 6,
   "volumeMl": 750,
   "totalVolumeMl": 4500,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -1683,12 +1791,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1706,7 +1814,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -1719,12 +1827,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1742,7 +1850,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -1755,12 +1863,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1778,7 +1886,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1791,12 +1899,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1814,7 +1922,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -1827,12 +1935,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1850,7 +1958,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1863,12 +1971,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1886,7 +1994,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -1899,12 +2007,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1922,7 +2030,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1935,12 +2043,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1958,7 +2066,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -1971,12 +2079,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -1994,7 +2102,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -2007,12 +2115,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2030,7 +2138,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -2043,12 +2151,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2066,7 +2174,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1300,
+  "priceCents": 1400,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -2079,12 +2187,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2102,7 +2210,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -2115,12 +2223,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2138,7 +2246,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -2151,12 +2259,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2174,7 +2282,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -2187,12 +2295,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2210,7 +2318,7 @@
   "quantity": 6,
   "volumeMl": 1500,
   "totalVolumeMl": 9000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 300,
   "depositStatus": "listed",
   "material": "pet",
@@ -2223,12 +2331,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2246,7 +2354,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2259,12 +2367,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2282,7 +2390,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2295,12 +2403,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2318,7 +2426,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2331,12 +2439,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2354,7 +2462,7 @@
   "quantity": 9,
   "volumeMl": 1000,
   "totalVolumeMl": 9000,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 375,
   "depositStatus": "listed",
   "material": "pet",
@@ -2367,12 +2475,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2390,7 +2498,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1100,
+  "priceCents": 1200,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -2403,12 +2511,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2426,7 +2534,7 @@
   "quantity": 6,
   "volumeMl": 1500,
   "totalVolumeMl": 9000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 300,
   "depositStatus": "listed",
   "material": "pet",
@@ -2439,48 +2547,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 3,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
-  "verification": "source-verified"
- },
- {
-  "id": "sb-2184",
-  "articleNumber": "2184",
-  "familyId": "volvic-touch-kirsche",
-  "slug": "volvic-touch-kirsche-6x1-5l",
-  "officialName": "Volvic Touch Kirsche 6x1,5",
-  "name": "Volvic Touch Kirsche",
-  "brand": "Volvic",
-  "variety": "Touch Kirsche",
-  "category": "wasser",
-  "subcategory": "wasser-mit-geschmack",
-  "sourceCategory": "Wasser mit Geschmack",
-  "quantity": 6,
-  "volumeMl": 1500,
-  "totalVolumeMl": 9000,
-  "priceCents": 1700,
-  "depositCents": 300,
-  "depositStatus": "listed",
-  "material": "pet",
-  "returnType": "einweg",
-  "packCode": "PET-EW",
-  "packNote": null,
-  "unitType": "gebinde",
-  "alcohol": "none",
-  "regionalOrigin": null,
-  "preorderOnly": false,
-  "published": true,
-  "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
-  },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2498,7 +2570,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2511,12 +2583,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2534,7 +2606,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2547,12 +2619,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2570,7 +2642,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2583,12 +2655,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2606,7 +2678,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2619,12 +2691,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2642,7 +2714,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2655,12 +2727,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2678,7 +2750,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2691,12 +2763,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2714,7 +2786,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2727,12 +2799,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2750,7 +2822,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -2763,12 +2835,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2786,7 +2858,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -2799,12 +2871,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2822,7 +2894,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -2835,12 +2907,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2858,7 +2930,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -2871,12 +2943,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2894,7 +2966,7 @@
   "quantity": 12,
   "volumeMl": 330,
   "totalVolumeMl": 3960,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 246,
   "depositStatus": "listed",
   "material": "glas",
@@ -2907,12 +2979,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2930,7 +3002,7 @@
   "quantity": 12,
   "volumeMl": 330,
   "totalVolumeMl": 3960,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 246,
   "depositStatus": "listed",
   "material": "glas",
@@ -2943,12 +3015,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -2966,7 +3038,7 @@
   "quantity": 12,
   "volumeMl": 330,
   "totalVolumeMl": 3960,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 246,
   "depositStatus": "listed",
   "material": "glas",
@@ -2979,12 +3051,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3002,7 +3074,7 @@
   "quantity": 12,
   "volumeMl": 330,
   "totalVolumeMl": 3960,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 246,
   "depositStatus": "listed",
   "material": "glas",
@@ -3015,12 +3087,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3038,7 +3110,7 @@
   "quantity": 12,
   "volumeMl": 330,
   "totalVolumeMl": 3960,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 246,
   "depositStatus": "listed",
   "material": "glas",
@@ -3051,12 +3123,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3074,7 +3146,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3087,12 +3159,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3110,7 +3182,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2600,
+  "priceCents": 2000,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -3123,12 +3195,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3146,7 +3218,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -3159,12 +3231,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3182,7 +3254,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3195,12 +3267,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3218,7 +3290,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "pet",
@@ -3231,12 +3303,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3254,7 +3326,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2600,
+  "priceCents": 2700,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -3267,12 +3339,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 4,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3290,7 +3362,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2600,
+  "priceCents": 2700,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -3303,12 +3375,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 4,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3326,7 +3398,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3339,12 +3411,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 4,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3362,7 +3434,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3375,12 +3447,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3398,7 +3470,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3411,12 +3483,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3434,7 +3506,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3447,12 +3519,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3470,7 +3542,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1450,
+  "priceCents": 1550,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3483,12 +3555,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3506,7 +3578,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1450,
+  "priceCents": 1550,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3519,12 +3591,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3542,7 +3614,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3555,12 +3627,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3578,7 +3650,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -3591,12 +3663,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3614,7 +3686,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -3627,12 +3699,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3650,7 +3722,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -3663,12 +3735,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3686,7 +3758,7 @@
   "quantity": 11,
   "volumeMl": 500,
   "totalVolumeMl": 5500,
-  "priceCents": 1200,
+  "priceCents": 1300,
   "depositCents": 315,
   "depositStatus": "listed",
   "material": "pet",
@@ -3699,12 +3771,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3722,7 +3794,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -3735,12 +3807,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3758,7 +3830,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -3771,12 +3843,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3794,7 +3866,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -3807,12 +3879,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3830,7 +3902,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 3000,
+  "priceCents": 3100,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -3843,12 +3915,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3866,7 +3938,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 3000,
+  "priceCents": 3100,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -3879,12 +3951,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3902,7 +3974,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 3050,
+  "priceCents": 3150,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -3915,12 +3987,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3938,7 +4010,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 3000,
+  "priceCents": 3100,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -3951,12 +4023,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -3974,7 +4046,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -3987,12 +4059,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4010,7 +4082,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4023,12 +4095,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4046,7 +4118,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4059,12 +4131,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4082,7 +4154,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4095,12 +4167,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4118,7 +4190,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4131,12 +4203,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4154,7 +4226,7 @@
   "quantity": 12,
   "volumeMl": 700,
   "totalVolumeMl": 8400,
-  "priceCents": 1450,
+  "priceCents": 1550,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "glas",
@@ -4167,12 +4239,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 5,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4190,7 +4262,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4203,12 +4275,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 5,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4226,7 +4298,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4239,12 +4311,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 5,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4262,7 +4334,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4275,12 +4347,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 5,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4298,7 +4370,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4311,12 +4383,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4334,7 +4406,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4347,12 +4419,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4370,7 +4442,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4383,12 +4455,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4406,7 +4478,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4419,12 +4491,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4442,7 +4514,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4455,12 +4527,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4478,7 +4550,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4491,12 +4563,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4514,7 +4586,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4527,12 +4599,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4550,7 +4622,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4563,12 +4635,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4586,7 +4658,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1800,
+  "priceCents": 1900,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4599,12 +4671,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4622,7 +4694,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1800,
+  "priceCents": 1900,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -4635,12 +4707,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4658,7 +4730,7 @@
   "quantity": 12,
   "volumeMl": 1000,
   "totalVolumeMl": 12000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4671,12 +4743,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4694,7 +4766,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4707,12 +4779,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4730,7 +4802,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4743,12 +4815,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4766,7 +4838,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4779,12 +4851,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4802,7 +4874,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4815,12 +4887,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4838,7 +4910,7 @@
   "quantity": 12,
   "volumeMl": 500,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -4851,12 +4923,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4874,7 +4946,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -4887,12 +4959,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4910,7 +4982,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -4923,12 +4995,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4946,7 +5018,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -4959,12 +5031,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -4982,7 +5054,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -4995,12 +5067,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 6,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5018,7 +5090,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -5031,12 +5103,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 6,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5054,7 +5126,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -5067,12 +5139,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 6,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5090,7 +5162,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 650,
   "depositStatus": "listed",
   "material": "pet",
@@ -5103,12 +5175,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 6,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5126,7 +5198,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5139,12 +5211,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 6,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5162,7 +5234,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5175,12 +5247,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5198,7 +5270,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5211,12 +5283,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5234,7 +5306,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5247,12 +5319,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5270,7 +5342,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5283,12 +5355,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5306,7 +5378,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5319,12 +5391,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5342,7 +5414,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1800,
+  "priceCents": 1900,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5355,12 +5427,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5378,7 +5450,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5391,12 +5463,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5414,7 +5486,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5427,12 +5499,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5450,7 +5522,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5463,12 +5535,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5486,7 +5558,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 2750,
+  "priceCents": 2850,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5499,12 +5571,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5516,6 +5588,42 @@
   "name": "Plassenburg Orangensaft",
   "brand": "Plassenburg",
   "variety": "Orangensaft",
+  "category": "saefte-schorlen",
+  "subcategory": "saefte-schorlen",
+  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
+  "quantity": 6,
+  "volumeMl": 1000,
+  "totalVolumeMl": 6000,
+  "priceCents": 2300,
+  "depositCents": 240,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": "Kulmbach",
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-4912-plassenburg-johannisbeer-schwarz",
+  "articleNumber": "4912",
+  "familyId": "plassenburg-johannisbeer-schwarz",
+  "slug": "plassenburg-johannisbeer-schwarz-6x1l",
+  "officialName": "Plassenburg Johannisbeer schwarz 6x1,0",
+  "name": "Plassenburg Johannisbeer schwarz",
+  "brand": "Plassenburg",
+  "variety": "Johannisbeer schwarz",
   "category": "saefte-schorlen",
   "subcategory": "saefte-schorlen",
   "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
@@ -5535,48 +5643,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
-  "verification": "source-verified"
- },
- {
-  "id": "sb-4912-plassenburg-johannisbeer-schwarz",
-  "articleNumber": "4912",
-  "familyId": "plassenburg-johannisbeer-schwarz",
-  "slug": "plassenburg-johannisbeer-schwarz-6x1l",
-  "officialName": "Plassenburg Johannisbeer schwarz 6x1,0",
-  "name": "Plassenburg Johannisbeer schwarz",
-  "brand": "Plassenburg",
-  "variety": "Johannisbeer schwarz",
-  "category": "saefte-schorlen",
-  "subcategory": "saefte-schorlen",
-  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
-  "quantity": 6,
-  "volumeMl": 1000,
-  "totalVolumeMl": 6000,
-  "priceCents": 2100,
-  "depositCents": 240,
-  "depositStatus": "listed",
-  "material": "glas",
-  "returnType": "mehrweg",
-  "packCode": "Glas-MW",
-  "packNote": null,
-  "unitType": "kasten",
-  "alcohol": "none",
-  "regionalOrigin": "Kulmbach",
-  "preorderOnly": false,
-  "published": true,
-  "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
-  },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified-duplicate-article-number"
  },
  {
@@ -5594,7 +5666,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1650,
+  "priceCents": 1750,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5607,12 +5679,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5630,7 +5702,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1650,
+  "priceCents": 1750,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5643,12 +5715,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5666,7 +5738,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5679,12 +5751,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5702,7 +5774,7 @@
   "quantity": 6,
   "volumeMl": 1000,
   "totalVolumeMl": 6000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 240,
   "depositStatus": "listed",
   "material": "glas",
@@ -5715,12 +5787,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified-duplicate-article-number"
  },
  {
@@ -5738,7 +5810,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1750,
+  "priceCents": 1850,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5751,12 +5823,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5774,7 +5846,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1750,
+  "priceCents": 1850,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -5787,12 +5859,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5804,78 +5876,6 @@
   "name": "Libella Iso-Sport",
   "brand": "Libella",
   "variety": "Iso-Sport",
-  "category": "saefte-schorlen",
-  "subcategory": "saefte-schorlen",
-  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
-  "quantity": 20,
-  "volumeMl": 500,
-  "totalVolumeMl": 10000,
-  "priceCents": 1700,
-  "depositCents": 310,
-  "depositStatus": "listed",
-  "material": "glas",
-  "returnType": "mehrweg",
-  "packCode": "Glas-MW",
-  "packNote": null,
-  "unitType": "kasten",
-  "alcohol": "none",
-  "regionalOrigin": null,
-  "preorderOnly": false,
-  "published": true,
-  "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
-  },
-  "priceValidFrom": "2026-03-01",
-  "verification": "source-verified"
- },
- {
-  "id": "sb-4264",
-  "articleNumber": "4264",
-  "familyId": "libella-iso-sport-kirsch",
-  "slug": "libella-iso-sport-kirsch-20x0-5l",
-  "officialName": "Libella Iso-Sport Kirsch 20x0,5",
-  "name": "Libella Iso-Sport Kirsch",
-  "brand": "Libella",
-  "variety": "Iso-Sport Kirsch",
-  "category": "saefte-schorlen",
-  "subcategory": "saefte-schorlen",
-  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
-  "quantity": 20,
-  "volumeMl": 500,
-  "totalVolumeMl": 10000,
-  "priceCents": 1700,
-  "depositCents": 310,
-  "depositStatus": "listed",
-  "material": "glas",
-  "returnType": "mehrweg",
-  "packCode": "Glas-MW",
-  "packNote": null,
-  "unitType": "kasten",
-  "alcohol": "none",
-  "regionalOrigin": null,
-  "preorderOnly": false,
-  "published": true,
-  "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
-  },
-  "priceValidFrom": "2026-03-01",
-  "verification": "source-verified"
- },
- {
-  "id": "sb-4482",
-  "articleNumber": "4482",
-  "familyId": "pyraser-waldquelle-apfelschorle-trueb",
-  "slug": "pyraser-waldquelle-apfelschorle-trueb-20x0-5l",
-  "officialName": "Pyraser Wald. Apfelschorle trüb 20x0,5",
-  "name": "Pyraser Waldquelle Apfelschorle trüb",
-  "brand": "Pyraser",
-  "variety": "Apfelschorle trüb",
   "category": "saefte-schorlen",
   "subcategory": "saefte-schorlen",
   "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
@@ -5895,12 +5895,84 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 7,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-4264",
+  "articleNumber": "4264",
+  "familyId": "libella-iso-sport-kirsch",
+  "slug": "libella-iso-sport-kirsch-20x0-5l",
+  "officialName": "Libella Iso-Sport Kirsch 20x0,5",
+  "name": "Libella Iso-Sport Kirsch",
+  "brand": "Libella",
+  "variety": "Iso-Sport Kirsch",
+  "category": "saefte-schorlen",
+  "subcategory": "saefte-schorlen",
+  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
+  "quantity": 20,
+  "volumeMl": 500,
+  "totalVolumeMl": 10000,
+  "priceCents": 1800,
+  "depositCents": 310,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": null,
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
+  "verification": "source-verified"
+ },
+ {
+  "id": "sb-4482",
+  "articleNumber": "4482",
+  "familyId": "pyraser-waldquelle-apfelschorle-trueb",
+  "slug": "pyraser-waldquelle-apfelschorle-trueb-20x0-5l",
+  "officialName": "Pyraser Wald. Apfelschorle trüb 20x0,5",
+  "name": "Pyraser Waldquelle Apfelschorle trüb",
+  "brand": "Pyraser",
+  "variety": "Apfelschorle trüb",
+  "category": "saefte-schorlen",
+  "subcategory": "saefte-schorlen",
+  "sourceCategory": "Säfte, ACE-Getränke, Schorlen, Sportschorlen",
+  "quantity": 20,
+  "volumeMl": 500,
+  "totalVolumeMl": 10000,
+  "priceCents": 1900,
+  "depositCents": 310,
+  "depositStatus": "listed",
+  "material": "glas",
+  "returnType": "mehrweg",
+  "packCode": "Glas-MW",
+  "packNote": null,
+  "unitType": "kasten",
+  "alcohol": "none",
+  "regionalOrigin": null,
+  "preorderOnly": false,
+  "published": true,
+  "source": {
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
+  },
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5918,7 +5990,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -5931,12 +6003,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5954,7 +6026,7 @@
   "quantity": 12,
   "volumeMl": 750,
   "totalVolumeMl": 9000,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 330,
   "depositStatus": "listed",
   "material": "pet",
@@ -5967,12 +6039,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -5990,7 +6062,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1500,
+  "priceCents": 1600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6003,12 +6075,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 7,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6026,7 +6098,7 @@
   "quantity": 6,
   "volumeMl": 1500,
   "totalVolumeMl": 9000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 300,
   "depositStatus": "listed",
   "material": "pet",
@@ -6039,12 +6111,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6062,7 +6134,7 @@
   "quantity": 6,
   "volumeMl": 1500,
   "totalVolumeMl": 9000,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 300,
   "depositStatus": "listed",
   "material": "pet",
@@ -6075,12 +6147,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6098,7 +6170,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2500,
+  "priceCents": 2600,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6111,12 +6183,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6134,7 +6206,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -6147,12 +6219,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6170,7 +6242,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -6183,12 +6255,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6206,7 +6278,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6219,12 +6291,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6242,7 +6314,7 @@
   "quantity": 20,
   "volumeMl": 330,
   "totalVolumeMl": 6600,
-  "priceCents": 2200,
+  "priceCents": 2300,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6255,12 +6327,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6278,7 +6350,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6291,12 +6363,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6314,7 +6386,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6327,12 +6399,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6350,7 +6422,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6363,12 +6435,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6386,7 +6458,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6399,12 +6471,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6422,7 +6494,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2150,
+  "priceCents": 2250,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6435,12 +6507,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6458,7 +6530,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2200,
+  "priceCents": 2400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6471,12 +6543,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6494,7 +6566,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2200,
+  "priceCents": 2400,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -6507,12 +6579,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6530,7 +6602,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -6543,12 +6615,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6566,7 +6638,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -6579,12 +6651,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6602,7 +6674,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6615,12 +6687,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6638,7 +6710,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6651,12 +6723,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6674,7 +6746,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6687,12 +6759,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 8,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6710,7 +6782,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2050,
+  "priceCents": 2150,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6723,12 +6795,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 8,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6746,7 +6818,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6759,12 +6831,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 8,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6782,7 +6854,7 @@
   "quantity": 20,
   "volumeMl": 330,
   "totalVolumeMl": 6600,
-  "priceCents": 1700,
+  "priceCents": 1800,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6795,12 +6867,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 8,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6818,7 +6890,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6831,12 +6903,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 8,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6854,7 +6926,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6867,12 +6939,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 8,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6890,7 +6962,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6903,12 +6975,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6926,7 +6998,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6939,12 +7011,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6962,7 +7034,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -6975,12 +7047,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -6998,7 +7070,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7011,12 +7083,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7034,7 +7106,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -7047,12 +7119,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7070,7 +7142,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7083,12 +7155,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7106,7 +7178,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2350,
+  "priceCents": 2450,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7119,12 +7191,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7142,7 +7214,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7155,12 +7227,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7178,7 +7250,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7191,12 +7263,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7214,7 +7286,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7227,12 +7299,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7250,7 +7322,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7263,12 +7335,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7286,7 +7358,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7299,12 +7371,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7322,7 +7394,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7335,12 +7407,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7358,7 +7430,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2300,
+  "priceCents": 2400,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7371,12 +7443,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7394,7 +7466,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7407,12 +7479,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7430,7 +7502,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7443,12 +7515,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7466,7 +7538,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7479,12 +7551,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7502,7 +7574,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7515,12 +7587,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7538,7 +7610,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7551,12 +7623,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7574,7 +7646,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7587,12 +7659,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 9,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7610,7 +7682,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7623,12 +7695,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 9,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7646,7 +7718,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7659,12 +7731,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 9,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7682,7 +7754,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2200,
+  "priceCents": 2400,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7695,12 +7767,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 9,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7718,7 +7790,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2200,
+  "priceCents": 2400,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -7731,12 +7803,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 9,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7754,7 +7826,7 @@
   "quantity": 10,
   "volumeMl": 330,
   "totalVolumeMl": 3300,
-  "priceCents": 1600,
+  "priceCents": 1700,
   "depositCents": 230,
   "depositStatus": "listed",
   "material": "glas",
@@ -7767,12 +7839,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7790,7 +7862,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7803,12 +7875,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7826,7 +7898,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -7839,12 +7911,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7862,7 +7934,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7875,12 +7947,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7898,7 +7970,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7911,12 +7983,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7934,7 +8006,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7947,12 +8019,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -7970,7 +8042,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -7983,12 +8055,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8006,7 +8078,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -8019,12 +8091,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8042,7 +8114,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 342,
   "depositStatus": "listed",
   "material": "glas",
@@ -8055,12 +8127,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8078,7 +8150,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8091,12 +8163,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8114,7 +8186,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1900,
+  "priceCents": 2000,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -8127,12 +8199,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8150,7 +8222,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 1850,
+  "priceCents": 1950,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -8163,12 +8235,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8186,7 +8258,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2250,
+  "priceCents": 2350,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -8199,12 +8271,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8222,7 +8294,7 @@
   "quantity": 20,
   "volumeMl": 330,
   "totalVolumeMl": 6600,
-  "priceCents": 2200,
+  "priceCents": 2300,
   "depositCents": 310,
   "depositStatus": "listed",
   "material": "glas",
@@ -8235,12 +8307,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8258,7 +8330,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8271,12 +8343,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8294,7 +8366,7 @@
   "quantity": 20,
   "volumeMl": 500,
   "totalVolumeMl": 10000,
-  "priceCents": 2100,
+  "priceCents": 2200,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8307,12 +8379,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 10,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8330,7 +8402,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8343,12 +8415,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 10,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8366,7 +8438,7 @@
   "quantity": 24,
   "volumeMl": 350,
   "totalVolumeMl": 8400,
-  "priceCents": 2900,
+  "priceCents": 3000,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8379,12 +8451,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 10,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8402,7 +8474,7 @@
   "quantity": 20,
   "volumeMl": 250,
   "totalVolumeMl": 5000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8415,12 +8487,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 10,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8438,7 +8510,7 @@
   "quantity": 20,
   "volumeMl": 250,
   "totalVolumeMl": 5000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8451,12 +8523,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 10,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8474,7 +8546,7 @@
   "quantity": 20,
   "volumeMl": 250,
   "totalVolumeMl": 5000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8487,12 +8559,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8510,7 +8582,7 @@
   "quantity": 24,
   "volumeMl": 200,
   "totalVolumeMl": 4800,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8523,12 +8595,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8546,7 +8618,7 @@
   "quantity": 24,
   "volumeMl": 200,
   "totalVolumeMl": 4800,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8559,12 +8631,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8582,7 +8654,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8595,12 +8667,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8618,7 +8690,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8631,12 +8703,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8654,7 +8726,7 @@
   "quantity": 24,
   "volumeMl": 200,
   "totalVolumeMl": 4800,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8667,12 +8739,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8690,7 +8762,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8703,12 +8775,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8726,7 +8798,7 @@
   "quantity": 24,
   "volumeMl": 200,
   "totalVolumeMl": 4800,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8739,12 +8811,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8762,7 +8834,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8775,12 +8847,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8798,7 +8870,7 @@
   "quantity": 24,
   "volumeMl": 200,
   "totalVolumeMl": 4800,
-  "priceCents": 2000,
+  "priceCents": 2100,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8811,12 +8883,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8834,7 +8906,7 @@
   "quantity": 24,
   "volumeMl": 330,
   "totalVolumeMl": 7920,
-  "priceCents": 2400,
+  "priceCents": 2500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8847,12 +8919,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8870,7 +8942,7 @@
   "quantity": 20,
   "volumeMl": 250,
   "totalVolumeMl": 5000,
-  "priceCents": 1450,
+  "priceCents": 1550,
   "depositCents": 450,
   "depositStatus": "listed",
   "material": "glas",
@@ -8883,12 +8955,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8906,7 +8978,7 @@
   "quantity": 24,
   "volumeMl": 250,
   "totalVolumeMl": 6000,
-  "priceCents": 1400,
+  "priceCents": 1500,
   "depositCents": 510,
   "depositStatus": "listed",
   "material": "glas",
@@ -8919,12 +8991,12 @@
   "preorderOnly": true,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8955,12 +9027,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -8991,12 +9063,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9027,12 +9099,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 11,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9063,12 +9135,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9099,12 +9171,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9135,12 +9207,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9171,12 +9243,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9207,12 +9279,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9243,12 +9315,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 11,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9279,12 +9351,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9315,12 +9387,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9351,12 +9423,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9387,12 +9459,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9423,12 +9495,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9459,12 +9531,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9495,12 +9567,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9531,12 +9603,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9567,12 +9639,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9603,12 +9675,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9639,12 +9711,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9675,12 +9747,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9711,12 +9783,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9747,12 +9819,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9783,12 +9855,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
    "page": 12,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9819,12 +9891,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 13,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 12,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  },
  {
@@ -9855,12 +9927,12 @@
   "preorderOnly": false,
   "published": true,
   "source": {
-   "document": "Preisliste 2026-03",
-   "version": "2026-03",
-   "page": 13,
-   "url": "https://www.schakesbier.de/app/download/12755728/Preisliste%2B0326.pdf"
+   "document": "Preisliste 2027-01",
+   "version": "2027-01",
+   "page": 12,
+   "url": "/downloads/schake-volz-preisliste-2027-01.pdf"
   },
-  "priceValidFrom": "2026-03-01",
+  "priceValidFrom": "2027-01-01",
   "verification": "source-verified"
  }
 ]

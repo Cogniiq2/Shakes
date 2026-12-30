@@ -119,7 +119,7 @@ export function ContactCTA({
           </Button>
         </Reveal>
         <Reveal delay={0.24}>
-          <p className="mt-8 text-[0.85rem] text-ivory/65">Lieferung Montag bis Freitag, 7:30–16:00 Uhr · in Bayreuth ab 2 Kästen ohne Liefergebühr</p>
+          <p className="mt-8 text-[0.85rem] text-ivory/65">Lieferung Montag bis Freitag, 7:30–16:00 Uhr · ab 3 Kästen · in Bayreuth 2,50 € Liefergebühr</p>
         </Reveal>
       </div>
     </section>
