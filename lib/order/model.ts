@@ -55,7 +55,8 @@ export const cleanLine = (s: unknown, max: number) => (typeof s === "string" ? s
 export const cleanBlock = (s: unknown, max: number) =>
   typeof s === "string" ? s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max) : "";
 
-const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+// Gleiche Grenzen wie der n8n-Workflow (Endung nur Buchstaben), damit gültige Eingaben dort nicht scheitern
+const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/i;
 const PHONE = /^\+?[0-9][0-9 ()/\-.]{4,28}[0-9]$/;
 
 export function normalizeCustomer(raw: unknown): OrderCustomer {

@@ -1,54 +1,72 @@
-# Order requests → webhook → email to the owners
+# Order requests → n8n → email to the owners (Phase 1, email only)
 
-Status 2026-12-30. The Merkliste works as before. From it, customers open **/bestellung/**, enter their delivery address, phone number, optional email and company, and a message (delivery notes, special requests), and send an **order request**. The website hands it to a webhook that you configure. The webhook delivers the prepared HTML email to the owners.
+Status 2026-12-30. Until January the website sends **order requests** (Bestellanfragen) exclusively by email to the
+owners. No database, no queue, no cron, no dashboard, no payment, no paid service. One HTTP call per request.
+The queue integration (n8n + PostgreSQL) is kept as a private backup for the January ordering platform
+(git tag `backup/n8n-queue-v1-2026-12-30`, commit `f8b5e3a`, never deployed).
 
 ## Flow
 
 ```
-Browser (Merkliste in localStorage)
+Browser: Merkliste (localStorage: article IDs + quantities) → /bestellung/ form
   └─ POST /api/bestellung/  { items: [{id, qty}], customer: {...}, website: "", startedAt }
         Cloudflare Worker (app/api/bestellung/route.ts)
-        1. same-origin check, JSON only, ≤ 24 KB, honeypot, min. fill time, 5 requests / 10 min / IP per isolate
+        1. same-origin, JSON only, ≤ 24 KB, honeypot, min. fill time, 5 requests / 10 min / IP per isolate
         2. full validation (lib/order/model.ts)
-        3. prices, deposit, delivery fee recalculated from the catalogue (price list 01/2027) – nothing from the browser is trusted
-        4. HTML + text email rendered (lib/order/email.ts)
-        5. POST to ORDER_WEBHOOK_URL (lib/order/webhook.ts), 10 s timeout, signed
-  ◄── 200 { ok, id: "SV-270105-K7QM" }  → thank-you screen, Merkliste cleared
-      503 not configured / 502 webhook failed → visible message with phone + email, nothing the customer entered is lost
+        3. prices, deposit and delivery fee from the catalogue (price list 01/2027) – nothing from the browser
+        4. existing HTML + text email rendered (lib/order/email.ts), v1 payload built
+        5. ONE call to the n8n workflow "E-Mail direkt" (lib/order/webhook.ts), 25 s timeout, no retry
+              n8n: Header Auth (X-SV-Webhook-Token) → "E-Mail vorbereiten" (validates, recipients only from the
+              workflow) → SMTP → "SMTP-Ergebnis pruefen" → 200 only if SMTP accepted ALL recipients
 ```
 
-Nothing is stored on the web server. Personal data is not logged; on a webhook failure only the order reference and status code are logged.
-
-## Setup (once you have the webhook URL)
-
-Set these as **Secrets** (not plain variables, so a deploy never overwrites them and they never appear in the repository):
-
-| Name | Required | Value |
+| n8n answer | Website shows | Customer data |
 | --- | --- | --- |
-| `ORDER_WEBHOOK_URL` | yes | The https URL of your webhook (Make, n8n, Zapier, Pipedream or your own function) |
-| `ORDER_WEBHOOK_SECRET` | recommended | A random string (≥ 32 characters). The website then signs every request (see below) |
+| 200 `ok:true` for this order number | thank-you screen with order number, Merkliste cleared | – |
+| 502 `smtp_failed_or_uncertain` | "could not be delivered by email – try again later or call" | kept in the form |
+| 422 `invalid_request_or_configuration` / 401 / 403 | contact fallback (configuration problem, logged with order number only) | kept |
+| 404 / 5xx | "order system not reachable – try later or call" | kept |
+| no answer within 25 s, connection lost | "we could not confirm delivery – it may have arrived; please call before resending" + order number | kept |
 
-Cloudflare dashboard → Workers & Pages → **shakes-preview** (staging) or **shakes** (production) → Settings → Variables and Secrets → Add → Type "Secret". Or: `npx wrangler secret put ORDER_WEBHOOK_URL --env preview`.
+There is **no automatic retry** and **no permanent duplicate protection**. If SMTP accepted the email but the answer
+was lost, sending again produces a second email (with a different order number). The form therefore asks for
+confirmation before resending after an uncertain result, and the double-click guard ensures one click = one request.
+SMTP acceptance is not proof of inbox delivery; check bounces/spam.
 
-The change takes effect immediately, without a new build. Until the URL is set, the form shows "Das Online-Formular ist gerade nicht verfügbar" with phone and email. Staging emails carry a grey "Testsystem (staging)" banner.
+## Setup (staging first)
 
-## What the webhook receives
+1. n8n: keep the old queue workflows **inactive**; import `Schake_Volz_Email_Only_staging.json`.
+2. Node "Bestellanfrage empfangen": Authentication = Header Auth, new credential, header name `X-SV-Webhook-Token`,
+   value = fresh random secret (`openssl rand -hex 32`). Production gets a different secret.
+3. Node "E-Mail vorbereiten": `FROM` = mailbox authorised for the SMTP account (e.g. info@getraenkeservice-bayreuth.de);
+   `TO` = your own **test** mailbox on staging (production: the addresses Markus and Achim confirm, max. 5, comma-separated).
+   Recipients are never taken from the request.
+4. Node "Bestellanfrage senden": SMTP credential (IONOS: smtp.ionos.de, port 465, SSL/TLS on, full mailbox address and
+   password, certificate check on).
+5. Cloudflare → Workers & Pages → **shakes-preview** → Settings → Variables and Secrets, both as type **Secret**:
 
-`POST` with `Content-Type: application/json`, headers `X-SV-Event: order.request`, `X-SV-Delivery` / `Idempotency-Key` = order reference, and `X-SV-Signature: sha256=<hex>` if a secret is set.
+| Name | Value |
+| --- | --- |
+| `ORDER_WEBHOOK_URL` | Production URL of the **staging** webhook node: `https://<n8n-domain>/webhook/schake-volz-email-staging-v1` (not `/webhook-test/`) |
+| `ORDER_WEBHOOK_SECRET` | exactly the Header Auth value from step 2 (≥ 32 characters, no spaces) |
+
+   Both are required. With either missing, too short or invalid, the form accepts nothing and shows phone and email
+   (fail closed). Never in Git, `wrangler.jsonc`, `NEXT_PUBLIC_` variables, logs or chat.
+6. Activate the staging workflow, send a request with synthetic data, expect exactly one `[TEST]` email.
+7. Production only after explicit GO: production workflow with its own token and the confirmed recipients, secrets
+   only on the worker **shakes**.
+
+## Payload (v1, unchanged)
+
+`POST`, `Content-Type: application/json; charset=utf-8`, headers `X-SV-Webhook-Token` (checked by n8n),
+`X-SV-Event: order.request`, `X-SV-Delivery` = `Idempotency-Key` = order number (checked by "E-Mail vorbereiten"),
+`X-SV-Signature: sha256=<hex>` (HMAC of the exact body bytes; kept for compatibility, not checked by this workflow).
 
 ```jsonc
 {
-  "type": "order.request",
-  "version": 1,
-  "id": "SV-270105-K7QM",
-  "createdAt": "2027-01-05T09:30:00.000Z",
-  "environment": "production",            // or "staging"
-  "email": {
-    "subject": "Bestellanfrage SV-270105-K7QM · Erika Muster · 7 Kästen · 172,50 €",
-    "html": "<!doctype html>…",            // ready to send, inline styles, no external images
-    "text": "NEUE BESTELLANFRAGE …",       // plain-text alternative
-    "replyTo": "erika.muster@example.de"   // null if the customer gave no email
-  },
+  "type": "order.request", "version": 1, "id": "SV-270105-K7QM", "createdAt": "2027-01-05T09:30:00.000Z",
+  "environment": "staging",                  // n8n rejects a mismatch with 422
+  "email": { "subject": "Bestellanfrage SV-270105-K7QM · …", "html": "<!doctype html>…", "text": "…", "replyTo": "customer@… or null" },
   "order": {
     "customer": { "name": "…", "company": "", "street": "…", "postalCode": "95444", "city": "Bayreuth", "phone": "…", "email": "…", "message": "…" },
     "items": [{ "id": "sb-5425", "articleNumber": "5425", "name": "Bayreuther Hell", "pack": "20 × 0,5 L", "quantity": 2, "unitPriceCents": 2500, "unitDepositCents": 310, "lineCents": 5000, "lineDepositCents": 620 }],
@@ -59,35 +77,35 @@ The change takes effect immediately, without a new build. Until the URL is set, 
 }
 ```
 
-`deliveryFeeCents` is `null` beyond 10 km: the price list names no fee there, and the email says so clearly.
+## Verified (2026-12-30, locally, synthetic data only)
 
-## Minimal email scenario (e.g. Make or n8n)
+The two supplied workflow JSONs were run with their **unchanged code nodes** (only the `TO` placeholder replaced by test
+addresses, as the setup requires) behind an n8n-style Header Auth, with a file-based fake SMTP. Real website form and
+route on a phone profile:
 
-1. Trigger: "Custom webhook" / "Webhook" (POST, JSON).
-2. Optional: check the signature (below).
-3. Action "Send email" (SMTP, Microsoft 365 or Gmail):
-   - To: the owners' address(es)
-   - Subject: `{{email.subject}}`
-   - HTML body: `{{email.html}}`, text body: `{{email.text}}`
-   - Reply-To: `{{email.replyTo}}` (if set)
-4. Respond with status 200 (any 2xx). Anything else shows the customer the "not delivered" message, so they can call instead.
+| Case | Result |
+| --- | --- |
+| several items, wine without deposit, postcode beyond 10 km (fee on request) | 200 after SMTP acceptance, exactly one `[TEST]` email, Reply-To = customer, recipients only from the workflow |
+| double click | one request, one email |
+| SMTP error (wrong credentials) | 502 → "could not be delivered", no email; resend after fix → one email |
+| one of two recipients rejected | 502, no success shown |
+| n8n answers after 32 s (but sends) | website stops at 25 s → "may have arrived, please call" + order number; no automatic second call; resending asks first |
+| 60 items, quantity 99 | 200 |
+| wrong token / staging payload to production workflow / inactive workflow | 403 → contact fallback / 422 → contact fallback / 404 → "not reachable" |
+| secret missing or shorter than 32 characters | form fails closed (phone/email) |
 
-## Verifying the signature
+Not verifiable here: the real n8n version/instance, Header Auth credential handling, IONOS SMTP and inbox delivery.
 
-```js
-import { createHmac, timingSafeEqual } from "node:crypto";
-const expected = "sha256=" + createHmac("sha256", process.env.ORDER_WEBHOOK_SECRET).update(rawBody).digest("hex");
-const ok = timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers["x-sv-signature"] ?? ""));
-```
+## Monitoring and rollback
 
-## Testing on staging
+No queue means no backlog to monitor: watch the owners' inbox and n8n's failed executions (execution data is not
+saved by design, so an n8n Error Workflow without customer data is recommended to get alerted).
+Rollback: remove `ORDER_WEBHOOK_URL`/`ORDER_WEBHOOK_SECRET` from the worker (form falls back to phone/email at once) or
+deactivate the workflow (website then shows "not reachable").
 
-1. Set `ORDER_WEBHOOK_URL` on **shakes-preview** (for a first look, a request-bin URL such as webhook.site works).
-2. Put a few articles on the Merkliste → "Weiter zur Bestellanfrage" → fill in → send.
-3. The bin shows the JSON. Open `email.html` in a browser to see exactly what the owners will receive.
+## Known limits
 
-## Known limits and recommendations
-
-- **Rate limiting is per Worker isolate.** It stops simple floods, not a distributed attack. If spam appears, add Cloudflare Turnstile (free) to the form and verify it in the route. Not built in yet, so there is no third-party script and no cookie banner question.
-- **Legal:** this is an order *request*; the contract is concluded with your confirmation (stated on the form, in the email and in the legal notice). Have the wording, and the name of the webhook/email provider in the privacy notice (data processing agreement), checked before go-live.
-- `npm run build:static` (optional static export) cannot run route handlers. The order form needs the normal Workers build.
+- Website rate limiting is per Worker isolate (5 requests / 10 min / IP); add Cloudflare Turnstile if spam appears.
+- `npm run build:static` cannot run the order route; the form needs the normal Workers build.
+- Legal: order request only; the contract is concluded with the owners' confirmation. Privacy notice names n8n and the
+  email provider generically; operator, location and data processing agreements must be filled in and approved.

@@ -1,13 +1,14 @@
 /**
- * Übergabe einer Bestellanfrage an den Webhook (z. B. Make, n8n, Zapier oder eine eigene Funktion), der die
- * E-Mail an die Inhaber zustellt. Läuft ausschließlich auf dem Server.
+ * Übergabe einer Bestellanfrage an den n8n-Workflow „E-Mail direkt“ (Phase 1, ohne Datenbank), der sie per SMTP
+ * an die Inhaber sendet und erst NACH der SMTP-Annahme mit 2xx antwortet. Läuft ausschließlich auf dem Server.
  *
- * Konfiguration (Cloudflare → Worker → Settings → Variables and Secrets, Typ „Secret“):
- *   ORDER_WEBHOOK_URL     Ziel-URL (https). Ohne Angabe nimmt die Website keine Bestellanfragen an und
- *                         zeigt stattdessen Telefon und E-Mail.
- *   ORDER_WEBHOOK_SECRET  optional: Schlüssel für die Signatur im Header „X-SV-Signature“ (HMAC-SHA256 über den
- *                         Rohtext des Körpers, hex). Der Empfänger kann damit prüfen, dass die Anfrage von der
- *                         Website stammt.
+ * Konfiguration (Cloudflare → Worker → Settings → Variables and Secrets, Typ „Secret“) – BEIDE Pflicht:
+ *   ORDER_WEBHOOK_URL     Production-URL des n8n-Webhooks der jeweiligen Umgebung (https).
+ *   ORDER_WEBHOOK_SECRET  Starker Zufallswert (≥ 32 Zeichen) = Wert des n8n-Header-Auth-Credentials.
+ *                         Gesendet als „X-SV-Webhook-Token“ (n8n prüft ihn), zusätzlich bleibt die HMAC-Signatur
+ *                         „X-SV-Signature“ über die exakten Bytes erhalten (Kompatibilität, wird von n8n nicht geprüft).
+ * Fehlt eines davon oder ist es ungültig, nimmt die Website keine Bestellanfragen an (fail closed) und zeigt
+ * Telefon und E-Mail. Es gibt keine Warteschlange und keine automatische Wiederholung.
  *
  * Nutzlast (JSON, Version 1): siehe docs/ORDER-WEBHOOK.md.
  */
@@ -29,9 +30,12 @@ export interface WebhookPayload {
   };
 }
 
-export type WebhookConfig = { url: string; secret: string | null };
+export type WebhookConfig = { url: string; secret: string };
+export const MIN_SECRET_LENGTH = 32;
+/** n8n-Workflow bricht nach 30 s ab; SMTP-Annahme dauert meist wenige Sekunden */
+export const WEBHOOK_TIMEOUT_MS = 25_000;
 
-/** Liest die Konfiguration; nur https-Ziele (lokal auch http://localhost für Tests) */
+/** Liest die Konfiguration; nur https-Ziele (lokal auch http://localhost für Tests), nur mit starkem Geheimnis */
 export function webhookConfig(env: Record<string, string | undefined>): WebhookConfig | null {
   const raw = (env.ORDER_WEBHOOK_URL ?? "").trim();
   if (!raw) return null;
@@ -39,8 +43,10 @@ export function webhookConfig(env: Record<string, string | undefined>): WebhookC
   try { url = new URL(raw); } catch { return null; }
   const local = url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname);
   if (url.protocol !== "https:" && !local) return null;
+  if (url.username || url.password) return null;
   const secret = (env.ORDER_WEBHOOK_SECRET ?? "").trim();
-  return { url: url.toString(), secret: secret || null };
+  if (secret.length < MIN_SECRET_LENGTH || /\s/.test(secret)) return null;
+  return { url: url.toString(), secret };
 }
 
 async function hmacHex(secret: string, body: string): Promise<string> {
@@ -49,22 +55,56 @@ async function hmacHex(secret: string, body: string): Promise<string> {
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function deliver(cfg: WebhookConfig, payload: WebhookPayload, fetchImpl: typeof fetch = fetch): Promise<{ ok: boolean; status: number }> {
-  const body = JSON.stringify(payload);
+/**
+ * Antwort des Workflows: 200 = SMTP hat die E-Mail für alle Empfänger angenommen; 502 = SMTP-Fehler oder unklar;
+ * 422 = Anfrage oder Workflow-Konfiguration ungültig; 401/403 = Token falsch; 0 = keine Antwort (Ausgang unklar).
+ */
+export interface DeliveryResult {
+  status: number;
+  /** „status“-Feld der Antwort, z. B. "smtp_accepted", "smtp_failed_or_uncertain" */
+  reason: string | null;
+  /** true nur bei 2xx UND ok:true für genau diese Vorgangsnummer */
+  ok: boolean;
+}
+
+/** Exakte Bytes, die gesendet werden */
+export const serialize = (payload: WebhookPayload) => JSON.stringify(payload);
+
+export async function deliver(cfg: WebhookConfig, payload: WebhookPayload, fetchImpl: typeof fetch = fetch, timeoutMs = WEBHOOK_TIMEOUT_MS): Promise<DeliveryResult> {
+  const body = serialize(payload);
   const headers: Record<string, string> = {
     "content-type": "application/json; charset=utf-8",
     "user-agent": "SchakeVolz-Website/1 (+order-webhook)",
     "x-sv-event": payload.type,
     "x-sv-delivery": payload.id,
     "idempotency-key": payload.id,
+    "x-sv-webhook-token": cfg.secret,
+    "x-sv-signature": `sha256=${await hmacHex(cfg.secret, body)}`,
   };
-  if (cfg.secret) headers["x-sv-signature"] = `sha256=${await hmacHex(cfg.secret, body)}`;
   try {
-    const res = await fetchImpl(cfg.url, { method: "POST", headers, body, redirect: "error", signal: AbortSignal.timeout(10_000) });
-    return { ok: res.ok, status: res.status };
+    const res = await fetchImpl(cfg.url, { method: "POST", headers, body, redirect: "error", signal: AbortSignal.timeout(timeoutMs) });
+    let data: Record<string, unknown> = {};
+    try { data = (await res.json()) as Record<string, unknown>; } catch { /* Körper ohne JSON */ }
+    const reason = typeof data.status === "string" ? data.status.slice(0, 40) : null;
+    const ok = res.status >= 200 && res.status < 300 && data.ok === true && (data.id === undefined || data.id === payload.id);
+    return { status: res.status, reason, ok };
   } catch {
-    return { ok: false, status: 0 };
+    return { status: 0, reason: null, ok: false };
   }
+}
+
+/** Ergebnis für die Website: gesendet, sicher nicht gesendet, Ausgang unklar, nicht verfügbar oder Konfigurationsfehler */
+export type DeliveryOutcome = "sent" | "not-sent" | "uncertain" | "busy" | "unavailable" | "config";
+
+export function classify(r: DeliveryResult): DeliveryOutcome {
+  if (r.ok) return "sent";
+  // 2xx ohne ok:true für diese Nummer: Annahme nicht nachweisbar
+  if (r.status >= 200 && r.status < 300) return "uncertain";
+  if (r.status === 0 || r.status === 504 || r.status === 524) return "uncertain";
+  if (r.status === 502) return "not-sent";
+  if (r.status === 429) return "busy";
+  if (r.status === 401 || r.status === 403 || r.status === 422) return "config";
+  return "unavailable";
 }
 
 export { hmacHex };

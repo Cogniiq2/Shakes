@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import { catalogue, toSummary } from "@/lib/catalogue";
 import { buildOrder, deliveryQuote, LIMITS, normalizeCustomer, normalizeItems, orderId, validateCustomer, validateRequest, type OrderCustomer } from "@/lib/order/model";
 import { esc, orderSubject, renderOrderHtml, renderOrderText } from "@/lib/order/email";
-import { deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
+import { classify, deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
 
 const byId = new Map(catalogue.all().map((v) => [v.id, toSummary(v)]));
 const customer: OrderCustomer = { name: "Erika Muster", company: "", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456", email: "erika@example.de", message: "Bitte in den Keller.\nKlingel: Muster" };
@@ -111,29 +111,49 @@ describe("Bestellanfrage: E-Mail an die Inhaber", () => {
   });
 });
 
-describe("Bestellanfrage: Webhook", () => {
-  it("nur https-Ziele (lokal http://localhost); ohne URL nicht eingerichtet", () => {
+const SECRET = "a".repeat(64);
+const hook = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
+
+describe("Bestellanfrage: n8n „E-Mail direkt“ (Phase 1)", () => {
+  it("fail closed: URL UND starkes Geheimnis (≥ 32 Zeichen) sind Pflicht, nur https, keine Zugangsdaten in der URL", () => {
     expect(webhookConfig({})).toBeNull();
-    expect(webhookConfig({ ORDER_WEBHOOK_URL: "http://example.com/hook" })).toBeNull();
-    expect(webhookConfig({ ORDER_WEBHOOK_URL: "nicht-url" })).toBeNull();
-    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://hook.example.com/x", ORDER_WEBHOOK_SECRET: " s " })).toEqual({ url: "https://hook.example.com/x", secret: "s" });
-    expect(webhookConfig({ ORDER_WEBHOOK_URL: "http://localhost:9999/x" })?.url).toBe("http://localhost:9999/x");
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://n8n.example.com/webhook/x" })).toBeNull();
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://n8n.example.com/webhook/x", ORDER_WEBHOOK_SECRET: "zu-kurz" })).toBeNull();
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://n8n.example.com/webhook/x", ORDER_WEBHOOK_SECRET: "a b".repeat(20) })).toBeNull();
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "http://n8n.example.com/webhook/x", ORDER_WEBHOOK_SECRET: SECRET })).toBeNull();
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://u:p@n8n.example.com/webhook/x", ORDER_WEBHOOK_SECRET: SECRET })).toBeNull();
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://n8n.example.com/webhook/x", ORDER_WEBHOOK_SECRET: ` ${SECRET} ` })).toEqual({ url: "https://n8n.example.com/webhook/x", secret: SECRET });
+    expect(webhookConfig({ ORDER_WEBHOOK_URL: "http://localhost:9999/x", ORDER_WEBHOOK_SECRET: SECRET })?.url).toBe("http://localhost:9999/x");
   });
-  it("sendet JSON mit Ereignis, Idempotenz-Schlüssel und prüfbarer HMAC-Signatur", async () => {
-    let seen: { url: string; init: RequestInit } | null = null;
-    const fake = (async (url: string, init: RequestInit) => { seen = { url, init }; return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
-    const payload = { type: "order.request", version: 1, id: "SV-1" } as unknown as WebhookPayload;
-    const r = await deliver({ url: "https://hook.example.com/x", secret: "geheim" }, payload, fake);
-    expect(r).toEqual({ ok: true, status: 204 });
-    const h = seen!.init.headers as Record<string, string>;
-    expect(h["idempotency-key"]).toBe("SV-1");
-    expect(h["x-sv-signature"]).toBe(`sha256=${createHmac("sha256", "geheim").update(seen!.init.body as string).digest("hex")}`);
-    expect(seen!.init.redirect).toBe("error");
+  it("sendet X-SV-Webhook-Token (Header Auth), die bisherigen Ereignis-/Vorgangs-Header und die HMAC-Signatur, ohne Weiterleitungen", async () => {
+    let seen: RequestInit | null = null;
+    const fake = (async (_u: string, init: RequestInit) => { seen = init; return Response.json({ ok: true, status: "smtp_accepted", id: "SV-270105-ABCD" }); }) as unknown as typeof fetch;
+    const payload = { type: "order.request", version: 1, id: "SV-270105-ABCD" } as unknown as WebhookPayload;
+    expect(await deliver({ url: "https://n8n.example.com/webhook/x", secret: SECRET }, payload, fake)).toEqual({ status: 200, reason: "smtp_accepted", ok: true });
+    const h = seen!.headers as Record<string, string>;
+    expect(h["x-sv-webhook-token"]).toBe(SECRET);
+    expect([h["x-sv-event"], h["x-sv-delivery"], h["idempotency-key"]]).toEqual(["order.request", "SV-270105-ABCD", "SV-270105-ABCD"]);
+    expect(h["x-sv-signature"]).toBe(`sha256=${createHmac("sha256", SECRET).update(seen!.body as string).digest("hex")}`);
+    expect(seen!.redirect).toBe("error");
   });
-  it("Fehler und Zeitüberschreitung des Webhooks werden als nicht zugestellt gemeldet", async () => {
+  it("Erfolg nur bei 2xx mit ok:true für genau diese Nummer (= SMTP hat angenommen)", async () => {
+    const p = { id: "SV-270105-ABCD" } as WebhookPayload;
+    const cfg = { url: "https://n8n.example.com/webhook/x", secret: SECRET };
+    expect(classify(await deliver(cfg, p, hook(200, { ok: true, status: "smtp_accepted", id: "SV-270105-ABCD" })))).toBe("sent");
+    expect(classify(await deliver(cfg, p, hook(200, { ok: true, id: "SV-270105-WXYZ" })))).toBe("uncertain");
+    expect(classify(await deliver(cfg, p, hook(200, { ok: false })))).toBe("uncertain");
+    expect(classify(await deliver(cfg, p, hook(502, { ok: false, status: "smtp_failed_or_uncertain" })))).toBe("not-sent");
+    expect(classify(await deliver(cfg, p, hook(422, { ok: false, status: "invalid_request_or_configuration" })))).toBe("config");
+    expect(classify(await deliver(cfg, p, hook(403, { message: "Authorization data is wrong!" })))).toBe("config");
+    expect(classify(await deliver(cfg, p, hook(429, {})))).toBe("busy");
+    expect(classify(await deliver(cfg, p, hook(404, {})))).toBe("unavailable");
+  });
+  it("Zeitüberschreitung oder Verbindungsabbruch = Ausgang unklar (die E-Mail kann trotzdem versendet worden sein)", async () => {
     const down = (async () => { throw new Error("offline"); }) as unknown as typeof fetch;
-    expect(await deliver({ url: "https://hook.example.com/x", secret: null }, {} as WebhookPayload, down)).toEqual({ ok: false, status: 0 });
-    const err = (async () => new Response("x", { status: 500 })) as unknown as typeof fetch;
-    expect(await deliver({ url: "https://hook.example.com/x", secret: null }, {} as WebhookPayload, err)).toEqual({ ok: false, status: 500 });
+    const r = await deliver({ url: "https://n8n.example.com/webhook/x", secret: SECRET }, { id: "x" } as WebhookPayload, down);
+    expect(r).toEqual({ status: 0, reason: null, ok: false });
+    expect(classify(r)).toBe("uncertain");
+    const slow = ((_u: string, init: RequestInit) => new Promise((_, reject) => init.signal!.addEventListener("abort", () => reject(new Error("abort"))))) as unknown as typeof fetch;
+    expect(classify(await deliver({ url: "https://n8n.example.com/webhook/x", secret: SECRET }, { id: "x" } as WebhookPayload, slow, 50))).toBe("uncertain");
   });
 });

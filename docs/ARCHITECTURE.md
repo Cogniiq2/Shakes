@@ -88,7 +88,7 @@ line and no component changes. Client components never import the full data set;
 | `NEXT_PUBLIC_SITE_URL` | The confirmed public origin, for example `https://www.example.de`. **Required for production**: the build fails without it or with an invalid value. Optional on previews (defaults to `http://localhost:3000`); set it to the preview URL if social previews should work there |
 | `NEXT_STATIC_EXPORT=1` | Optional static export to `/out` (`npm run build:static`). Redirects and headers from `next.config.ts` do not apply there, and the order endpoint cannot run there |
 | `ORDER_WEBHOOK_URL` (secret, runtime) | Target for order requests from `/bestellung/` (`app/api/bestellung/route.ts`). Unset = the form shows phone and email instead. See `docs/ORDER-WEBHOOK.md` |
-| `ORDER_WEBHOOK_SECRET` (secret, runtime) | Optional HMAC key; requests then carry `X-SV-Signature` |
+| `ORDER_WEBHOOK_SECRET` (secret, runtime) | **Required** (≥ 32 chars): sent as `X-SV-Webhook-Token` (n8n Header Auth); also keys the `X-SV-Signature` HMAC. Without it the form fails closed |
 
 The only secrets are the two webhook values above, set as Cloudflare Worker secrets (never in the repository). Nothing needs a `.env` file.
 
@@ -114,7 +114,7 @@ npm run og                # rebuild the social preview image
 
 ## Order requests
 
-Merkliste (localStorage, IDs + quantities) → `/bestellung/` (`components/order/OrderForm.tsx`) → `POST /api/bestellung/` (the only server route). The route validates (`lib/order/model.ts`), recalculates every amount from the catalogue, renders the owners' email (`lib/order/email.ts`) and posts it to the webhook (`lib/order/webhook.ts`). Nothing is stored server-side. Details and payload: `docs/ORDER-WEBHOOK.md`.
+Merkliste (localStorage, IDs + quantities) → `/bestellung/` (`components/order/OrderForm.tsx`) → `POST /api/bestellung/` (the only server route). The route validates (`lib/order/model.ts`), recalculates every amount from the catalogue, renders the owners' email (`lib/order/email.ts`) and posts it once to the n8n workflow "E-Mail direkt" (`lib/order/webhook.ts`), which answers 200 only after SMTP accepted the email. No queue, no automatic retry. Nothing is stored server-side. Details and payload: `docs/ORDER-WEBHOOK.md`.
 
 ## Module boundaries
 

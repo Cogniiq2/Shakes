@@ -4,12 +4,15 @@
  * Schutz: nur gleiche Herkunft (Origin), JSON mit Größenlimit, Honigtopf- und Zeitprüfung, einfache
  * Drosselung je Isolate, vollständige serverseitige Prüfung. Preise, Pfand und Liefergebühr werden aus dem
  * Katalog neu berechnet. Personenbezogene Daten werden nicht gespeichert und nicht protokolliert.
+ *
+ * Phase 1 „E-Mail direkt“: genau EIN Aufruf des n8n-Workflows je Absenden, keine automatische Wiederholung,
+ * keine Warteschlange. Erfolg nur, wenn n8n die SMTP-Annahme mit 2xx bestätigt.
  */
 import { catalogue, packLabel, toSummary } from "@/lib/catalogue";
 import { isProduction, site } from "@/lib/site";
 import { buildOrder, LIMITS, orderId, validateRequest } from "@/lib/order/model";
 import { orderSubject, renderOrderHtml, renderOrderText } from "@/lib/order/email";
-import { deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
+import { classify, deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
 
 const byId = new Map(catalogue.all().map((v) => [v.id, toSummary(v)]));
 
@@ -48,6 +51,7 @@ export async function POST(request: Request): Promise<Response> {
   if (Object.keys(result.errors).length) return json(422, { ok: false, error: "validation", fields: result.errors });
   if (result.tooFast) return json(400, { ok: false, error: "too-fast" });
 
+  // Fail closed: ohne gültige URL UND starkes Geheimnis keine Annahme (Kontakt-Alternative im Browser)
   const cfg = webhookConfig(process.env);
   if (!cfg) return json(503, { ok: false, error: "not-configured" });
 
@@ -80,12 +84,12 @@ export async function POST(request: Request): Promise<Response> {
     },
   };
 
-  const sent = await deliver(cfg, payload);
-  if (!sent.ok) {
-    console.error(`Bestellanfrage ${order.id}: Webhook antwortete mit ${sent.status || "keiner Verbindung"}`);
-    return json(502, { ok: false, error: "delivery" });
-  }
-  return json(200, { ok: true, id: order.id, totalCents: order.totalCents, deliveryFeeCents: order.delivery.feeCents });
+  const outcome = classify(await deliver(cfg, payload));
+  if (outcome === "sent") return json(200, { ok: true, id: order.id, totalCents: order.totalCents, deliveryFeeCents: order.delivery.feeCents });
+  // Nur Vorgangsnummer und Ergebnis protokollieren, keine personenbezogenen Daten
+  if (outcome !== "busy") console.error(`Bestellanfrage ${order.id}: ${outcome}`);
+  const status = { "not-sent": 502, uncertain: 504, busy: 429, unavailable: 503, config: 502 }[outcome];
+  return json(status, { ok: false, error: outcome, id: outcome === "uncertain" ? order.id : null });
 }
 
 export function GET(): Response {

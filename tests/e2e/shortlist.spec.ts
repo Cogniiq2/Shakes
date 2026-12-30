@@ -96,6 +96,43 @@ test.describe("Bestellanfrage", () => {
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
   });
 
+  test("Doppelklick sendet genau einmal; unklarer Ausgang wird ehrlich gemeldet und nicht automatisch wiederholt", async ({ page }) => {
+    await page.goto("/merkliste/");
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
+    await page.goto("/bestellung/", { waitUntil: "networkidle" });
+    await fill(page);
+    let calls = 0;
+    await page.route("**/api/bestellung/", async (route) => {
+      calls++;
+      await new Promise((r) => setTimeout(r, 400));
+      await route.fulfill({ status: 504, contentType: "application/json", body: JSON.stringify({ ok: false, error: "uncertain", id: "SV-270105-UNKL" }) });
+    });
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).dblclick();
+    const alert = page.getByRole("complementary", { name: "Ihre Bestellung" }).getByRole("alert");
+    await expect(alert).toContainText("sie wurde möglicherweise zugestellt");
+    await expect(alert).toContainText("Vorgang SV-270105-UNKL");
+    await expect(alert.getByRole("link", { name: /0921/ })).toBeVisible();
+    expect(calls).toBe(1);
+    // Erneutes Absenden fragt nach; Abbrechen sendet nichts
+    page.once("dialog", (d) => { expect(d.message()).toContain("möglicherweise schon bei uns angekommen"); void d.dismiss(); });
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    await page.waitForTimeout(600);
+    expect(calls).toBe(1);
+    await expect(page.getByLabel("Vor- und Nachname")).toHaveValue("Erika Muster");
+  });
+
+  test("SMTP nicht angenommen: klare Meldung, Angaben bleiben, kein Erfolg", async ({ page }) => {
+    await page.goto("/merkliste/");
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
+    await page.goto("/bestellung/", { waitUntil: "networkidle" });
+    await fill(page);
+    await page.route("**/api/bestellung/", (route) => route.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ ok: false, error: "not-sent", id: null }) }));
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    await expect(page.getByRole("complementary", { name: "Ihre Bestellung" }).getByRole("alert")).toContainText("konnte nicht per E-Mail an uns zugestellt werden");
+    await expect(page.getByRole("heading", { name: /Vielen Dank/ })).toHaveCount(0);
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).not.toBeNull();
+  });
+
   test("Außerhalb von 10 km: Liefergebühr auf Anfrage; ohne eingerichteten Webhook bleiben die Angaben erhalten", async ({ page }, info) => {
     // Eigene Client-IP je Test: Die Drosselung (5 Anfragen / 10 min / IP) soll Tests nicht gegenseitig beeinflussen
     await page.setExtraHTTPHeaders({ "cf-connecting-ip": `203.0.113.${10 + info.parallelIndex}-${info.project.name}` });

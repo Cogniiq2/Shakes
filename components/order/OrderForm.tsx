@@ -18,7 +18,7 @@ import { site, mailto } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/format";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; id: string | null; name: string } | { kind: "error"; reason: "not-configured" | "delivery" | "rate-limit" | "network" | "validation" | "too-fast" };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; id: string | null; name: string } | { kind: "error"; reason: "not-configured" | "delivery" | "not-sent" | "uncertain" | "unavailable" | "rate-limit" | "network" | "validation" | "too-fast"; id?: string | null };
 
 const EMPTY: OrderCustomer = { name: "", company: "", street: "", postalCode: "", city: "", phone: "", email: "", message: "" };
 const DRAFT_KEY = "schakes-bestellung-entwurf:v1";
@@ -38,6 +38,8 @@ export function OrderForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [honeypot, setHoneypot] = useState("");
   const startedAt = useRef(0);
+  // Sperre gegen Doppelklick: greift sofort, auch bevor React den Status „sending“ gerendert hat
+  const inFlight = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export function OrderForm() {
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
-    if (status.kind === "sending" || !summary) return;
+    if (inFlight.current || status.kind === "sending" || !summary) return;
     const customer = normalizeCustomer(c);
     const found = validateCustomer(customer);
     setErrors(found);
@@ -76,6 +78,9 @@ export function OrderForm() {
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
+    // Nach unklarem Ausgang nicht stillschweigend erneut senden: Die erste Anfrage kann bereits angekommen sein
+    if (status.kind === "error" && (status.reason === "uncertain" || status.reason === "network") && !window.confirm("Ihre letzte Anfrage ist möglicherweise schon bei uns angekommen. Trotzdem erneut senden? Im Zweifel rufen Sie uns bitte kurz an.")) return;
+    inFlight.current = true;
     setStatus({ kind: "sending" });
     try {
       const res = await fetch("/api/bestellung/", {
@@ -84,6 +89,7 @@ export function OrderForm() {
         body: JSON.stringify({ items: summary.lines.map((l) => ({ id: l.variant.id, qty: l.qty })), customer, website: honeypot, startedAt: startedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string | null; error?: string; fields?: FieldErrors };
+      inFlight.current = false;
       if (res.ok && data.ok) {
         track("order_request_sent");
         setStatus({ kind: "sent", id: data.id ?? null, name: customer.name });
@@ -95,8 +101,11 @@ export function OrderForm() {
       if (res.status === 422 && data.fields) { setErrors(data.fields); setStatus({ kind: "error", reason: "validation" }); return; }
       // Zeitstempel erneuern: Ein zweiter Klick nach kurzer Zeit geht dann durch
       if (data.error === "too-fast") { startedAt.current = Date.now() - LIMITS.minFillMs; setStatus({ kind: "error", reason: "too-fast" }); return; }
-      setStatus({ kind: "error", reason: res.status === 503 ? "not-configured" : res.status === 429 ? "rate-limit" : "delivery" });
+      const reason = data.error === "not-configured" ? "not-configured" : data.error === "not-sent" ? "not-sent" : data.error === "uncertain" ? "uncertain" : data.error === "unavailable" ? "unavailable" : res.status === 429 ? "rate-limit" : "delivery";
+      setStatus({ kind: "error", reason, id: data.id ?? null });
     } catch {
+      inFlight.current = false;
+      // Antwort nicht erhalten: Die Anfrage kann trotzdem angekommen sein
       setStatus({ kind: "error", reason: "network" });
     }
   }
@@ -229,11 +238,15 @@ function ErrorNote({ status }: { status: Status }) {
     "rate-limit": "Es wurden gerade mehrere Anfragen gesendet. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
     "not-configured": "Das Online-Formular ist gerade nicht verfügbar. Ihre Angaben bleiben erhalten – bitte rufen Sie uns an oder schreiben Sie uns.",
     delivery: "Ihre Anfrage konnte gerade nicht zugestellt werden. Ihre Angaben bleiben erhalten – bitte versuchen Sie es erneut oder rufen Sie uns an.",
-    network: "Keine Verbindung. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    network: "Die Verbindung wurde unterbrochen. Ihre Anfrage ist möglicherweise trotzdem bei uns angekommen – bitte rufen Sie uns kurz an, bevor Sie erneut senden.",
+    "not-sent": "Ihre Anfrage konnte nicht per E-Mail an uns zugestellt werden. Ihre Angaben bleiben erhalten – bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
+    uncertain: "Wir konnten nicht feststellen, ob Ihre Anfrage bei uns angekommen ist – sie wurde möglicherweise zugestellt. Bitte rufen Sie uns kurz an, bevor Sie erneut senden, damit sie nicht doppelt bei uns eingeht.",
+    unavailable: "Unser Bestellsystem ist gerade nicht erreichbar. Ihre Angaben bleiben erhalten – bitte versuchen Sie es später erneut oder rufen Sie uns an.",
   }[status.reason];
   return (
     <div role="alert" className="mt-4 rounded-[10px] border border-ivory/20 bg-ivory/[0.07] px-4 py-3 text-[0.86rem] leading-relaxed">
       <p>{text}</p>
+      {status.reason === "uncertain" && status.id && <p className="mt-1 text-[0.8rem] text-ivory/70">Vorgang {status.id}</p>}
       {status.reason !== "validation" && status.reason !== "too-fast" && (
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
           <a href={site.phone.href} className="inline-flex items-center gap-1.5 tabular-nums underline underline-offset-4"><Phone className="size-3.5" aria-hidden />{site.phone.display}</a>
