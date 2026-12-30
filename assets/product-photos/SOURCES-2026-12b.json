@@ -1007,8 +1007,8 @@
       }
     ],
     "rights": "Die Inhaber haben die Verwendung dieser Bilder am 28.12.2026 freigegeben (Mitteilung des Projektverantwortlichen). Kunde meldet Händlerfreigabe für Produktbilder; nicht individuell bestätigt. Quellbedingungen und Bearbeitungserlaubnis vor Veröffentlichung prüfen.",
-    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert",
-    "storedMaster": "als verlustfreies WebP gespeichert (sichtbare Pixel identisch)",
+    "processing": "Weiße Sticker-Kontur des Herstellermotivs entfernt (vom transparenten Rand aus nur reinweiße Pixel ≥ 250 freigestellt, Restflächen außerhalb der Flasche entfernt) – für ein einheitliches Erscheinungsbild; Flasche und Etikett unverändert, WebP",
+    "storedMaster": "Verlustfreies WebP nach Entfernen der Kontur (Original per imageUrl/originalSha256 nachvollziehbar)",
     "reviewed": "2026-12-28: Marke, Sorte, Füllmenge, Material, Gebinde und Etikett visuell mit dem Katalogartikel abgeglichen"
   },
   "bionade-kraeuter-12x0-33l": {
@@ -1029,8 +1029,8 @@
       }
     ],
     "rights": "Die Inhaber haben die Verwendung dieser Bilder am 28.12.2026 freigegeben (Mitteilung des Projektverantwortlichen). Kunde meldet Händlerfreigabe für Produktbilder; nicht individuell bestätigt. Quellbedingungen und Bearbeitungserlaubnis vor Veröffentlichung prüfen.",
-    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert",
-    "storedMaster": "als verlustfreies WebP gespeichert (sichtbare Pixel identisch)",
+    "processing": "Weiße Sticker-Kontur des Herstellermotivs entfernt (vom transparenten Rand aus nur reinweiße Pixel ≥ 250 freigestellt, Restflächen außerhalb der Flasche entfernt) – für ein einheitliches Erscheinungsbild; Flasche und Etikett unverändert, WebP",
+    "storedMaster": "Verlustfreies WebP nach Entfernen der Kontur (Original per imageUrl/originalSha256 nachvollziehbar)",
     "reviewed": "2026-12-28: Marke, Sorte, Füllmenge, Material, Gebinde und Etikett visuell mit dem Katalogartikel abgeglichen"
   },
   "bionade-litschi-12x0-33l": {
@@ -1051,8 +1051,8 @@
       }
     ],
     "rights": "Die Inhaber haben die Verwendung dieser Bilder am 28.12.2026 freigegeben (Mitteilung des Projektverantwortlichen). Kunde meldet Händlerfreigabe für Produktbilder; nicht individuell bestätigt. Quellbedingungen und Bearbeitungserlaubnis vor Veröffentlichung prüfen.",
-    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert",
-    "storedMaster": "als verlustfreies WebP gespeichert (sichtbare Pixel identisch)",
+    "processing": "Weiße Sticker-Kontur des Herstellermotivs entfernt (vom transparenten Rand aus nur reinweiße Pixel ≥ 250 freigestellt, Restflächen außerhalb der Flasche entfernt) – für ein einheitliches Erscheinungsbild; Flasche und Etikett unverändert, WebP",
+    "storedMaster": "Verlustfreies WebP nach Entfernen der Kontur (Original per imageUrl/originalSha256 nachvollziehbar)",
     "reviewed": "2026-12-28: Marke, Sorte, Füllmenge, Material, Gebinde und Etikett visuell mit dem Katalogartikel abgeglichen"
   },
   "bionade-zitrone-bergamotte-12x0-33l": {
@@ -1073,8 +1073,8 @@
       }
     ],
     "rights": "Die Inhaber haben die Verwendung dieser Bilder am 28.12.2026 freigegeben (Mitteilung des Projektverantwortlichen). Kunde meldet Händlerfreigabe für Produktbilder; nicht individuell bestätigt. Quellbedingungen und Bearbeitungserlaubnis vor Veröffentlichung prüfen.",
-    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert",
-    "storedMaster": "als verlustfreies WebP gespeichert (sichtbare Pixel identisch)",
+    "processing": "Weiße Sticker-Kontur des Herstellermotivs entfernt (vom transparenten Rand aus nur reinweiße Pixel ≥ 250 freigestellt, Restflächen außerhalb der Flasche entfernt) – für ein einheitliches Erscheinungsbild; Flasche und Etikett unverändert, WebP",
+    "storedMaster": "Verlustfreies WebP nach Entfernen der Kontur (Original per imageUrl/originalSha256 nachvollziehbar)",
     "reviewed": "2026-12-28: Marke, Sorte, Füllmenge, Material, Gebinde und Etikett visuell mit dem Katalogartikel abgeglichen"
   },
   "coca-cola-light-20x0-5l": {

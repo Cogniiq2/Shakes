@@ -159,10 +159,10 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
     expect(map["4912"]).toBeUndefined();
   });
 
-  it("Bildimport 2026-12b: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", () => {
-    const sources = JSON.parse(readFileSync("assets/product-photos/SOURCES-2026-12b.json", "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string }>;
+  it.each([["2026-12b", 143], ["2026-12c", 30]])("Bildimport %s: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", (batch, count) => {
+    const sources = JSON.parse(readFileSync(`assets/product-photos/SOURCES-${batch}.json`, "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string }>;
     const map = imageMap as Record<string, string>;
-    expect(Object.keys(sources).length).toBe(143);
+    expect(Object.keys(sources).length).toBe(count);
     for (const [asset, s] of Object.entries(sources)) {
       const v = catalogue.bySlug(asset);
       expect(v?.id, asset).toBe(s.variantId);
@@ -173,8 +173,10 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
       expect(s.rights.length, asset).toBeGreaterThan(20);
       expect(s.processing.length, asset).toBeGreaterThan(10);
     }
-    // Die zweite Plassenburg-Sorte mit Nummer 4912 (Traube rot/weiß) bleibt ohne Bild
-    expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-traube-rot-weiss")?.image).toBeNull();
+  });
+
+  it("Artikelnummer 4912: beide Plassenburg-Artikel tragen jeweils ihr eigenes Bild", () => {
+    expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-traube-rot-weiss")?.image?.asset).toBe("plassenburg-traube-rot-weiss-6x1l");
     expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-johannisbeer-schwarz")?.image?.asset).toBe("plassenburg-johannisbeer-schwarz-6x1l");
   });
 });
