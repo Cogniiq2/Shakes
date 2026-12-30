@@ -72,9 +72,9 @@ test.describe("Produktseite", () => {
     await page.goto("/sortiment/adelholzener-sanft-12x0-75l/");
     const main = page.locator("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("Adelholzener Sanft");
-    await expect(main).toContainText("12,00 €");
+    await expect(main).toContainText("13,00 €");
     await expect(main).toContainText("zzgl. 3,30 € Pfand");
-    await expect(main).toContainText("1,33 € / L");
+    await expect(main).toContainText("1,44 € / L");
     await expect(main).toContainText("1014");
     await expect(main.getByRole("link", { name: "Telefonisch bestellen" })).toHaveAttribute("href", "tel:+4992180025432");
     const mail = await main.getByRole("link", { name: "Per E-Mail anfragen" }).first().getAttribute("href");
@@ -187,7 +187,7 @@ test("Karussell bei reduzierter Bewegung: bedienbar, ohne Ziehen", async ({ brow
 });
 
 test.describe("Liefergebiet", () => {
-  for (const [plz, text] of [["95444", "Bayreuth: ab 2 Kästen ohne Liefergebühr"], ["95463", "liegt im Umland von Bayreuth"], ["95473", "Das prüfen wir für Sie"], ["80331", "Diese Postleitzahl prüfen wir gern für Sie"], ["12", "fünfstellige Postleitzahl"]]) {
+  for (const [plz, text] of [["95444", "Bayreuth: Liefergebühr 2,50 €, ab 3 Kästen."], ["95463", "Bindlach liegt im Umkreis bis 10 km"], ["95473", "Das prüfen wir für Sie"], ["80331", "Diese Postleitzahl prüfen wir gern für Sie"], ["12", "fünfstellige Postleitzahl"]]) {
     test(`PLZ ${plz} → „${text}“`, async ({ page }) => {
       await page.goto("/liefergebiet/");
       await page.getByLabel("Postleitzahl prüfen").fill(plz);

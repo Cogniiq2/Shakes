@@ -18,6 +18,8 @@ export type AnalyticsEvent =
   | "shortlist_add"
   | "shortlist_copy"
   | "shortlist_email_draft"
+  | "order_checkout_open"
+  | "order_request_sent"
   | "email_draft_open"
   | "phone_click"
   | "postcode_check"

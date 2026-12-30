@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Copy, Mail, Phone, Trash2 } from "lucide-react";
+import { ArrowRight, Check, Copy, Phone, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { VariantSummary } from "@/lib/catalogue/types";
 import { formatCents, materialLabel, packLabel, unitLabel } from "@/lib/catalogue/format";
-import { mailtoHref, summarize, toText } from "@/lib/shortlist/model";
+import { summarize, toText } from "@/lib/shortlist/model";
+import { crateCount } from "@/lib/order/model";
+import { deliveryTerms, feeLine } from "@/lib/delivery";
 import { useShortlist } from "./ShortlistProvider";
 import { QtyStepper } from "./ShortlistButton";
 import { ProductVisual } from "@/components/visual/ProductVisual";
@@ -13,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
-const NOTICE = "Dies ist eine unverbindliche Merkliste. Es wurde noch keine Bestellung übermittelt.";
+const NOTICE = "Ihre Auswahl ist in diesem Browser gespeichert. Im nächsten Schritt geben Sie Lieferadresse und Wünsche an und senden die Bestellanfrage.";
 
 export function ShortlistView() {
   const { entries, ready, setQty, remove, clear } = useShortlist();
@@ -32,11 +34,10 @@ export function ShortlistView() {
 
   const summary = useMemo(() => (catalogue ? summarize(entries, catalogue) : null), [entries, catalogue]);
   const text = summary ? toText(summary, site.priceList.validFromLabel) : "";
-  const mail = summary && summary.lines.length ? mailtoHref(site.email, "Anfrage: Getränke von meiner Merkliste", text) : null;
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`An: ${site.email}\nBetreff: Anfrage: Getränke von meiner Merkliste\n\n${text}`);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       track("shortlist_copy");
       setTimeout(() => setCopied(false), 2600);
@@ -44,7 +45,7 @@ export function ShortlistView() {
   };
 
   if (failed) return <p className="rounded-[12px] border border-line bg-paper p-6 text-muted">Die Katalogdaten konnten nicht geladen werden. Bitte laden Sie die Seite neu oder rufen Sie uns an: <a className="font-semibold text-ink underline underline-offset-4" href={site.phone.href}>{site.phone.display}</a></p>;
-  if (!ready || !summary) return <p className="py-16 text-center text-muted" role="status">Merkliste wird geladen …</p>;
+  if (!ready || !summary) return <p className="grid min-h-[22rem] place-items-center text-center text-muted" role="status">Merkliste wird geladen …</p>;
 
   if (summary.lines.length === 0) {
     return (
@@ -103,18 +104,15 @@ export function ShortlistView() {
             <div className="flex justify-between gap-4 border-t border-ivory/15 pt-3"><dt className="text-ivory/75">Pfand (wird bei Rückgabe erstattet)</dt><dd className="font-semibold">{formatCents(summary.depositCents)}</dd></div>
           </dl>
           {summary.linesWithoutDeposit > 0 && <p className="mt-3 text-[0.8rem] text-ivory/70">Für {summary.linesWithoutDeposit} Artikel ist in der Preisliste kein Pfand ausgewiesen.</p>}
-          <p className="mt-4 text-[0.8rem] leading-relaxed text-ivory/70">Richtwerte laut Preisliste, gültig ab {site.priceList.validFromLabel}. Lieferkonditionen und endgültiger Betrag werden bei der Bestellung bestätigt. Nur sortenreine Kästen.</p>
+          <p className="mt-4 text-[0.8rem] leading-relaxed text-ivory/70">Richtwerte laut Preisliste, gültig ab {site.priceList.validFromLabel}. Preise gelten bei Lieferung ab {deliveryTerms.minCrates} Kästen, zzgl. Liefergebühr ({feeLine}). Nur sortenreine Kästen.</p>
+          {crateCount(summary) < deliveryTerms.minCrates && <p className="mt-3 rounded-[10px] bg-amber/20 px-4 py-3 text-[0.82rem] leading-relaxed">Noch {deliveryTerms.minCrates - crateCount(summary)} {deliveryTerms.minCrates - crateCount(summary) === 1 ? "Kasten" : "Kästen"} bis zur Lieferung ab {deliveryTerms.minCrates} Kästen. Sie können trotzdem anfragen – wir besprechen es kurz mit Ihnen.</p>}
 
           <div className="mt-6 grid gap-2.5">
-            {mail ? (
-              <Button href={mail} variant="amber" size="lg" icon={<Mail />} className="w-full" onClick={() => track("shortlist_email_draft")}>E-Mail-Entwurf öffnen</Button>
-            ) : (
-              <p className="rounded-[10px] bg-ivory/10 px-4 py-3 text-[0.86rem] leading-relaxed">Ihre Auswahl ist für einen E-Mail-Link zu lang. Bitte kopieren Sie den Text und fügen Sie ihn in eine E-Mail an {site.email} ein.</p>
-            )}
-            <Button type="button" variant={mail ? "outline-light" : "amber"} size="lg" onClick={copy} icon={copied ? <Check /> : <Copy />} className="w-full">{copied ? "Auswahl kopiert" : "Auswahl kopieren"}</Button>
+            <Button href="/bestellung" variant="amber" size="lg" icon={<ArrowRight />} className="w-full" onClick={() => track("order_checkout_open")}>Weiter zur Bestellanfrage</Button>
             <Button href={site.phone.href} variant="outline-light" size="lg" icon={<Phone />} className="w-full tabular-nums" onClick={() => track("phone_click", { source: "merkliste" })}>{site.phone.display}</Button>
+            <button type="button" onClick={copy} className="mt-1 inline-flex h-11 items-center justify-center gap-2 text-[0.85rem] font-semibold text-ivory/75 underline-offset-4 hover:text-ivory hover:underline">{copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}{copied ? "Auswahl kopiert" : "Auswahl als Text kopieren"}</button>
           </div>
-          <p className="mt-4 text-[0.8rem] leading-relaxed text-ivory/70" role="status" aria-live="polite">{copied ? `Der Text liegt in Ihrer Zwischenablage. Bitte senden Sie ihn an ${site.email}.` : "Der Entwurf öffnet sich in Ihrem eigenen E-Mail-Programm. Über diese Website wird nichts gesendet."}</p>
+          <p className="mt-2 text-[0.8rem] leading-relaxed text-ivory/70" role="status" aria-live="polite">{copied ? "Der Text liegt in Ihrer Zwischenablage." : "Lieferadresse, Telefon und Ihre Nachricht geben Sie im nächsten Schritt an. Verbindlich wird die Bestellung erst mit unserer Bestätigung."}</p>
         </div>
       </aside>
     </div>

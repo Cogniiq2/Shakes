@@ -18,8 +18,8 @@ for (const route of ROUTES) {
   });
 }
 
-test.describe("Kein simulierter Handel in Phase 1", () => {
-  for (const [from, to] of [["/warenkorb/", "/sortiment/"], ["/bestellen/", "/kontakt/"], ["/konto/", "/"], ["/warenkorb", "/sortiment/"], ["/bestellen/danke", "/kontakt/"]]) {
+test.describe("Kein Warenkorb, keine Kasse, kein Kundenkonto", () => {
+  for (const [from, to] of [["/warenkorb/", "/merkliste/"], ["/bestellen/", "/bestellung/"], ["/konto/", "/"], ["/warenkorb", "/merkliste/"], ["/bestellen/danke", "/bestellung/"]]) {
     test(`${from} leitet nach ${to} weiter`, async ({ page }) => {
       await page.goto(from);
       expect(new URL(page.url()).pathname).toBe(to);
@@ -183,9 +183,9 @@ test.describe("SEO-Architektur", () => {
   test("Kategorieseite: H1, Einleitung, strukturierte Liste, Links zu Filter und Lieferung", async ({ page }) => {
     await page.goto("/sortiment/wasser/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mineralwasser liefern lassen in Bayreuth");
-    await expect(page.locator("main")).toContainText("69 Artikel");
+    await expect(page.locator("main")).toContainText("71 Artikel");
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(ld.some((b) => JSON.parse(b)["@type"] === "ItemList" && JSON.parse(b).numberOfItems === 69)).toBe(true);
+    expect(ld.some((b) => JSON.parse(b)["@type"] === "ItemList" && JSON.parse(b).numberOfItems === 71)).toBe(true);
     await expect(page.getByRole("link", { name: "Suchen und filtern" })).toHaveAttribute("href", /kategorie=wasser/);
   });
 });

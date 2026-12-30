@@ -56,9 +56,9 @@ const priceList = "/downloads/schake-volz-preisliste-2027-01.pdf";
 
 /** Pfad-Weiterleitungen, die auf jedem Host gelten (alte Jimdo-Adressen, Prototyp-Routen). */
 const pathRedirects = [
-  // Phase 1 hat keine Bestellstrecke: frühere Prototyp-Routen dürfen nichts mehr ausliefern
-  { source: "/warenkorb/:path*", destination: "/sortiment/", permanent: true },
-  { source: "/bestellen/:path*", destination: "/kontakt/", permanent: true },
+  // Frühere Prototyp-Routen: Bestellt wird über Merkliste → /bestellung/
+  { source: "/warenkorb/:path*", destination: "/merkliste/", permanent: true },
+  { source: "/bestellen/:path*", destination: "/bestellung/", permanent: true },
   { source: "/konto/:path*", destination: "/", permanent: true },
   { source: "/getraenkeplaner/:path*", destination: "/veranstaltungen/#planer", permanent: true },
   // Adressen der bisherigen Website schakesbier.de (Jimdo)

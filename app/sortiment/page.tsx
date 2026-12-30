@@ -24,7 +24,7 @@ export default function SortimentPage() {
               Das Sortiment. <span className="serif-accent text-amber-deep">Vollständig.</span>
             </h1>
             <p className="max-w-md text-[0.98rem] leading-relaxed text-muted">
-              {meta.count} Artikel aus der Preisliste, gültig ab {site.priceList.validFromLabel}. Suchen Sie nach Name, Marke oder Artikelnummer. Bestellt wird telefonisch oder per E-Mail.
+              {meta.count} Artikel aus der Preisliste, gültig ab {site.priceList.validFromLabel}. Suchen Sie nach Name, Marke oder Artikelnummer. Bestellt wird über die Merkliste, telefonisch oder per E-Mail.
             </p>
           </div>
         </div>

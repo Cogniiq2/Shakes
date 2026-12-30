@@ -10,7 +10,7 @@ test.describe("Merkliste", () => {
     await page.getByRole("button", { name: "Auf die Merkliste" }).click();
     await page.getByRole("button", { name: "Menge erhöhen" }).click();
     await expect(page.getByRole("link", { name: /Merkliste, 2 Gebinde/ })).toBeVisible();
-    expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY))!)).toEqual([{ id: "sb-5425", qty: 2, p: 2400 }]);
+    expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY))!)).toEqual([{ id: "sb-5425", qty: 2, p: 2500 }]);
 
     await page.goto("/sortiment/adelholzener-sanft-12x0-75l/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Auf die Merkliste" }).click();
@@ -18,18 +18,14 @@ test.describe("Merkliste", () => {
     await expect(page).toHaveURL(/\/merkliste\/$/);
 
     const main = page.locator("main");
-    await expect(main).toContainText("Dies ist eine unverbindliche Merkliste. Es wurde noch keine Bestellung übermittelt.");
+    await expect(main).toContainText("Ihre Auswahl ist in diesem Browser gespeichert.");
     await expect(main).toContainText("Bayreuther Hell");
-    // 2 × 24,00 + 1 × 12,00 = 60,00 €; Pfand 2 × 3,10 + 3,30 = 9,50 €
+    // Preisliste 01/2027: 2 × 25,00 + 1 × 13,00 = 63,00 €; Pfand 2 × 3,10 + 3,30 = 9,50 €
     const summary = page.getByRole("complementary", { name: "Zusammenfassung" });
-    await expect(summary).toContainText("60,00 €");
+    await expect(summary).toContainText("63,00 €");
     await expect(summary).toContainText("9,50 €");
-    const mail = await summary.getByRole("link", { name: "E-Mail-Entwurf öffnen" }).getAttribute("href");
-    expect(decodeURIComponent(mail!)).toContain("2 × Bayreuther Hell, 20 × 0,5 L (Art.-Nr. 5425)");
-    expect(mail).toMatch(/^mailto:info@getraenkeservice-bayreuth\.de\?subject=/);
-
-    const text = (await main.innerText()).toLowerCase();
-    for (const word of ["bestellnummer", "bestellung abgeschickt", "vielen dank für ihre bestellung", "zur kasse", "bezahlen"]) expect(text).not.toContain(word);
+    await expect(summary).toContainText("Bayreuth 2,50 € · bis 10 km 5 €");
+    await expect(summary.getByRole("link", { name: "Weiter zur Bestellanfrage" })).toHaveAttribute("href", "/bestellung/");
 
     page.once("dialog", (d) => void d.accept());
     await page.getByRole("button", { name: "Merkliste leeren" }).click();
@@ -46,20 +42,99 @@ test.describe("Merkliste", () => {
     const main = page.locator("main");
     await expect(main).toContainText("Adelholzener Sanft");
     await expect(main).toContainText("1 gemerkte Artikel sind nicht mehr im aktuellen Sortiment");
-    await expect(main).toContainText("Preis geändert: beim Merken 11,00 €, jetzt 12,00 €");
-    await expect(page.getByRole("complementary", { name: "Zusammenfassung" })).toContainText("36,00 €");
+    await expect(main).toContainText("Preis geändert: beim Merken 11,00 €, jetzt 13,00 €");
+    await expect(page.getByRole("complementary", { name: "Zusammenfassung" })).toContainText("39,00 €");
     expect(dialog).toBe(false);
   });
+});
 
-  test("lange Auswahl: kein mailto-Link, stattdessen Kopieren", async ({ page }) => {
+test.describe("Bestellanfrage", () => {
+  const fill = async (page: import("@playwright/test").Page) => {
+    const form = page.locator("main form");
+    await form.getByLabel("Vor- und Nachname").fill("Erika Muster");
+    await form.getByLabel("Straße und Hausnummer").fill("Maximilianstraße 1");
+    await form.getByLabel("Postleitzahl").fill("95444");
+    await form.getByLabel("Ort").fill("Bayreuth");
+    await form.getByLabel("Telefon").fill("0921 123456");
+    await form.getByLabel("E-Mail").fill("erika@example.de");
+    await form.getByLabel("Lieferhinweise und Sonderwünsche").fill("Bitte in den Keller, Klingel Muster.");
+  };
+
+  test("Merkliste → Formular: Pflichtfelder, Liefergebühr nach PLZ, Versand ohne Preise vom Browser, Erfolg leert die Merkliste", async ({ page }) => {
     await page.goto("/merkliste/");
-    const ids = await page.evaluate(async () => ((await (await fetch("/search-index.json")).json()) as Array<{ id: string; priceCents: number }>).slice(0, 40).map((v) => ({ id: v.id, qty: 2, p: v.priceCents })));
-    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(ids)] as const);
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 2, p: 2500 }, { id: "sb-1014", qty: 1, p: 1300 }])), KEY);
     await page.reload({ waitUntil: "networkidle" });
-    const summary = page.getByRole("complementary", { name: "Zusammenfassung" });
-    await expect(summary).toContainText("für einen E-Mail-Link zu lang");
-    await expect(summary.getByRole("link", { name: "E-Mail-Entwurf öffnen" })).toHaveCount(0);
-    await expect(summary.getByRole("button", { name: "Auswahl kopieren" })).toBeVisible();
+    await page.getByRole("complementary", { name: "Zusammenfassung" }).getByRole("link", { name: "Weiter zur Bestellanfrage" }).click();
+    await expect(page).toHaveURL(/\/bestellung\/$/);
+
+    const aside = page.getByRole("complementary", { name: "Ihre Bestellung" });
+    await expect(aside).toContainText("Bayreuther Hell");
+    await expect(aside).toContainText("63,00 €");
+    await expect(aside).toContainText("nach PLZ");
+
+    let posted: Record<string, unknown> | null = null;
+    await page.route("**/api/bestellung/", async (route) => {
+      posted = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, id: "SV-270105-TEST" }) });
+    });
+
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    await expect(page.locator("main")).toContainText("Bitte geben Sie Ihren Namen an.");
+    await expect(page.getByLabel("Vor- und Nachname")).toBeFocused();
+    expect(posted).toBeNull();
+
+    await fill(page);
+    await expect(page.locator("main")).toContainText("Stadtgebiet Bayreuth: Liefergebühr 2,50 €");
+    // 63,00 + 9,50 Pfand + 2,50 Liefergebühr
+    await expect(aside).toContainText("75,00 €");
+
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    await expect(page.getByRole("heading", { name: "Vielen Dank, Erika." })).toBeVisible();
+    await expect(page.locator("main")).toContainText("Vorgang SV-270105-TEST");
+    expect(posted).toMatchObject({ items: [{ id: "sb-5425", qty: 2 }, { id: "sb-1014", qty: 1 }], customer: { name: "Erika Muster", postalCode: "95444", phone: "0921 123456" }, website: "" });
+    expect(JSON.stringify(posted)).not.toMatch(/priceCents|goodsCents|"p":/);
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+  });
+
+  test("Außerhalb von 10 km: Liefergebühr auf Anfrage; ohne eingerichteten Webhook bleiben die Angaben erhalten", async ({ page }, info) => {
+    // Eigene Client-IP je Test: Die Drosselung (5 Anfragen / 10 min / IP) soll Tests nicht gegenseitig beeinflussen
+    await page.setExtraHTTPHeaders({ "cf-connecting-ip": `203.0.113.${10 + info.parallelIndex}-${info.project.name}` });
+    await page.goto("/merkliste/");
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
+    await page.goto("/bestellung/", { waitUntil: "networkidle" });
+    await fill(page);
+    await page.getByLabel("Postleitzahl").fill("91289");
+    await expect(page.locator("main")).toContainText("die Liefergebühr nennen wir Ihnen bei der Bestätigung");
+    await expect(page.getByRole("complementary", { name: "Ihre Bestellung" })).toContainText("Gesamt ohne Liefergebühr");
+    await page.waitForTimeout(2200);
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    const alert = page.getByRole("complementary", { name: "Ihre Bestellung" }).getByRole("alert");
+    await expect(alert).toContainText("Das Online-Formular ist gerade nicht verfügbar");
+    await expect(alert.getByRole("link", { name: /0921/ })).toHaveAttribute("href", "tel:+4992180025432");
+    await expect(page.getByLabel("Vor- und Nachname")).toHaveValue("Erika Muster");
+    expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).not.toBeNull();
+  });
+
+  test("Schnittstelle: gleiche Herkunft, JSON, Prüfung, Honigtopf, Drosselung, nur POST", async ({ request, baseURL }, info) => {
+    const origin = new URL(baseURL!).origin;
+    const ip = `198.51.100.${info.project.name === "mobile" ? 2 : 1}-${Date.now()}`;
+    const ok = { items: [{ id: "sb-5425", qty: 3 }], customer: { name: "Erika Muster", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456" }, website: "", startedAt: Date.now() - 60_000 };
+    expect((await request.post("/api/bestellung/", { data: ok })).status()).toBe(403);
+    expect((await request.post("/api/bestellung/", { data: ok, headers: { origin: "https://evil.example", "cf-connecting-ip": ip } })).status()).toBe(403);
+    expect((await request.post("/api/bestellung/", { data: "x=1", headers: { origin, "cf-connecting-ip": ip, "content-type": "application/x-www-form-urlencoded" } })).status()).toBe(415);
+    const invalid = await request.post("/api/bestellung/", { data: { ...ok, customer: { ...ok.customer, phone: "" } }, headers: { origin, "cf-connecting-ip": ip } });
+    expect(invalid.status()).toBe(422);
+    expect((await invalid.json()).fields).toHaveProperty("phone");
+    const bot = await request.post("/api/bestellung/", { data: { ...ok, website: "spam" }, headers: { origin, "cf-connecting-ip": ip } });
+    expect(await bot.json()).toEqual({ ok: true, id: null });
+    expect((await request.post("/api/bestellung/", { data: { ...ok, startedAt: Date.now() }, headers: { origin, "cf-connecting-ip": ip } })).status()).toBe(400);
+    const notConfigured = await request.post("/api/bestellung/", { data: ok, headers: { origin, "cf-connecting-ip": ip } });
+    expect(notConfigured.status()).toBe(503);
+    expect(notConfigured.headers()["cache-control"]).toBe("no-store");
+    // 5 gezählte Anfragen sind verbraucht (422, Bot, zu schnell, 503 + diese): die nächste wird gedrosselt
+    expect((await request.post("/api/bestellung/", { data: ok, headers: { origin, "cf-connecting-ip": ip } })).status()).toBe(503);
+    expect((await request.post("/api/bestellung/", { data: ok, headers: { origin, "cf-connecting-ip": ip } })).status()).toBe(429);
+    expect((await request.get("/api/bestellung/")).status()).toBe(405);
   });
 });
 
@@ -84,7 +159,7 @@ test.describe("Sortiment: Liste, Vergleich, geteilte Links", () => {
     const dialog = page.getByRole("dialog", { name: "Vergleich" });
     await expect(dialog).toBeVisible();
     for (const row of ["Marke", "Gebinde", "Inhalt gesamt", "Preis je Liter", "Pfand", "Material", "Pfandart"]) await expect(dialog.getByRole("rowheader", { name: row, exact: true })).toBeVisible();
-    await expect(dialog).toContainText("1,33 € / L");
+    await expect(dialog).toContainText("1,44 € / L");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });

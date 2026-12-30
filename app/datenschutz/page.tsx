@@ -5,7 +5,7 @@ import { company } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
-  description: "Datenschutzhinweise der Getränkeservice Schake und Volz GmbH: keine Cookies, kein Tracking, keine Formularübertragung; die Merkliste bleibt lokal in Ihrem Browser.",
+  description: "Datenschutzhinweise der Getränkeservice Schake und Volz GmbH: keine Cookies, kein Tracking; Daten einer Bestellanfrage verwenden wir nur für Ihre Bestellung.",
   alternates: { canonical: "/datenschutz/" },
 };
 
@@ -21,7 +21,7 @@ export default function DatenschutzPage() {
       note={
         isProduction ? undefined : (
           <>
-            <strong>Nur in der Vorschau sichtbar:</strong> Dieser Text beschreibt die Technik der Website zutreffend, ist aber nicht rechtlich geprüft. Vor Veröffentlichung sind der Hosting-Anbieter samt Auftragsverarbeitungsvertrag zu bestätigen und der Text durch eine Fachperson freizugeben.
+            <strong>Nur in der Vorschau sichtbar:</strong> Dieser Text beschreibt die Technik der Website zutreffend, ist aber nicht rechtlich geprüft. Vor Veröffentlichung sind der Hosting-Anbieter und der Dienst, der Bestellanfragen per E-Mail zustellt (Webhook), jeweils samt Auftragsverarbeitungsvertrag zu bestätigen und namentlich zu nennen, und der Text ist durch eine Fachperson freizugeben.
           </>
         )
       }
@@ -40,8 +40,8 @@ export default function DatenschutzPage() {
       <h2>2. Das Wichtigste in Kürze</h2>
       <ul>
         <li>Diese Website setzt keine Cookies und nutzt keine Analyse-, Werbe- oder Tracking-Dienste.</li>
-        <li>Es gibt kein Kundenkonto und keine Online-Bestellung.</li>
-        <li>Die Website überträgt keine Formulareingaben an uns. Suche, Filter, Vergleich, Merkliste und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
+        <li>Es gibt kein Kundenkonto und keine Online-Zahlung.</li>
+        <li>Übertragen werden nur die Angaben, die Sie mit einer Bestellanfrage ausdrücklich absenden (Abschnitt 4). Suche, Filter, Vergleich, Merkliste und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
         <li>Schriften, Bilder und die Preisliste werden von derselben Domain geladen, nicht von Drittanbietern.</li>
       </ul>
 
@@ -51,16 +51,21 @@ export default function DatenschutzPage() {
       </p>
       <p>Die Website wird über das Netzwerk von Cloudflare ausgeliefert. Dabei können Daten auch auf Servern außerhalb der Europäischen Union verarbeitet werden. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung einschließlich der EU-Standardvertragsklauseln.</p>
 
-      <h2>4. Kontakt per Telefon oder E-Mail</h2>
+      <h2>4. Kontakt und Bestellanfrage</h2>
       <p>
         Wenn Sie uns anrufen oder eine E-Mail schreiben, verarbeiten wir Ihre Angaben (zum Beispiel Name, Telefonnummer, Adresse, Inhalt der Nachricht), um Ihre Anfrage zu beantworten oder Ihre Bestellung auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um eine Bestellung oder deren Vorbereitung geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir speichern diese Daten nur so lange, wie es für die Bearbeitung und aufgrund gesetzlicher Aufbewahrungspflichten erforderlich ist.
       </p>
-      <p>Der E-Mail-Assistent auf dieser Website erstellt lediglich einen Entwurf in Ihrem eigenen E-Mail-Programm. Ihre Eingaben werden dabei nicht an unseren Server übertragen. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Nachricht.</p>
+      <p>Der E-Mail-Assistent auf den Seiten Kontakt und Firmen &amp; Gastronomie erstellt lediglich einen Entwurf in Ihrem eigenen E-Mail-Programm. Ihre Eingaben werden dabei nicht an unseren Server übertragen. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Nachricht.</p>
+      <p>
+        <strong>Bestellanfrage über die Website.</strong> Wenn Sie auf der Seite Bestellanfrage auf „Bestellanfrage senden“ klicken, übertragen wir verschlüsselt Ihre Angaben (Name, gegebenenfalls Firma, Lieferadresse, Telefonnummer, gegebenenfalls E-Mail-Adresse und Ihre Nachricht) zusammen mit den ausgewählten Artikeln und Mengen an unseren Server. Dieser berechnet die Beträge und leitet die Anfrage an einen Dienst weiter, der sie uns als E-Mail zustellt. Auf dem Webserver selbst wird die Anfrage nicht gespeichert. Wir verwenden die Daten ausschließlich, um Ihre Bestellung zu prüfen, mit Ihnen abzustimmen und auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Angabe von Name, Adresse und Telefonnummer ist für die Lieferung erforderlich; ohne sie können wir die Anfrage nicht bearbeiten.
+      </p>
+      <p>Zum Schutz vor automatisiertem Missbrauch prüft der Server die Herkunft der Anfrage und begrenzt die Zahl der Anfragen je IP-Adresse für kurze Zeit; die IP-Adresse wird dafür nur im Arbeitsspeicher gehalten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <p>Damit eingegebene Angaben beim versehentlichen Neuladen nicht verloren gehen, hält Ihr Browser sie bis zum Schließen des Tabs im Sitzungsspeicher (Session Storage); nach dem Absenden werden sie gelöscht.</p>
 
       <h2>5. Speicherung im Browser (Merkliste)</h2>
       <p>Die Website setzt keine Cookies. Beim bloßen Besuch wird nichts in Ihrem Browser gespeichert.</p>
       <p>
-        Nur wenn Sie selbst einen Artikel auf die Merkliste setzen, speichert Ihr Browser diese Auswahl lokal (Local Storage), damit sie beim nächsten Besuch noch vorhanden ist. Gespeichert werden ausschließlich Artikelkennung, Menge und der Preis zum Zeitpunkt des Merkens. Die Daten verlassen Ihr Gerät nicht, enthalten keine Kennung zu Ihrer Person und werden nicht an uns übertragen. Mit „Merkliste leeren“ auf der Seite Merkliste oder über die Einstellungen Ihres Browsers löschen Sie sie jederzeit vollständig.
+        Nur wenn Sie selbst einen Artikel auf die Merkliste setzen, speichert Ihr Browser diese Auswahl lokal (Local Storage), damit sie beim nächsten Besuch noch vorhanden ist. Gespeichert werden ausschließlich Artikelkennung, Menge und der Preis zum Zeitpunkt des Merkens. Die Daten enthalten keine Kennung zu Ihrer Person und werden nur dann an uns übertragen, wenn Sie eine Bestellanfrage absenden. Mit „Merkliste leeren“ auf der Seite Merkliste oder über die Einstellungen Ihres Browsers löschen Sie sie jederzeit vollständig.
       </p>
       <p>Diese Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Merklisten-Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligungsabfrage findet deshalb nicht statt.</p>
 
