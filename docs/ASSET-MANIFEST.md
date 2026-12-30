@@ -22,6 +22,25 @@ Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelis
 
 **Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
 
+## Rest24 image package (2026-12-30, staging only)
+
+Source: the client's "Rest24" package for the 24 open articles (A/B import candidates; the two copies of the ZIP were
+byte-identical; the C reference ZIP was used for identification only). 15 files, all verified (SHA-256, readable,
+article exists, nothing already imaged overwritten), each compared by eye with its article.
+
+**Result: 9 new photos. 261 of 276 articles have a photo (95 %); 15 remain** (`docs/IMAGE-GAPS.md`).
+
+| Article | Treatment |
+| --- | --- |
+| Bad Brambacher Medium / Naturell 9 × 1 l PET, Spritzig / Naturell 12 × 0,7 l glass | Single bottles, background cut out by the pipeline. The 1 l PET render is identical in design to the 0,5 l PET bottle (as with the 1 l Spritzig imported earlier); the source is the 9 × 1 l product page |
+| Kondrauer Prickelnd / Medium 12 × 0,75 l, Prickelnd 20 × 0,5 l (new in 01/2027) | Manufacturer cutouts, unchanged |
+| Krug Bräu Urstoff 20 × 0,5 l | Only the bottle cut from the retailer photo (bottle + glass with retailer logo on a beige gradient); label untouched |
+| König Otto Apfelschorle 20 × 0,5 l | Neutral manufacturer cutout "Apfel Vital" (manufacturer: classic apple spritzer); small original (≈ 304 px after trim), not enlarged |
+
+Not used: NOQ "Still" 1325 (the image is the Extrastill bottle already shown for the separate article 1326),
+Aktien Landbier (variety awaits confirmation), tilted marketing shots (Apfelschorle, Shui), Shui neutral at 234 px,
+the Krug group shot. Provenance: `assets/product-photos/SOURCES-2026-12d.json`.
+
 ## Final product image import (2026-12-30, staging only)
 
 Source: the client's "Letzte 51" package (index + A/B/C ZIPs): 62 files for 50 of the 51 open articles; 1 article (D)

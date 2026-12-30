@@ -120,7 +120,8 @@ describe("Lieferkonditionen (Preisliste 01/2027)", () => {
     const files = execSync("git ls-files app components lib", { encoding: "utf8" }).split("\n").filter((f) => /\.(tsx?|mdx?)$/.test(f));
     for (const f of files) {
       const src = readFileSync(f, "utf8");
-      expect(src, f).not.toMatch(/ohne Liefergebühr|5[–-]15 ?€|5 bis 15 Euro|ab zwei Kästen|ab 2 Kästen/);
+      // „Gesamt ohne Liefergebühr“ ist eine korrekte Summe ohne feste Gebühr, kein Versprechen
+      expect(src, f).not.toMatch(/(?<!Gesamt )ohne Liefergebühr|5[–-]15 ?€|5 bis 15 Euro|ab zwei Kästen|ab 2 Kästen/);
     }
   });
 });

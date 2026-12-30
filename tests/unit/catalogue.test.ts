@@ -163,7 +163,7 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
     expect(map["4912"]).toBeUndefined();
   });
 
-  it.each([["2026-12b", 143], ["2026-12c", 30]])("Bildimport %s: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", (batch, count) => {
+  it.each([["2026-12b", 143], ["2026-12c", 30], ["2026-12d", 9]])("Bildimport %s: jedes Bild gehört genau zu seinem Artikel (auch bei doppelter Artikelnummer), Herkunft dokumentiert", (batch, count) => {
     const sources = JSON.parse(readFileSync(`assets/product-photos/SOURCES-${batch}.json`, "utf8")) as Record<string, { articleNumber: string; variantId: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string; delisted?: string }>;
     const map = imageMap as Record<string, string>;
     expect(Object.keys(sources).length).toBe(count);

@@ -17,15 +17,6 @@
     "mdW": 274,
     "smW": 165
   },
-  "adelholzener-classic-gastro": {
-    "src": "/products/adelholzener-classic-gastro.webp",
-    "md": "/products/adelholzener-classic-gastro-md.webp",
-    "sm": "/products/adelholzener-classic-gastro-sm.webp",
-    "aspect": 0.2668,
-    "w": 427,
-    "mdW": 267,
-    "smW": 160
-  },
   "adelholzener-johannisbeere-12x0-5l": {
     "src": "/products/adelholzener-johannisbeere-12x0-5l.webp",
     "md": "/products/adelholzener-johannisbeere-12x0-5l-md.webp",
@@ -278,6 +269,24 @@
     "mdW": 285,
     "smW": 171
   },
+  "bad-brambacher-medium-9x1l": {
+    "src": "/products/bad-brambacher-medium-9x1l.webp",
+    "md": "/products/bad-brambacher-medium-9x1l-md.webp",
+    "sm": "/products/bad-brambacher-medium-9x1l-sm.webp",
+    "aspect": 0.29,
+    "w": 290,
+    "mdW": 290,
+    "smW": 174
+  },
+  "bad-brambacher-naturell-12x0-7l": {
+    "src": "/products/bad-brambacher-naturell-12x0-7l.webp",
+    "md": "/products/bad-brambacher-naturell-12x0-7l-md.webp",
+    "sm": "/products/bad-brambacher-naturell-12x0-7l-sm.webp",
+    "aspect": 0.2788,
+    "w": 278,
+    "mdW": 278,
+    "smW": 167
+  },
   "bad-brambacher-naturell-20x0-5l": {
     "src": "/products/bad-brambacher-naturell-20x0-5l.webp",
     "md": "/products/bad-brambacher-naturell-20x0-5l-md.webp",
@@ -286,6 +295,15 @@
     "w": 336,
     "mdW": 287,
     "smW": 172
+  },
+  "bad-brambacher-naturell-9x1l": {
+    "src": "/products/bad-brambacher-naturell-9x1l.webp",
+    "md": "/products/bad-brambacher-naturell-9x1l-md.webp",
+    "sm": "/products/bad-brambacher-naturell-9x1l-sm.webp",
+    "aspect": 0.2932,
+    "w": 292,
+    "mdW": 292,
+    "smW": 176
   },
   "bad-brambacher-naturell-apfel-20x0-5l": {
     "src": "/products/bad-brambacher-naturell-apfel-20x0-5l.webp",
@@ -322,6 +340,15 @@
     "w": 313,
     "mdW": 272,
     "smW": 163
+  },
+  "bad-brambacher-spritzig-12x0-7l": {
+    "src": "/products/bad-brambacher-spritzig-12x0-7l.webp",
+    "md": "/products/bad-brambacher-spritzig-12x0-7l-md.webp",
+    "sm": "/products/bad-brambacher-spritzig-12x0-7l-sm.webp",
+    "aspect": 0.278,
+    "w": 278,
+    "mdW": 278,
+    "smW": 167
   },
   "bad-brambacher-spritzig-20x0-5l": {
     "src": "/products/bad-brambacher-spritzig-20x0-5l.webp",
@@ -1097,6 +1124,15 @@
     "mdW": 257,
     "smW": 154
   },
+  "koenig-otto-apfelschorle-20x0-5l": {
+    "src": "/products/koenig-otto-apfelschorle-20x0-5l.webp",
+    "md": "/products/koenig-otto-apfelschorle-20x0-5l-md.webp",
+    "sm": "/products/koenig-otto-apfelschorle-20x0-5l-sm.webp",
+    "aspect": 0.2763,
+    "w": 84,
+    "mdW": 84,
+    "smW": 84
+  },
   "koenig-otto-bio-apfel-birne-20x0-5l": {
     "src": "/products/koenig-otto-bio-apfel-birne-20x0-5l.webp",
     "md": "/products/koenig-otto-bio-apfel-birne-20x0-5l-md.webp",
@@ -1205,6 +1241,15 @@
     "mdW": 256,
     "smW": 154
   },
+  "kondrauer-medium-12x0-75l": {
+    "src": "/products/kondrauer-medium-12x0-75l.webp",
+    "md": "/products/kondrauer-medium-12x0-75l-md.webp",
+    "sm": "/products/kondrauer-medium-12x0-75l-sm.webp",
+    "aspect": 0.2626,
+    "w": 328,
+    "mdW": 263,
+    "smW": 158
+  },
   "kondrauer-medium-12x1l": {
     "src": "/products/kondrauer-medium-12x1l.webp",
     "md": "/products/kondrauer-medium-12x1l-md.webp",
@@ -1231,6 +1276,24 @@
     "w": 113,
     "mdW": 113,
     "smW": 113
+  },
+  "kondrauer-prickelnd-12x0-75l": {
+    "src": "/products/kondrauer-prickelnd-12x0-75l.webp",
+    "md": "/products/kondrauer-prickelnd-12x0-75l-md.webp",
+    "sm": "/products/kondrauer-prickelnd-12x0-75l-sm.webp",
+    "aspect": 0.2626,
+    "w": 328,
+    "mdW": 263,
+    "smW": 158
+  },
+  "kondrauer-prickelnd-20x0-5l": {
+    "src": "/products/kondrauer-prickelnd-20x0-5l.webp",
+    "md": "/products/kondrauer-prickelnd-20x0-5l-md.webp",
+    "sm": "/products/kondrauer-prickelnd-20x0-5l-sm.webp",
+    "aspect": 0.2569,
+    "w": 298,
+    "mdW": 257,
+    "smW": 154
   },
   "krug-braeu-bernsteinradler-20x0-5l": {
     "src": "/products/krug-braeu-bernsteinradler-20x0-5l.webp",
@@ -1294,6 +1357,15 @@
     "w": 708,
     "mdW": 708,
     "smW": 429
+  },
+  "krug-braeu-urstoff-20x0-5l": {
+    "src": "/products/krug-braeu-urstoff-20x0-5l.webp",
+    "md": "/products/krug-braeu-urstoff-20x0-5l-md.webp",
+    "sm": "/products/krug-braeu-urstoff-20x0-5l-sm.webp",
+    "aspect": 0.2945,
+    "w": 253,
+    "mdW": 253,
+    "smW": 177
   },
   "kulmbacher-alkoholfrei-20x0-5l": {
     "src": "/products/kulmbacher-alkoholfrei-20x0-5l.webp",
