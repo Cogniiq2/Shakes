@@ -296,3 +296,50 @@ test.describe("Logo", () => {
     expect((await request.get("/brand/schake-volz-logo.svg")).status()).toBe(200);
   });
 });
+
+test.describe("Finale Bildfreigaben und fritz-Anfragesorten (2026-12-30)", () => {
+  test("Limonaden & Cola: drei fritz-Sorten nur auf Anfrage – ohne Preis, nicht auf die Merkliste", async ({ page }) => {
+    await page.goto("/sortiment/limonaden-cola/");
+    const box = page.getByTestId("request-items");
+    await expect(box.getByRole("heading", { name: "Weitere Sorten von fritz-kola" })).toBeVisible();
+    await expect(box.locator("li")).toHaveCount(3);
+    for (const name of ["mischmasch kola + orange", "fritz-limo honigmelone", "fritz-limo apfel-kirsch-holunder"]) await expect(box).toContainText(name);
+    await expect(box).not.toContainText("€");
+    await expect(box.getByText("Preis auf Anfrage")).toHaveCount(3);
+    await expect(box.getByRole("button")).toHaveCount(0);
+    await expect(box.locator('a[href^="mailto:"]')).toHaveCount(3);
+    for (const img of await box.locator("img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    }
+    // nicht in der Artikelsuche
+    const index = await (await page.request.get("/search-index.json")).text();
+    expect(index).not.toMatch(/honigmelone|mischmasch|apfel-kirsch-holunder/i);
+  });
+
+  test("fritz-kola Classic Light (3428): neues Foto, Preis unverändert, Anfrage-Sorten sichtbar", async ({ page }) => {
+    await page.goto("/sortiment/fritz-kola-ohne-zucker-24x0-33l/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fritz-Kola Classic Light");
+    await expect(page.getByText("31,00 €").first()).toBeVisible();
+    await expect(page.getByText("Bezeichnung dort: „Fritz-Kola Ohne Zucker 24x0,33“")).toBeVisible();
+    await expect(page.getByTestId("request-items").locator("li")).toHaveCount(3);
+  });
+
+  test("Frankenbrunnen Gold (3904): PET Mehrweg, Preis und Pfand laut Preisliste", async ({ page }) => {
+    await page.goto("/sortiment/frankenbrunnen-gold-20x0-5l/");
+    await expect(page.getByText("20 × 0,5 L · PET Mehrweg")).toBeVisible();
+    await expect(page.getByText("16,00 €").first()).toBeVisible();
+    await expect(page.getByText("zzgl. 3,10 € Pfand")).toBeVisible();
+    await expect(page.getByText(/Material und Verpackung gegenüber der Preisliste korrigiert/)).toBeVisible();
+    await expect(page.getByTestId("request-items")).toHaveCount(0);
+  });
+
+  test("Bildhinweise: Gruppenmotiv 2046 und Harfensekt-Abweichung 101", async ({ page }) => {
+    await page.goto("/sortiment/bad-brambacher-plus-lemon-12x0-7l/");
+    await expect(page.getByText(/Dieser Artikel ist die rechte 0,7-l-Glasflasche/)).toBeVisible();
+    await page.goto("/sortiment/schmitt-harfensekt-0-75l/");
+    await expect(page.getByText(/Blauer Silvaner Sekt extra brut/)).toBeVisible();
+    await page.goto("/sortiment/schmitt-scheurebe-kabinett-halbtrocken-0-75l/");
+    await expect(page.getByText(/Flaschenform laut Preisliste \(„Bocksbeutel“\) wird noch geprüft/)).toBeVisible();
+  });
+});

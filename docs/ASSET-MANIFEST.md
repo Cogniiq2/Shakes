@@ -22,6 +22,16 @@ Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelis
 
 **Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
 
+## Final image approvals + fritz range (2026-12-30, staging only)
+
+Source: `Schake_Volz_Final_Bildfreigaben_Fritz.zip` – 14 price-list articles explicitly approved by the project lead after
+reviewing the PDF photo references, plus 3 new fritz varieties as request-only items. All 17 files match the manifest SHA-256.
+JPEG originals are stored unchanged; PNG originals as lossless WebP (pixel-identical); the Classic Light packshot is stored as a
+documented cutout. 1325 shares the 1326 asset (identical file). 2046 uses the manufacturer group image unchanged, with an image
+note. Shui (9311) has an effective motif of 64 × 238 px and is shown at native size only. Provenance:
+`assets/product-photos/SOURCES-2026-12e.json`; decisions and open points: `docs/IMAGE-APPROVALS-2026-12-30.md`.
+Coverage: 275 / 276 price-list articles, 3 / 3 request-only items.
+
 ## Rest24 image package (2026-12-30, staging only)
 
 Source: the client's "Rest24" package for the 24 open articles (A/B import candidates; the two copies of the ZIP were

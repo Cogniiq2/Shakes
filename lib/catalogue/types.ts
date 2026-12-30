@@ -55,12 +55,39 @@ export interface VariantImage {
   w: number;
   mdW: number;
   smW: number;
+  /** Bildhinweis aus der Freigabe (z. B. Gruppenmotiv, abweichendes Etikett) – ersetzt den Standardhinweis */
+  note?: string;
+}
+
+/** Anzeigefelder, die eine dokumentierte Inhaberkorrektur überschreiben darf – Preis/Pfand/Quelle niemals */
+export type CorrectableField = "name" | "material" | "packCode" | "packNote";
+
+export interface OwnerCorrection {
+  set: Partial<Pick<VariantRecord, CorrectableField>>;
+  listed: Partial<Pick<VariantRecord, CorrectableField>>;
+  reason: string;
+  confirmed: string;
+  open?: string;
+}
+
+/** Redaktionelle Anfrage-Sorte: kein Preislistenartikel, ohne Artikelnummer/Preis/Pfand, nicht bestellbar */
+export interface RequestItem {
+  key: string;
+  name: string;
+  brand: string;
+  kind: string;
+  volumeMl: number;
+  image: VariantImage | null;
+  sourceUrl: string;
+  relatedArticles: string[];
 }
 
 export interface Variant extends VariantRecord {
   image: VariantImage | null;
   /** Geschätzte reale Flaschenhöhe (cm) – nur für maßstäbliche Bildkompositionen */
   heightCm: number;
+  /** Dokumentierte Inhaberkorrektur der Anzeige (Rohdaten in officialName/source bleiben unverändert) */
+  correction: OwnerCorrection | null;
 }
 
 /** Schlanke Fassung für Listen, Suche und Client-Komponenten */

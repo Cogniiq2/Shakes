@@ -5,7 +5,10 @@ import records from "@/data/catalogue/variants.json";
 import report from "@/data/catalogue/import-report.json";
 import imageMap from "@/data/catalogue/image-map.json";
 import manifest from "@/data/product-images.json";
-import { catalogue, formatCents, packLabel, unitPriceCents } from "@/lib/catalogue";
+import { catalogue, formatCents, materialLabel, packLabel, requestItems, requestItemsFor, unitPriceCents } from "@/lib/catalogue";
+import { applyCorrection } from "@/lib/catalogue/local-repository";
+import corrections from "@/data/catalogue/owner-corrections.json";
+import requestData from "@/data/catalogue/request-items.json";
 import type { VariantRecord } from "@/lib/catalogue";
 import { isCategory, categories } from "@/data/categories";
 
@@ -180,7 +183,48 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
     }
   });
 
-  it("Artikelnummer 4912: beide Plassenburg-Artikel tragen jeweils ihr eigenes Bild", () => {
+  it("Finale Freigaben 2026-12e: 14 Preislistenartikel + 3 Anfrage-Sorten, Herkunft und SHA-256 dokumentiert", () => {
+    const sources = JSON.parse(readFileSync("assets/product-photos/SOURCES-2026-12e.json", "utf8")) as Record<string, { articleNumber?: string; variantId?: string; requestItem?: string; files: Array<{ imageUrl: string; originalSha256: string }>; rights: string; processing: string; approval: string }>;
+    const map = imageMap as Record<string, string>;
+    const entries = Object.entries(sources);
+    expect(entries.filter(([, s]) => s.variantId)).toHaveLength(14);
+    expect(entries.filter(([, s]) => s.requestItem)).toHaveLength(3);
+    for (const [key, s] of entries) {
+      const asset = key.split("#")[0];
+      expect(s.files[0].originalSha256, key).toMatch(/^[0-9a-f]{64}$/);
+      expect(s.files[0].imageUrl, key).toMatch(/^https?:\/\//);
+      expect(s.approval.length, key).toBeGreaterThan(10);
+      expect(s.rights.length, key).toBeGreaterThan(20);
+      if (s.requestItem) { expect(requestItems.find((i) => i.key === s.requestItem)?.image?.asset, key).toBe(asset); continue; }
+      const v = catalogue.all().find((x) => x.id === s.variantId)!;
+      expect(map[v.articleNumber], key).toBe(asset);
+      expect(v.image?.asset, key).toBe(asset);
+    }
+    // 1325 teilt das pixelidentische Bild von 1326 – bleibt aber ein eigener Artikel mit eigener Nummer
+    const [still, extra] = ["1325", "1326"].map((n) => catalogue.byArticleNumber(n)[0]);
+    expect(still.id).not.toBe(extra.id);
+    expect(still.image?.asset).toBe(extra.image?.asset);
+  });
+
+  it("Bildabdeckung: 275 von 276 Preislistenartikeln, nur 606 (Perle) bewusst ohne Foto", () => {
+    const without = catalogue.all().filter((v) => !v.image).map((v) => v.articleNumber);
+    expect(catalogue.all()).toHaveLength(276);
+    expect(without).toEqual(["606"]);
+  });
+
+  it("Shui (9311): kleines Original wird nicht hochskaliert", () => {
+    const img = catalogue.byArticleNumber("9311")[0].image!;
+    expect(img.w).toBe(img.smW);
+    expect(Math.round(img.w / img.aspect)).toBeLessThanOrEqual(350);
+  });
+
+  it("Bildhinweise: Gruppenmotiv 2046, Etikett 1325 und Harfensekt-Abweichung 101 werden angezeigt", () => {
+    expect(catalogue.byArticleNumber("2046")[0].image?.note).toMatch(/rechte 0,7-l-Glasflasche/);
+    expect(catalogue.byArticleNumber("1325")[0].image?.note).toMatch(/Extrastill/);
+    expect(catalogue.byArticleNumber("101")[0].image?.note).toMatch(/Blauer Silvaner/);
+  });
+
+    it("Artikelnummer 4912: beide Plassenburg-Artikel tragen jeweils ihr eigenes Bild", () => {
     expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-traube-rot-weiss")?.image?.asset).toBe("plassenburg-traube-rot-weiss-6x1l");
     expect(catalogue.all().find((v) => v.id === "sb-4912-plassenburg-johannisbeer-schwarz")?.image?.asset).toBe("plassenburg-johannisbeer-schwarz-6x1l");
   });
@@ -194,5 +238,63 @@ describe("Import: wiederholbar", () => {
     const before = readFileSync("data/catalogue/variants.json", "utf8");
     execFileSync("node", ["scripts/import-pricelist.mjs"], { stdio: "ignore" });
     expect(readFileSync("data/catalogue/variants.json", "utf8")).toBe(before);
+  });
+});
+
+describe("Inhaberkorrekturen (nur Anzeige, Preisliste unverändert)", () => {
+  const C = corrections.corrections as Record<string, { set: Record<string, unknown>; listed: Record<string, unknown> }>;
+
+  it("korrigiert nur freigegebene Anzeigefelder – nie Preis, Pfand, Quelle, Nummer oder Slug", () => {
+    for (const [id, c] of Object.entries(C)) {
+      const raw = all.find((v) => v.id === id)!;
+      const v = catalogue.all().find((x) => x.id === id)!;
+      expect(raw, id).toBeDefined();
+      for (const k of Object.keys(c.set)) expect(["name", "material", "packCode", "packNote"], `${id}.${k}`).toContain(k);
+      for (const [k, listed] of Object.entries(c.listed)) expect(raw[k as keyof VariantRecord], `${id}.${k} laut Preisliste`).toEqual(listed);
+      expect([v.priceCents, v.depositCents, v.officialName, v.articleNumber, v.slug, v.source]).toEqual([raw.priceCents, raw.depositCents, raw.officialName, raw.articleNumber, raw.slug, raw.source]);
+      expect(v.correction, id).not.toBeNull();
+    }
+    expect(() => applyCorrection(all[0], { set: { priceCents: 1 } as never, listed: {}, reason: "x", confirmed: "x" })).toThrow(/nicht korrigierbar/);
+  });
+
+  it("3904 Frankenbrunnen Gold: PET-Mehrweg angezeigt, 16,00 € und 3,10 € Pfand unverändert, Rohdaten Glas-MW", () => {
+    const v = catalogue.byArticleNumber("3904")[0];
+    expect(byArticle("3904")[0]).toMatchObject({ material: "glas", packCode: "Glas-MW", officialName: "Frankenbrunnen Gold 20x0,5" });
+    expect(v).toMatchObject({ material: "pet", returnType: "mehrweg", packCode: "PET-MW", priceCents: 1600, depositCents: 310, quantity: 20, volumeMl: 500 });
+    expect(materialLabel(v)).toBe("PET Mehrweg");
+  });
+
+  it("3428 = Classic Light (31,00 € / 3,42 €), 5424 = Landbier Dunkel, Weine ohne behauptete Flaschenform", () => {
+    expect(catalogue.byArticleNumber("3428")[0]).toMatchObject({ name: "Fritz-Kola Classic Light", officialName: "Fritz-Kola Ohne Zucker 24x0,33", priceCents: 3100, depositCents: 342 });
+    expect(catalogue.byArticleNumber("5424")[0].name).toBe("Aktien Landbier Dunkel");
+    for (const n of ["22", "140", "30", "71", "72"]) {
+      expect(catalogue.byArticleNumber(n)[0].packNote, n).toBeNull();
+      expect(byArticle(n)[0].packNote, n).not.toBeNull();
+    }
+    expect(catalogue.byArticleNumber("101")[0]).toMatchObject({ name: "Harfensekt", priceCents: 2000 });
+  });
+
+  it("fritz: 3421, 3422, 3424 unverändert; kein Super Zero", () => {
+    for (const n of ["3421", "3422", "3424"]) { expect(catalogue.byArticleNumber(n)[0].correction, n).toBeNull(); expect(catalogue.byArticleNumber(n)[0].image, n).not.toBeNull(); }
+    expect([...catalogue.all(), ...requestItems].map((v) => `${v.name} ${"officialName" in v ? v.officialName : ""}`).join("|").toLowerCase()).not.toMatch(/super ?zero/);
+  });
+});
+
+describe("Anfrage-Sorten (nicht in der Preisliste, nicht bestellbar)", () => {
+  it("drei fritz-Sorten mit Foto, ohne Preis/Pfand/Artikelnummer und ohne Kollision mit Katalog-IDs", () => {
+    expect(requestItems.map((i) => i.name).sort()).toEqual(["fritz-limo apfel-kirsch-holunder", "fritz-limo honigmelone", "mischmasch kola + orange"]);
+    const ids = new Set(catalogue.all().flatMap((v) => [v.id, v.slug, v.articleNumber]));
+    for (const i of requestData.items) {
+      expect(Object.keys(i), i.key).not.toEqual(expect.arrayContaining(["priceCents"]));
+      for (const k of ["priceCents", "depositCents", "articleNumber", "id", "quantity"]) expect(i, i.key).not.toHaveProperty(k);
+      expect(ids.has(i.key), i.key).toBe(false);
+      expect(i.volumeMl).toBe(330);
+    }
+    for (const i of requestItems) expect(i.image, i.key).not.toBeNull();
+  });
+
+  it("erscheinen nur bei den fritz-Artikeln", () => {
+    expect(requestItemsFor(["3421"])).toHaveLength(3);
+    expect(requestItemsFor(["1014", "3904"])).toHaveLength(0);
   });
 });

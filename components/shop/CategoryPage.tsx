@@ -3,7 +3,8 @@ import { SlidersHorizontal } from "lucide-react";
 import type { Category } from "@/data/categories";
 import { categories } from "@/data/categories";
 import { collections } from "@/data/collections";
-import { catalogue, pickArticles, toSummary } from "@/lib/catalogue";
+import { catalogue, pickArticles, requestItemsFor, toSummary } from "@/lib/catalogue";
+import { RequestItems } from "./RequestItems";
 import { Breadcrumb, ContactCTA } from "@/components/sections/Shared";
 import { ProductRow } from "./ProductRow";
 import { ProductPhoto } from "@/components/visual/ProductPhoto";
@@ -95,6 +96,7 @@ export function CategoryPage({ category }: { category: Category }) {
                 </div>
               );
             })}
+            <RequestItems items={requestItemsFor(items.map((v) => v.articleNumber))} className="mt-12" />
             <p className="mt-8 text-[0.82rem] leading-relaxed text-muted">Alle Preise inkl. MwSt., zzgl. Pfand. Grundpreis je Liter ohne Pfand. Stand: <a href={site.priceList.file} className="underline underline-offset-4">Preisliste gültig ab {site.priceList.validFromLabel}</a>. Nur sortenreine Kästen.</p>
           </div>
 

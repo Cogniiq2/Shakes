@@ -47,9 +47,11 @@ export const securityHeaders = [
 ];
 
 /** Frühere Prototyp-Adressen (/sortiment/<bildname>) → aktuelle Artikelseite */
+const slugs = new Set((variants as Array<{ slug: string }>).map((x) => x.slug));
 const prototypeSlugs = Object.entries(imageMap as Record<string, string>).filter(([k]) => !k.startsWith("_")).flatMap(([article, asset]) => {
   const v = (variants as Array<{ articleNumber: string; slug: string }>).find((x) => x.articleNumber === article);
-  return v && v.slug !== asset ? [{ source: `/sortiment/${asset}`, destination: `/sortiment/${v.slug}/`, permanent: true }] : [];
+  // Ein mitgenutztes Bild, dessen Name der Slug eines anderen Artikels ist (1325 nutzt das Bild von 1326), darf keine Weiterleitung erzeugen
+  return v && v.slug !== asset && !slugs.has(asset) ? [{ source: `/sortiment/${asset}`, destination: `/sortiment/${v.slug}/`, permanent: true }] : [];
 }).filter((r, i, a) => a.findIndex((x) => x.source === r.source) === i);
 
 const priceList = "/downloads/schake-volz-preisliste-2027-01.pdf";

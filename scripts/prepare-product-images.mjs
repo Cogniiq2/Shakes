@@ -152,7 +152,11 @@ async function cutout(file) {
 
 const manifest = {};
 // Nur Bilder, die einem Artikel der aktuellen Preisliste zugeordnet sind (ausgelistete Artikel bleiben als Original erhalten)
-const mapped = new Set(Object.values(JSON.parse(fs.readFileSync("data/catalogue/image-map.json", "utf8"))));
+// … sowie redaktionelle Anfrage-Sorten (data/catalogue/request-items.json)
+const mapped = new Set([
+  ...Object.values(JSON.parse(fs.readFileSync("data/catalogue/image-map.json", "utf8"))),
+  ...JSON.parse(fs.readFileSync("data/catalogue/request-items.json", "utf8")).items.map((i) => i.image),
+]);
 const files = fs.readdirSync(SRC).filter((f) => /\.(png|webp|jpe?g)$/i.test(f) && mapped.has(f.replace(/\.[^.]+$/, ""))).sort();
 for (const f of files) {
   const slug = f.replace(/\.[^.]+$/, "");

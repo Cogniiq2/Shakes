@@ -1,0 +1,370 @@
+{
+  "alasia-perle-spritzig-12x1l": {
+    "articleNumber": "1991",
+    "variantId": "sb-1991",
+    "pack": "12 × 1 l · PET-MW",
+    "product": "Alasia Perle Spritzig 12x1,0",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/1991_sb-1991-alasia-perle-spritzig-12x1-0-02.png",
+        "sourcePage": "https://www.rsg-downloads.de/download/alasia-spritzig/520",
+        "imageUrl": "https://www.rsg-downloads.de/fileadmin/data/downloads/06_alasia_rhoensprudel/alasia-spritzig/alasia_miwa_spritzig_1l_pet_flasche.png",
+        "originalSha256": "906a4888ccc10a11f66d932062bebeddc37da61d506575dd0be8a73cb876f32e",
+        "originalSize": "206×756"
+      }
+    ],
+    "approval": "Variante B, rote Verschlusskappe, durch Nutzer bestätigt.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "alasia-perle-medium-12x1l": {
+    "articleNumber": "1992",
+    "variantId": "sb-1992",
+    "pack": "12 × 1 l · PET-MW",
+    "product": "Alasia Perle Medium 12x1,0",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/1992_sb-1992-alasia-perle-medium-12x1-0-02.png",
+        "sourcePage": "https://www.rsg-downloads.de/download/alasia-medium/535",
+        "imageUrl": "https://www.rsg-downloads.de/fileadmin/data/downloads/06_alasia_rhoensprudel/alasia-medium/alasia_miwa_medium_1l_pet_flasche.png",
+        "originalSha256": "fd0c1f254e87b21007613f06f5d76d7646f63b79f9de024fac1adf277488f990",
+        "originalSize": "206×756"
+      }
+    ],
+    "approval": "Variante B, rote Verschlusskappe, durch Nutzer bestätigt.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "bad-brambacher-plus-lemon-12x0-7l": {
+    "articleNumber": "2046",
+    "variantId": "sb-2046",
+    "pack": "12 × 0,7 l · Glas-MW",
+    "product": "Bad Brambacher Plus Lemon 12x0,7",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/2046_sb-2046-bad-brambacher-plus-lemon-12x0-7-01.png",
+        "sourcePage": "https://www.bad-brambacher.de/mineralwasser/",
+        "imageUrl": "https://www.bad-brambacher.de/wp-content/uploads/bb-mw-gebinde_plus_Lemon_2025.png",
+        "originalSha256": "6482065ceb45e78eaeb892eb97a3e52016656cd8037c7a54e296a70c98c31ff2",
+        "originalSize": "585×700"
+      }
+    ],
+    "approval": "Nutzer bestätigt RECHTE Flasche (0,7 l Glas). Nur tatsächliche rechte Flasche verwenden. Wenn nicht sauber isolierbar, ehrliches Hersteller-Gruppenmotiv statt Rekonstruktion.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Gruppenmotiv des Herstellers unverändert (PET-Flasche, 0,7-l-Glasflasche, Kasten, Siegel „Green Brand“): rechte Glasflasche ist links von der PET-Flasche verdeckt und nicht ohne Rekonstruktion isolierbar – daher ehrliches Gruppenbild mit Bildhinweis. Transparenter Rand beschnitten, skaliert, WebP.",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "frankenbrunnen-gold-20x0-5l": {
+    "articleNumber": "3904",
+    "variantId": "sb-3904",
+    "pack": "20 × 0,5 l · Glas-MW",
+    "product": "Frankenbrunnen Gold 20x0,5",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/3904_sb-3904-frankenbrunnen-gold-20x0-5-01.jpg",
+        "sourcePage": "https://www.getraenkedienst.com/mainz_wiesbaden/softdrinks/limonade/franken-brunnen-gold-orangenlimonade-20-x-0-5l",
+        "imageUrl": "https://www.getraenkedienst.com/mainz_wiesbaden/media/image/c6/98/1f/Franken_Brunnen_Gold_Orangenlimonade_20_x_0_5l.jpg",
+        "originalSha256": "1b8335ab3dcd707fb409a768dc1e3558a931aa4fe2d7119f146aebcd4e8b6933",
+        "originalSize": "296×1000"
+      }
+    ],
+    "approval": "PET 0,5 l laut Nutzer; nur Einzelflasche. Material im öffentlichen Katalog korrigieren, Pfand und Gebinde nicht erfinden; Preislistenquelle unverändert erhalten.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "Original unverändert gespeichert (JPEG)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "fritz-kola-ohne-zucker-24x0-33l": {
+    "articleNumber": "3428",
+    "variantId": "sb-3428",
+    "pack": "24 × 0,33 l · Glas-MW",
+    "product": "Fritz-Kola Ohne Zucker 24x0,33",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/3428_sb-3428-fritz-kola-ohne-zucker-24x0-33-01.jpg",
+        "sourcePage": "https://fritz-kola.com/products/fritz-kola-classic-light-0-33-l",
+        "imageUrl": "http://fritz-kola.com/cdn/shop/files/product_fritz-kola_classiclight_033l_packshot.jpg?v=1786536613&width=2048",
+        "originalSha256": "e5c616f6f6eed6ac10f524dd52dbea1b8a71995bca90e4ced79f688a86b35e35",
+        "originalSize": "1958×1958"
+      }
+    ],
+    "approval": "Classic Light, nicht Super Zero. Artikel 3428 als Classic Light konkretisieren.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Freigestellt (Bearbeitung): neutraler Studio-Hintergrund per Randfüllung entfernt; da das weiße Etikett farblich im hellgrauen Hintergrund verläuft, wurde die Flaschenkontur über die Mittelachse gespiegelt, um zu entscheiden, welche Originalpixel erhalten bleiben – nichts hinzugemalt oder rekonstruiert. Skaliert, WebP, nicht hochskaliert.",
+    "storedMaster": "Freisteller als verlustfreies WebP gespeichert (Original-JPEG per SHA-256 dokumentiert, nicht im Repo)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "aktien-landbier-20x0-5l": {
+    "articleNumber": "5424",
+    "variantId": "sb-5424",
+    "pack": "20 × 0,5 l · Glas-MW",
+    "product": "Aktien Landbier 20x0,5",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/5424_sb-5424-aktien-landbier-20x0-5.jpg",
+        "sourcePage": "https://www.getraenkewelt.de/bierversand/landbier/aktien-landbier-dunkel-buegelverschluss-20x0-50l/a-12281",
+        "imageUrl": "https://cdn02.plentymarkets.com/q7p0kwea05gv/item/images/12281/full/100036.jpg",
+        "originalSha256": "ec45b139dc326592b8a122e652e71114b66646a18d7894a5694146791fc1dd98",
+        "originalSize": "600×600"
+      }
+    ],
+    "approval": "Aktien Landbier Dunkel durch Nutzer bestätigt.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "Original unverändert gespeichert (JPEG)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "koenig-otto-shui-spritzig-24x0-25l": {
+    "articleNumber": "9311",
+    "variantId": "sb-9311",
+    "pack": "24 × 0,25 l · Glas-MW",
+    "product": "König Otto Shui Spritzig 24x0,25",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/9311_sb-9311-konig-otto-shui-spritzig-24x0-25-alternative.png",
+        "sourcePage": "https://www.koenig-otto-sprudel.de/de/shui/shui-leicht-prickelnd-30/",
+        "imageUrl": "https://www.koenig-otto-sprudel.de/userdata/images/FreistellerFlaschenKlein/shui-spritzig.png",
+        "originalSha256": "b87a675c8d75a9bd3ca729e296123e56cfd1405a663408569571a9be6e3bacf4",
+        "originalSize": "132×350"
+      }
+    ],
+    "approval": "Rechtes Bild aus PDF, offizieller kleiner, neutraler Freisteller; Nutzer bestätigt. Nicht künstlich größer rechnen.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert. Effektive Motivgröße nur 64 × 238 px: Darstellung auf native Pixelhöhe begrenzt",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-scheurebe-kabinett-halbtrocken-0-75l": {
+    "articleNumber": "22",
+    "variantId": "sb-22",
+    "pack": "1 × 0,75 l · Glas",
+    "product": "Scheurebe Kabinett Halbtrocken 0,75 BB",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/22_sb-22-scheurebe-kabinett-halbtrocken-0-75-bb-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/weiweine/index.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/org/med_109/500_22_scheurebe.png",
+        "originalSha256": "e2b827488dba1b8810f47fe8a9d40e6d403904a3b0a337abd020fe6bce5d5453",
+        "originalSize": "520×1060"
+      }
+    ],
+    "approval": "Nutzer hat Weinmotiv bestätigt. Ursprüngliches BB in Preisliste dokumentieren, keine unzutreffende Flaschenform im Frontend behaupten.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-bacchus-0-25l": {
+    "articleNumber": "71",
+    "variantId": "sb-71",
+    "pack": "1 × 0,25 l · Glas",
+    "product": "Bacchus 0,25 Henkelbocksbeutel",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/71_sb-71-bacchus-0-25-henkelbocksbeutel-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/weiweine/index.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/org/med_109/705_71_bacchus.png",
+        "originalSha256": "41c9c836d42991fe77bfa30348b88c5396474e4e0a3c0c5a051c87f2df16a39c",
+        "originalSize": "290×971"
+      }
+    ],
+    "approval": "Nutzer bestätigt Weinmotiv. Ursprüngliche Henkelbocksbeutel-Angabe in Preisliste dokumentieren.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-spaetburgunder-trocken-0-75l": {
+    "articleNumber": "140",
+    "variantId": "sb-140",
+    "pack": "1 × 0,75 l · Glas",
+    "product": "Spätburgunder Trocken 0,75 BB",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/140_sb-140-spatburgunder-trocken-0-75-bb-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/erste-lage/index.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/org/med_109/74_140_spaetburgunder.png",
+        "originalSha256": "3f45e2efa123311964cdb53e8b4ad2cac8e1b19c7cbe1bb0db41908bc9979ba9",
+        "originalSize": "264×1050"
+      }
+    ],
+    "approval": "Nutzer bestätigt Weinmotiv. Ursprüngliches BB in Preisliste dokumentieren.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-spaetburgunder-trocken-0-25l": {
+    "articleNumber": "72",
+    "variantId": "sb-72",
+    "pack": "1 × 0,25 l · Glas",
+    "product": "Spätburgunder trocken 0,25 Henkel-BB",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/72_sb-72-spatburgunder-trocken-0-25-henkel-bb-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/alle-weine/index.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/org/med_109/708_72_spaetburgunder.png",
+        "originalSha256": "2ab9ef1d6356abd57938ca513aa32b696f3b04b42f68dfed2b981c3b925ad0ae",
+        "originalSize": "273×916"
+      }
+    ],
+    "approval": "Nutzer bestätigt Weinmotiv. Ursprüngliche Henkelbocksbeutel-Angabe in Preisliste dokumentieren.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-gewuerztraminer-0-75l": {
+    "articleNumber": "30",
+    "variantId": "sb-30",
+    "pack": "1 × 0,75 l · Glas",
+    "product": "Gewürztraminer 0,75 BB",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/30_sb-30-gewurztraminer-0-75-bb-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/gesamtsortiment/109.Gewuerztraminer-101-Oechsle.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/org/med_109/735_30_gewuerztraminer_24er.png",
+        "originalSha256": "54944b297e87aadf17a1226b308bbef1ff22137e3cf7a80f9f37db8ceee2d351",
+        "originalSize": "382×778"
+      }
+    ],
+    "approval": "Nutzer bestätigt Weinmotiv. Ursprüngliches BB in Preisliste dokumentieren.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "schmitt-harfensekt-0-75l": {
+    "articleNumber": "101",
+    "variantId": "sb-101",
+    "pack": "1 × 0,75 l · Glas",
+    "product": "Schmitt Harfensekt 0,75",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer (101 Bezeichnung prüfen)",
+    "files": [
+      {
+        "file": "Freigegeben/101_sb-101-schmitt-harfensekt-0-75-01.png",
+        "sourcePage": "https://www.privat-weingut-schmitt.de/shop/gesamtsortiment/383.Blauer-Silvaner-hell-gekeltert-Sekt-extra-brut.html",
+        "imageUrl": "https://www.privat-weingut-schmitt.de/media/www.privat-weingut-schmitt.de/media/med_109/688_schmitt_blauer_silvaner_sekt_200826_520x1060px.png",
+        "originalSha256": "fd696983bbf80ac31a9e39478356a03f60579741de841487f9e320e838e48d36",
+        "originalSize": "392×800"
+      }
+    ],
+    "approval": "Sammelfreigabe der restlichen Weinmotive durch Nutzer. Achtung: Quelle/Etikett nennt Blauer Silvaner Sekt extra brut, Preisliste Harfensekt. Konflikt dokumentieren und bei unklarer tatsächlicher Identität vor Veröffentlichung klären, Produktname/Preis nicht eigenmächtig ändern.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "als verlustfreies WebP gespeichert (alle sichtbaren Pixel identisch geprüft)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "fritz-limo-honigmelone-0-33l": {
+    "requestItem": "fritz-limo-honigmelone-0-33l",
+    "product": "fritz-limo honigmelone 0,33 l",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Neuer Artikel, Bild Hersteller",
+    "files": [
+      {
+        "file": "Neue_Fritz_Sorten/honigmelone.jpg",
+        "sourcePage": "https://fritz-kola.com/products/fritz-limo-honigmelone-0-33-l",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0689/9741/5144/files/fritz-limohonigmelone0_33l_1ac252a0-0b52-40cf-870c-eb5846336a35.jpg?v=1729069187",
+        "originalSha256": "8ddce042d275a7aa93205b983240e316e347d2cb09574189c4c3f17f520665f7",
+        "originalSize": "1958×1958"
+      }
+    ],
+    "approval": "Sorte durch Nutzer genannt. Gebinde, Preis, Pfand und Artikelnummer noch nicht bestätigt; nicht mit fiktiven Preisen bestellbar machen.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "Original unverändert gespeichert (JPEG)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "fritz-limo-apfel-kirsch-holunder-0-33l": {
+    "requestItem": "fritz-limo-apfel-kirsch-holunder-0-33l",
+    "product": "fritz-limo apfel-kirsch-holunder 0,33 l",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Neuer Artikel, Bild Hersteller",
+    "files": [
+      {
+        "file": "Neue_Fritz_Sorten/apfel-kirsch-holunder.jpg",
+        "sourcePage": "https://fritz-kola.com/products/fritz-limo-apfel-kirsch-holunder-0-33-l",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0689/9741/5144/files/fritz-limoapfel-kirsch-holunder0_33l_762e7e71-a7de-4e6b-bbe9-5a3769414052.jpg?v=1729069177",
+        "originalSha256": "71cb67ac20d77225131b58512e11c8dbdad28d1bbfea2b6455a0503ddc548e8c",
+        "originalSize": "1958×1958"
+      }
+    ],
+    "approval": "Sorte durch Nutzer genannt. Gebinde, Preis, Pfand und Artikelnummer noch nicht bestätigt; nicht mit fiktiven Preisen bestellbar machen.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "Original unverändert gespeichert (JPEG)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "mischmasch-kola-orange-0-33l": {
+    "requestItem": "mischmasch-kola-orange-0-33l",
+    "product": "mischmasch kola + orange 0,33l",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Neuer Artikel, Bild Hersteller",
+    "files": [
+      {
+        "file": "Neue_Fritz_Sorten/mischmasch-kola-orange.jpg",
+        "sourcePage": "https://fritz-kola.com/products/mischmasch-kola-orange-0-33l",
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0689/9741/5144/files/mischmaschkolaorange0_33l_94edc8ff-8c80-4f91-9824-dfa3692e1954.jpg?v=1729069282",
+        "originalSha256": "969c27d0372e4ffb01715ca556cfc9ad6d82d3a83ff73ab7d2b71bb0135b1bdf",
+        "originalSize": "1958×1958"
+      }
+    ],
+    "approval": "Sorte durch Nutzer genannt. Gebinde, Preis, Pfand und Artikelnummer noch nicht bestätigt; nicht mit fiktiven Preisen bestellbar machen.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Hintergrund freigestellt (Bearbeitung), skaliert, WebP – nicht hochskaliert",
+    "storedMaster": "Original unverändert gespeichert (JPEG)",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  },
+  "neue-otto-quelle-extra-still-20x0-5l#1325": {
+    "articleNumber": "1325",
+    "variantId": "sb-1325",
+    "pack": "20 × 0,5 l · Glas-MW",
+    "product": "Neue Otto Quelle Still 20x0,5",
+    "origin": "Hersteller/Abfüller oder Handel (siehe Quelle)",
+    "status": "Freigabe Nutzer",
+    "files": [
+      {
+        "file": "Freigegeben/1325_sb-1325-neue-otto-quelle-still-20x0-5.png",
+        "sourcePage": "https://www.koenig-otto-sprudel.de/de/neue-otto-quelle/noq-extra-still-29/",
+        "imageUrl": "https://www.koenig-otto-sprudel.de/userdata/images/Neue%20Otto-Quelle/NOQ-extrastill.png",
+        "originalSha256": "6001b5d0f0c1ecf172b4ee61ce0eb26d87b4df99b70f7ff43042604db7b860f0",
+        "originalSize": "500×1200"
+      }
+    ],
+    "approval": "Nutzer bestätigt Motiv für Still 1325 trotz Extra-Still-Etikett; getrennte Artikel 1325 und 1326 behalten.",
+    "rights": "Ausdrückliche Freigabe durch den Projektverantwortlichen nach Sichtung der PDF-Fotoreferenzen (Paket „Final Bildfreigaben + Fritz“, 30.12.2026); Nutzung laut Projektverantwortlichem mit den Inhabern abgestimmt. Herstellermotiv – Etikett und Markenzeichen unverändert, keine Wasserzeichen entfernt.",
+    "processing": "Transparenter Rand beschnitten, skaliert, WebP – Bildinhalt unverändert, nicht hochskaliert",
+    "storedMaster": "keine neue Datei: pixelidentisch (gleicher SHA-256) mit dem bereits vorhandenen Asset, das mitgenutzt wird",
+    "reviewed": "2026-12-30 (Final-Freigaben): Datei per SHA-256 gegen Manifest geprüft, Motiv visuell gesichtet"
+  }
+}

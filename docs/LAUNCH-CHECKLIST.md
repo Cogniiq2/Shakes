@@ -9,6 +9,7 @@ client's domain requires the project owner's explicit approval.
 - [ ] § 36 VSBG statement (Q3)
 - [ ] Impressum and privacy policy reviewed by a qualified person (Q4)
 - [ ] Written image permission per manufacturer for every photo in use, or photo removed (Q23)
+- [ ] Schmitt "Harfensekt" (Art. 101): identity of the approved "Blauer Silvaner Sekt" image confirmed, or image removed (Q42); written approval for the final image package (Q44)
 - [ ] IONOS DNS access or a contact who makes the change; mail setup known (Q19)
 - [ ] Cloudflare account for the worker `shakes` (Q20)
 - [ ] German copy and branded price list approved (Q22)

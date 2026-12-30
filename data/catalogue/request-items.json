@@ -1,0 +1,36 @@
+{
+  "$comment": "Redaktionelle Anfrage-Sorten – KEINE Preislistenartikel. Ohne Artikelnummer, Gebinde, Preis und Pfand; nicht auf die Merkliste und nicht bestellbar. Erst nach Bestätigung durch Schake & Volz (Artikelnummer, Gebinde, Preis, Pfand) in die Preisliste übernehmen. Herstellerpreise sind keine Kundenpreise.",
+  "approved": "2026-12-30",
+  "items": [
+    {
+      "key": "mischmasch-kola-orange-0-33l",
+      "name": "mischmasch kola + orange",
+      "brand": "fritz-kola",
+      "kind": "Cola-Mix",
+      "volumeMl": 330,
+      "image": "mischmasch-kola-orange-0-33l",
+      "sourceUrl": "https://fritz-kola.com/products/mischmasch-kola-orange-0-33l",
+      "relatedArticles": ["3421", "3428", "3422", "3424"]
+    },
+    {
+      "key": "fritz-limo-honigmelone-0-33l",
+      "name": "fritz-limo honigmelone",
+      "brand": "fritz-kola",
+      "kind": "Limonade",
+      "volumeMl": 330,
+      "image": "fritz-limo-honigmelone-0-33l",
+      "sourceUrl": "https://fritz-kola.com/products/fritz-limo-honigmelone-0-33-l",
+      "relatedArticles": ["3421", "3428", "3422", "3424"]
+    },
+    {
+      "key": "fritz-limo-apfel-kirsch-holunder-0-33l",
+      "name": "fritz-limo apfel-kirsch-holunder",
+      "brand": "fritz-kola",
+      "kind": "Limonade",
+      "volumeMl": 330,
+      "image": "fritz-limo-apfel-kirsch-holunder-0-33l",
+      "sourceUrl": "https://fritz-kola.com/products/fritz-limo-apfel-kirsch-holunder-0-33-l",
+      "relatedArticles": ["3421", "3428", "3422", "3424"]
+    }
+  ]
+}

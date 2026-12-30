@@ -4,6 +4,8 @@ import type { Variant } from "@/lib/catalogue/types";
 import { ALCOHOL_LABEL, depositLabel, formatCents, formatLitres, isAlcoholic, materialLabel, packLabel, toSummary, unitLabel, unitPriceLabel } from "@/lib/catalogue";
 import { getCategory } from "@/data/categories";
 import { ProductGallery } from "./ProductGallery";
+import { RequestItems } from "./RequestItems";
+import { requestItemsFor } from "@/lib/catalogue";
 import { ShortlistPanel } from "@/components/shortlist/ShortlistButton";
 import { DeliveryTermsNote } from "@/components/sections/DeliveryTerms";
 import { unitPriceCents } from "@/lib/catalogue/format";
@@ -41,7 +43,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
           <div className="lg:sticky lg:top-[96px]">
             <ProductGallery product={toSummary(product)} />
             <p className="mt-3 text-[0.76rem] leading-relaxed text-muted">
-              {product.image ? "Abbildung beispielhaft (Flasche, ggf. mit Glas der Marke), Etikett und Ausstattung können abweichen. Verkauf im angegebenen Gebinde." : "Für diesen Artikel liegt noch kein Produktfoto vor."}
+              {product.image?.note ?? (product.image ? "Abbildung beispielhaft (Flasche, ggf. mit Glas der Marke), Etikett und Ausstattung können abweichen. Verkauf im angegebenen Gebinde." : "Für diesen Artikel liegt noch kein Produktfoto vor.")}
             </p>
           </div>
         </div>
@@ -138,6 +140,8 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
             )}
           </ul>
 
+          <RequestItems items={requestItemsFor([product.articleNumber])} className="mt-8" />
+
           <div className="mt-9">
             <h2 className="text-[1.2rem] font-semibold tracking-[-0.02em]">Artikeldaten</h2>
             <dl className="mt-4 divide-y divide-line border-y border-line">
@@ -152,6 +156,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
               <FileText className="mt-0.5 size-3.5 shrink-0" strokeWidth={2} aria-hidden />
               <span>
                 Quelle: <a href={site.priceList.file} className="underline underline-offset-4">Preisliste gültig ab {site.priceList.validFromLabel}</a>, Seite {product.source.page}. Bezeichnung dort: „{product.officialName}“.
+                {product.correction && <> {correctionLabel(product)}</>}
               </span>
             </p>
             {alcoholic && (
@@ -177,6 +182,17 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
       </div>
     </>
   );
+}
+
+const FIELD_LABEL = { name: "Bezeichnung", material: "Material", packCode: "Verpackung", packNote: "Flaschenform" } as const;
+
+/** Transparenz: welche Angaben gegenüber der Preisliste korrigiert bzw. vorerst zurückgenommen wurden */
+function correctionLabel(v: Variant) {
+  const c = v.correction!;
+  const keys = Object.keys(c.set) as Array<keyof typeof FIELD_LABEL>;
+  const changed = keys.filter((k) => c.set[k] !== null).map((k) => FIELD_LABEL[k]);
+  const pending = keys.filter((k) => c.set[k] === null).map((k) => `${FIELD_LABEL[k]} laut Preisliste („${c.listed[k]}“) wird noch geprüft.`);
+  return [changed.length ? `${changed.join(" und ")} gegenüber der Preisliste korrigiert.` : "", ...pending].filter(Boolean).join(" ");
 }
 
 /** Unterscheidet Varianten mit gleichem Gebinde (z. B. Glas vs. PET, Gastro) */

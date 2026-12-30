@@ -1,0 +1,64 @@
+{
+  "$comment": "Inhaber-/Nutzerkorrekturen der öffentlichen Darstellung. Die Preislisten-Rohdaten (variants.json: officialName, source, Preis, Pfand, Artikelnummer, Slug) bleiben unverändert; nur die hier genannten Anzeigefelder werden zur Laufzeit überschrieben. Preis und Pfand sind ausdrücklich NICHT korrigierbar.",
+  "corrections": {
+    "sb-3904": {
+      "set": { "material": "pet", "packCode": "PET-MW" },
+      "listed": { "material": "glas", "packCode": "Glas-MW" },
+      "reason": "Laut Nutzer PET 0,5 l (Einzelflasche im freigegebenen Bild). Preisliste nennt „Glas-MW“.",
+      "confirmed": "Nutzer, 30.12.2026 (Paket „Final Bildfreigaben + Fritz“)",
+      "open": "Mehrweg-Status, Gebindeinhalt (20 × 0,5) und Pfand 3,10 € mit Markus bestätigen: 3,10 € entspricht rechnerisch 1,50 € Kasten + 20 × 0,08 € (Glas); PET-Mehrweg wird üblicherweise mit 0,15 € je Flasche bepfandet. Bis zur Bestätigung bleiben 16,00 € und 3,10 € laut Preisliste unverändert."
+    },
+    "sb-3428": {
+      "set": { "name": "Fritz-Kola Classic Light" },
+      "listed": { "name": "Fritz-Kola Ohne Zucker" },
+      "reason": "Artikel 3428 ist laut Nutzer fritz-kola Classic Light (nicht Super Zero).",
+      "confirmed": "Nutzer, 30.12.2026 (Paket „Final Bildfreigaben + Fritz“)"
+    },
+    "sb-5424": {
+      "set": { "name": "Aktien Landbier Dunkel" },
+      "listed": { "name": "Aktien Landbier" },
+      "reason": "Sorte Dunkel durch Nutzer bestätigt.",
+      "confirmed": "Nutzer, 30.12.2026 (Paket „Final Bildfreigaben + Fritz“)"
+    },
+    "sb-22": {
+      "set": { "packNote": null },
+      "listed": { "packNote": "Bocksbeutel" },
+      "reason": "Freigegebenes Weinmotiv zeigt eine Schlegelflasche; Preisliste nennt „BB“. Keine Flaschenform behaupten, bis geklärt.",
+      "confirmed": "Nutzer, 30.12.2026 (Weinmotiv freigegeben)",
+      "open": "Tatsächliche Flaschenform (Bocksbeutel oder Schlegelflasche) mit dem Weingut/den Inhabern klären."
+    },
+    "sb-140": {
+      "set": { "packNote": null },
+      "listed": { "packNote": "Bocksbeutel" },
+      "reason": "Freigegebenes Weinmotiv zeigt eine Schlegelflasche; Preisliste nennt „BB“. Keine Flaschenform behaupten, bis geklärt.",
+      "confirmed": "Nutzer, 30.12.2026 (Weinmotiv freigegeben)",
+      "open": "Tatsächliche Flaschenform (Bocksbeutel oder Schlegelflasche) mit dem Weingut/den Inhabern klären."
+    },
+    "sb-30": {
+      "set": { "packNote": null },
+      "listed": { "packNote": "Bocksbeutel" },
+      "reason": "Freigegebenes Weinmotiv zeigt eine Schlegelflasche; Preisliste nennt „BB“. Keine Flaschenform behaupten, bis geklärt.",
+      "confirmed": "Nutzer, 30.12.2026 (Weinmotiv freigegeben)",
+      "open": "Tatsächliche Flaschenform (Bocksbeutel oder Schlegelflasche) mit dem Weingut/den Inhabern klären."
+    },
+    "sb-71": {
+      "set": { "packNote": null },
+      "listed": { "packNote": "Henkelbocksbeutel" },
+      "reason": "Freigegebenes Weinmotiv zeigt eine kleine Schlegelflasche; Preisliste nennt „Henkelbocksbeutel“. Keine Flaschenform behaupten, bis geklärt.",
+      "confirmed": "Nutzer, 30.12.2026 (Weinmotiv freigegeben)",
+      "open": "Tatsächliche Flaschenform (Henkelbocksbeutel oder Schlegelflasche) mit dem Weingut/den Inhabern klären."
+    },
+    "sb-72": {
+      "set": { "packNote": null },
+      "listed": { "packNote": "Henkelbocksbeutel" },
+      "reason": "Freigegebenes Weinmotiv zeigt eine kleine Schlegelflasche; Preisliste nennt „Henkel-BB“. Keine Flaschenform behaupten, bis geklärt.",
+      "confirmed": "Nutzer, 30.12.2026 (Weinmotiv freigegeben)",
+      "open": "Tatsächliche Flaschenform (Henkelbocksbeutel oder Schlegelflasche) mit dem Weingut/den Inhabern klären."
+    }
+  },
+  "imageNotes": {
+    "sb-1325": "Abgebildet ist die Flasche der Neue Otto Quelle mit dem Etikett „Extrastill“ – vom Inhaber für diesen Artikel (Still) freigegeben. Das Etikett der gelieferten Sorte kann abweichen.",
+    "sb-2046": "Herstellermotiv mit mehreren Gebinden. Dieser Artikel ist die rechte 0,7-l-Glasflasche, geliefert im Kasten zu 12 Flaschen.",
+    "sb-101": "Abbildung zeigt das Etikett „Blauer Silvaner Sekt extra brut“ des Weinguts; die Bezeichnung in unserer Preisliste lautet „Harfensekt“. Etikett kann abweichen."
+  }
+}
