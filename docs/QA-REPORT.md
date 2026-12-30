@@ -2,6 +2,20 @@
 
 State: branch `phase1-production`, staging build (`npm run build`), Chromium via Playwright 1.63.
 
+## Final images, price list 01/2027 and order requests (2026-12-30)
+
+| Check | Result |
+| --- | --- |
+| TypeScript, ESLint | clean |
+| Unit tests (vitest) | 105 passed: catalogue = price list 01/2027 (276 rows, regression values read from the rendered PDF), delivery terms exactly as printed, order model/email/webhook (validation, honeypot, server-side prices, HTML escaping, HMAC signature, failure handling), image provenance for all three import batches |
+| Price list cross-check | every one of 276 rows compared between `pdftotext -layout` (importer) and an independent `pdftotext -raw` extraction: price, deposit, pack type – 0 mismatches |
+| E2E (Playwright, desktop + Pixel 7, staging build) | 269 passed, 3 skipped, 0 failed; new: Merkliste → order form (required fields, focus on first error, live fee by postcode, request carries only IDs and quantities, success clears the Merkliste), "fee on request" beyond 10 km, unconfigured webhook keeps all input, API checks (origin, content type, validation, honeypot, too fast, rate limit, GET 405), axe WCAG 2.2 AA on `/bestellung/` |
+| Webhook end to end (local) | real form submission on desktop and mobile → local capture server: signature valid, idempotency key = order reference, totals recalculated on the server (127,00 + 18,50 deposit + 2,50 fee = 148,00 €), Merkliste cleared |
+| Email rendering | checked at 760 px and 390 px (fluid layout, Outlook fixed-width fallback, buttons wrap, price-per-unit column hidden on phones) |
+| Images | 30 new cutouts and all 252 photos reviewed side by side for consistency; 4 Bionade outlines removed |
+
+Screenshots: `docs/screenshots/merkliste-desktop.webp`, `bestellung-desktop.webp`, `bestellung-mobile.webp`, `bestellung-danke-desktop.webp`, `bestell-email-desktop.webp`, `bestell-email-mobile.webp`, `bestell-email-hinweise.webp`, `images3-sheet.webp`.
+
 ## Second product image import (2026-12-28)
 
 | Check | Result |

@@ -64,6 +64,22 @@ So with real throttling LCP is inside the target on all three, and the weak spot
 The honest summary: LCP is probably fine on real phones, JavaScript execution on slow phones is the
 remaining cost, and neither statement is proven until field data exists.
 
+## Final images, price list 01/2027 and order requests (2026-12-30)
+
+Lighthouse, production build, local `next start` (mobile unless noted). `/bestellung/` and `/merkliste/` score 66 for SEO by design: both are `noindex`.
+
+| Page | Perf | A11y | BP | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` (two runs) | 88 / 97 | 100 | 100 | 1.1 s | 0 | 200–490 ms (sandbox CPU noise) |
+| `/bestellung/` | 96 | 100 | 100 | 0.9 s | 0.001 | 240 ms |
+| `/bestellung/` desktop | 100 | 100 | 100 | 0.3 s | 0.005 | 10 ms |
+| `/merkliste/` | 92 | 100 | 100 | 0.9 s | 0 | 360 ms |
+| `/sortiment/wasser/` | 95 | 100 | 100 | 1.0 s | 0 | 260 ms |
+| `/sortiment/bionade-litschi-12x0-33l/` | 98 | 100 | 100 | 2.0 s | 0 | 120 ms |
+| `/liefergebiet/` | 94 | 100 | 100 | 0.9 s | 0 | 280 ms |
+
+The loading placeholders of Merkliste and order form now reserve the height of the empty state (CLS 0.058 → 0). The order route is the only server-rendered path; every page stays prerendered.
+
 ## Second product image import (2026-12-28)
 
 Production build, `next start`, Lighthouse (current), local machine.

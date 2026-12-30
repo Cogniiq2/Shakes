@@ -86,9 +86,11 @@ line and no component changes. Client components never import the full data set;
 | --- | --- |
 | `NEXT_PUBLIC_SITE_ENV=production` | Opens `robots.txt`, removes `noindex` meta and `X-Robots-Tag`, hides preview-only notes on legal pages. Anything else is treated as staging |
 | `NEXT_PUBLIC_SITE_URL` | The confirmed public origin, for example `https://www.example.de`. **Required for production**: the build fails without it or with an invalid value. Optional on previews (defaults to `http://localhost:3000`); set it to the preview URL if social previews should work there |
-| `NEXT_STATIC_EXPORT=1` | Optional static export to `/out` (`npm run build:static`). Redirects and headers from `next.config.ts` do not apply there |
+| `NEXT_STATIC_EXPORT=1` | Optional static export to `/out` (`npm run build:static`). Redirects and headers from `next.config.ts` do not apply there, and the order endpoint cannot run there |
+| `ORDER_WEBHOOK_URL` (secret, runtime) | Target for order requests from `/bestellung/` (`app/api/bestellung/route.ts`). Unset = the form shows phone and email instead. See `docs/ORDER-WEBHOOK.md` |
+| `ORDER_WEBHOOK_SECRET` (secret, runtime) | Optional HMAC key; requests then carry `X-SV-Signature` |
 
-There are no secrets. Nothing needs a `.env` file.
+The only secrets are the two webhook values above, set as Cloudflare Worker secrets (never in the repository). Nothing needs a `.env` file.
 
 ## Redirects and headers
 
@@ -109,6 +111,10 @@ npm run catalogue:import  # rebuild the catalogue from the PDF
 npm run images            # rebuild product images
 npm run og                # rebuild the social preview image
 ```
+
+## Order requests
+
+Merkliste (localStorage, IDs + quantities) → `/bestellung/` (`components/order/OrderForm.tsx`) → `POST /api/bestellung/` (the only server route). The route validates (`lib/order/model.ts`), recalculates every amount from the catalogue, renders the owners' email (`lib/order/email.ts`) and posts it to the webhook (`lib/order/webhook.ts`). Nothing is stored server-side. Details and payload: `docs/ORDER-WEBHOOK.md`.
 
 ## Module boundaries
 

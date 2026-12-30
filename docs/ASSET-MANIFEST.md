@@ -22,6 +22,35 @@ Rebuild everything with `npm run brand`, then `npm run og` and `npm run pricelis
 
 **Open point:** the subline reads „GETRANKESERVICE“ (no Ä). Shown as delivered; question Q16 to the client.
 
+## Final product image import (2026-12-30, staging only)
+
+Source: the client's "Letzte 51" package (index + A/B/C ZIPs): 62 files for 50 of the 51 open articles; 1 article (D)
+had no image. All files verified (SHA-256, readable, article exists, no imaged article overwritten); every candidate
+compared by eye with its article (brand, variety, fill size, glass/PET, pack, label).
+
+**Result: 30 new photos. With the switch to the price list 01/2027 (276 articles, Volvic Touch Kirsche delisted, three
+new Kondrauer articles) 252 of 276 articles have a photo (91 %).** Gaps: `docs/IMAGE-GAPS.md`.
+
+| Treatment | Articles |
+| --- | ---: |
+| Used unchanged (transparent or background cut out by the pipeline) | 25 |
+| Gourmet 0.25 l Medium/Spritzig: front bottle isolated from the manufacturer's group shot (0.75 l bottle and crate removed; right contour mirrored on the bottle axis because the 0.75 l bottle stands behind it) | 2 |
+| Bad Brambacher Medium 0.7 l: bottle cropped from "bottle + crate" | 1 |
+| Krug Bräu Hell 0.33 l: cut from the blue studio background, shadow removed, set upright (15.5°), no upscaling | 1 |
+| Plassenburg Traube rot/weiß: both varieties side by side, background illustration removed (silhouette of the identical red bottle used for the white one, because the illustration showed through its clear neck) | 1 |
+
+Not used (31 of 62 files): from A/B, an alternative crate photo (a single bottle existed), two crate-only
+400 × 266 px images, the Shui bottle at 234 px and a "Kraft-Stoff" label for the article "Urstoff"; plus all 26 C
+reference files (4 with the retailer watermark "tgh24.de", which is never removed or cropped away; 2 PET images for a
+glass article; the rest with open questions on variety, bottler or Bocksbeutel shape). Details per file: `assets/product-photos/SOURCES-2026-12c.json` and the
+rejection list in `docs/image-gaps.csv`.
+
+**Uniformity pass:** all 252 cutouts were reviewed side by side. The four Bionade 0.33 l manufacturer images carried a
+baked-in white "sticker" outline that no other product has; it was removed (only pure-white pixels reachable from the
+transparent edge, plus remnants outside the bottle), bottle and label untouched.
+
+Rights: the owners' approval was relayed by the project lead (Q32 asks for it in writing).
+
 ## Second product image import (2026-12-28, staging only)
 
 Source: the client's "Restbilder" package (index + 10 ZIP files; the two "B_02" archives were byte-identical), 206

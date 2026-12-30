@@ -76,7 +76,8 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Q27 | Höllensprudel: their public image download is for editorial use only. Please ask your contact there for written permission for the web shop photos (5 articles) | N |
 | Q28 | König Otto / Neue Otto Quelle and Plassenburg: the available images are too small (132 × 350 px) or contain decorative illustrations. Please request clean packshots (≥ 1000 px tall) from your contacts: 17 + 9 articles | N |
 | Q30 | Image import 2026-12-28: please confirm in writing (e-mail is enough) that the owners approve the use of the 143 product photos from the research package, including retailer photos, and that background removal/cropping is allowed. Höllensprudel's own terms say editorial use only: a short OK from Höllensprudel is advisable | L |
-| Q31 | Open for 21 articles before a photo can be chosen: Aktien Landbier = Landbier Dunkel?; Frankenbrunnen Gold/Silber 0.5 l = glass or PET?; Frankenbrunnen Silber 0.5 l PET now labelled "Zitrone Limonade"?; fritz-kola "Ohne Zucker" = Classic Light or Super Zero?; König Otto Apfelschorle = Apfel-Spritz or Apfel-Vital?; NOQ "Still" or "Extra Still"?; Bad Brambacher 0.7 l glass and Gourmet 0.25 l: current single-bottle photos; Schmitt Bocksbeutel/Henkelbocksbeutel wines and "Harfensekt" (now Blauer Silvaner Sekt?); Residenz Quelle Naturell 0.75 l glass photo. Full list: `docs/image-gaps.csv` | N |
+| Q31 | Still open for 16 articles before a photo can be chosen (final package 2026-12-30): Aktien Landbier = Landbier Dunkel?; Alasia Perle = which bottler/label?; Bad Brambacher 0.7 l glass Naturell/Spritzig/Plus Lemon: a clean single-bottle photo; Frankenbrunnen Gold 0.5 l = glass (only PET images exist); fritz-kola "Ohne Zucker" = Classic Light or Super Zero?; König Otto Apfelschorle = Apfel Vital?; NOQ "Still" = Extrastill?; Schmitt Bocksbeutel/Henkelbocksbeutel wines (images show Schlegel bottles) and "Harfensekt" (image shows Blauer Silvaner Sekt). Resolved: Frankenbrunnen Silber = Zitronenlimonade (imported). Full list: `docs/image-gaps.csv` | N |
+| Q32 | Image import 2026-12-30 (final package, 30 articles): same written approval as Q30 for these photos and the edits documented in `assets/product-photos/SOURCES-2026-12c.json` (crop from group shots, cutout from blue background with upright rotation, Plassenburg illustration removed) | L |
 
 ## E. Catalogue (unchanged from earlier rounds)
 
@@ -87,3 +88,15 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | D3 | Spellings "Schädelsprengger", "Frankenbrunnen Naturelle" | N |
 | D4 | Wines and spirits show no deposit; correct? | N |
 | D6 | Regional origin labels for ten brands (see `CATALOGUE-VALIDATION.md`) | N |
+
+## F. Price list 01/2027 and online order requests (2026-12-30)
+
+| # | Question | Current handling | |
+| --- | --- | --- | --- |
+| Q33 | **Coca-Cola 20 × 0,5 l (Art. 3203) costs 20,00 €** in the new list (was 26,00 €), while Coca-Cola light/zero 20 × 0,5 l cost 27,00 €. Typo? | Shown exactly as printed: 20,00 € | L |
+| Q34 | Delivery fee **beyond 10 km**: the list says "2,50 € innerhalb Bayreuth, bis 10 km 5 €" and nothing more. What applies further out (e.g. Creußen, Weidenberg, Goldkronach)? Is the 10 km straight-line or driving distance, from the town centre or from Bindlach? | "auf Anfrage"; postcode check uses straight-line distance from Bayreuth centre | L |
+| Q35 | "Preise gelten bei Lieferung ab drei Kästen": is that a hard minimum, or do smaller orders cost more? | Stated as printed; orders below 3 crates can still be requested and are flagged in the email | L |
+| Q36 | The price list names delivery **8–16 Uhr** and daily area **Bayreuth, Bindlach, Heinersreuth** (+ Creußen every 4 weeks on Wednesdays). In December you confirmed **7:30–16:00** and a ~15 km area. Which applies? | Website keeps the December confirmation (7:30, ~15 km) and adds Creußen's 4-week rhythm | L |
+| Q37 | Online order requests: which **email address(es)** should receive them, and which service sends them (Make, n8n, Microsoft 365, …)? Its name and a data processing agreement belong in the privacy notice | Form is live on staging but shows phone/email until `ORDER_WEBHOOK_URL` is set (`docs/ORDER-WEBHOOK.md`) | L |
+| Q38 | The new PDF still prints **info@schakesbier.de** | Website shows info@getraenkeservice-bayreuth.de | N |
+
