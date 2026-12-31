@@ -30,6 +30,12 @@ describe("Produktdaten", () => {
   });
 });
 
+describe("Bestellungen", () => {
+  it("Q45: Produktions-Workflow aktiv, Empfänger bestätigt, Testbestellung angekommen (Vermerk in docs/RELEASE.md)", () => {
+    expect(readFileSync("docs/RELEASE.md", "utf8")).toMatch(/^- \[x\] Q45 /m);
+  });
+});
+
 describe("Bildrechte", () => {
   it("Q23/Q30/Q32/Q44: schriftliche Bildfreigaben liegen vor (Vermerk in docs/RELEASE.md)", () => {
     expect(readFileSync("docs/RELEASE.md", "utf8")).toMatch(/^- \[x\] Bildrechte /m);

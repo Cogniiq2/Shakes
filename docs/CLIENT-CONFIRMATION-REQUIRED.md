@@ -83,6 +83,7 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Q42 | **Schmitt "Harfensekt" 0,75 (Art. 101)**: the approved image is "Blauer Silvaner Sekt extra brut". Is Harfensekt this Sekt (same product, different name), or a different one? | Name/price unchanged; image note shows the deviation | **L** |
 | Q43 | fritz varieties mischmasch kola + orange, fritz-limo honigmelone, fritz-limo apfel-kirsch-holunder: article number, pack (e.g. 24 × 0,33), price and deposit, if they should become orderable | Shown as "nur auf Anfrage", not orderable | N |
 | Q44 | Written image approval (as Q30/Q32) for the 16 new files of the final package, incl. the fritz-kola manufacturer photos and the Classic Light cutout | Recorded as approved by the project lead | L |
+| Q45 | Production order emails: which address(es) receive real orders (max. 5), and which Outlook mailbox sends them (the n8n Outlook credential's account)? Recipients must be confirmed by Markus/Achim, not assumed | Production workflow prepared as a copy of staging (`N8N-PRODUCTION.md`); `TO` stays a test mailbox until confirmed | L |
 
 ## E. Catalogue (unchanged from earlier rounds)
 

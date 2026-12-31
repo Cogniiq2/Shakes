@@ -15,6 +15,7 @@ lines and the data in `lib/business.ts`; it must be green before step 3.
 - [ ] Q4 Impressum and Datenschutz reviewed and released by a qualified person (name, date)
 - [ ] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € confirmed by Markus Volz, or price list corrected
 - [ ] Bildrechte written approvals on file for all photos in use (Q23, Q30, Q32, Q44)
+- [ ] Q45 production n8n workflow active with the recipients Markus/Achim confirmed; one test order received (`N8N-PRODUCTION.md`)
 
 Data that `release:check` reads from `lib/business.ts` / the catalogue:
 
@@ -107,6 +108,39 @@ Local verification 2026-12-31 (production build in the Workers runtime, `wrangle
 sitemap (300 URLs, sample all 200), 404, API 405, PDF `noindex`; host redirects via `curl` with `Host` header:
 6/6 single-hop 308. Old Jimdo paths *without* trailing slash take two hops (Next.js adds the slash first);
 both hops are 308 and end on the right page.
+
+## 4a. Launch day on a phone (getraenkeservice-bayreuth.de only)
+
+`schakesbier.de` (mail for info@schakesbier.de, old Jimdo site) is **not touched** in this step; its redirect is a
+separate, later decision (IONOS forwarding keeps mail untouched; moving its zone to Cloudflare enables the path
+mapping).
+
+**Before (record the answers – they are the backup if the IONOS export is not available on the phone):**
+open each link, screenshot the JSON:
+- https://dns.google/resolve?name=getraenkeservice-bayreuth.de&type=NS
+- https://dns.google/resolve?name=getraenkeservice-bayreuth.de&type=MX
+- https://dns.google/resolve?name=getraenkeservice-bayreuth.de&type=TXT
+- https://dns.google/resolve?name=_dmarc.getraenkeservice-bayreuth.de&type=TXT
+- https://dns.google/resolve?name=autodiscover.getraenkeservice-bayreuth.de&type=CNAME
+- https://dns.google/resolve?name=www.getraenkeservice-bayreuth.de&type=A
+- https://dns.google/resolve?name=getraenkeservice-bayreuth.de&type=DS (DNSSEC: if an answer appears, DNSSEC is
+  on at IONOS → switch it **off** in IONOS and wait for the DS record to disappear before changing nameservers)
+
+**Cloudflare app/web → zone getraenkeservice-bayreuth.de → DNS:** every MX/TXT/CNAME from the lookups above exists
+with the same value and **grey cloud (DNS only)**. Overview page shows the two assigned nameservers
+(prepared: `bingo.ns.cloudflare.com`, `clyde.ns.cloudflare.com` – must match exactly).
+
+**IONOS → Domains → getraenkeservice-bayreuth.de → Nameserver → custom:** enter the two Cloudflare nameservers.
+Wait until Cloudflare shows the zone **Active** (minutes to hours).
+
+**Cloudflare → Workers → shakes → Settings → Domains & Routes → Add custom domain:**
+`getraenkeservice-bayreuth.de` and `www.getraenkeservice-bayreuth.de`. Cloudflare creates DNS + certificate.
+SSL/TLS → Full (strict), Always Use HTTPS on, minimum TLS 1.2.
+
+**After:** open `https://getraenkeservice-bayreuth.de/` and `http://www.getraenkeservice-bayreuth.de/` (→ apex,
+https), the MX link again (unchanged), send one email to and from any address on that domain if one exists, place one
+real order, then Search Console (Domain property, sitemap). The full scripted check is
+`node scripts/launch-verify.mjs site` (any computer with Node).
 
 ## 5. Rollback
 
