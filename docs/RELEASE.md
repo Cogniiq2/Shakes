@@ -70,6 +70,20 @@ such a build at once with a clear message. Even without it, `upload` never activ
 8. `npx wrangler versions deploy <version-id>@100% --name shakes --message "release <sha>" -y`
 9. DNS / custom domains: `DOMAIN-MIGRATION.md` section 3 (mail records of both domains untouched).
 
+## 3a. DNS snapshot before and after (mail safety)
+
+```sh
+node scripts/launch-verify.mjs dns  dns-before.json    # before any change (plus the full IONOS zone export!)
+# … nameserver switch …
+node scripts/launch-verify.mjs dns  dns-after.json
+node scripts/launch-verify.mjs compare dns-before.json dns-after.json   # must print "Mail-Einträge identisch"
+node scripts/launch-verify.mjs site                     # all checks of section 4, exit code 0 = pass
+```
+
+The snapshot covers NS, A/AAAA, www, MX, SPF/TXT, DMARC, common DKIM selectors (IONOS, Microsoft 365),
+autodiscover/autoconfig of both domains, via DNS-over-HTTPS (`cloudflare-dns.com`). It does not replace the IONOS
+zone export: selectors or records with unusual names only appear there. Keep the JSON files outside the repository.
+
 ## 4. Verification after go-live (all verified locally on the production build, 2026-12-31)
 
 ```sh

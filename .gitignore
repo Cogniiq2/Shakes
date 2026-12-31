@@ -14,3 +14,6 @@ next-env.d.ts
 # Tests
 /test-results/
 /playwright-report/
+
+# Launch: DNS-Momentaufnahmen (nicht einchecken)
+dns-*.json
