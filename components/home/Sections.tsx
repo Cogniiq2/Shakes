@@ -16,7 +16,7 @@ import { CollectionCard } from "./CollectionCard";
 import { collections } from "@/data/collections";
 import { DeliveryChecker } from "@/components/sections/DeliveryChecker";
 import { deliveryTermsFacts } from "@/components/sections/DeliveryTerms";
-import { cityFeeLabel, deliveryTerms, nearFeeLabel, nearKmLabel, leadTimeText } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, nearFeeLabel, nearKmLabel, leadTimeText, scheduleText } from "@/lib/delivery";
 import { company } from "@/lib/business";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { formatCents } from "@/lib/catalogue";
@@ -326,7 +326,7 @@ export function HomeFaqSection() {
   const faq = [
     { q: "Wie bestelle ich?", a: <>Stellen Sie Ihre Auswahl auf der Merkliste zusammen und senden Sie sie mit Lieferadresse als Bestellanfrage – wir bestätigen Termin und Betrag persönlich. Oder ganz klassisch telefonisch unter {site.phone.display} oder per E-Mail.</> },
     { q: "Was kostet die Lieferung?", a: `In Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für Orte weiter draußen nennen wir Ihnen den Betrag vor der Bestellung. Die Preise gelten bei Lieferung ab ${deliveryTerms.minCrates} Kästen.` },
-    { q: "Wie schnell kommt meine Lieferung?", a: `Wir liefern ${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
+    { q: "Wie schnell kommt meine Lieferung?", a: `Wir liefern ${scheduleText}, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
     { q: "Stellen Sie die Kästen nur vor die Tür?", a: "Nein. Wir tragen die Getränke an den Ort, den Sie uns nennen, zum Beispiel in den Keller, die Garage oder die Speisekammer." },
     { q: "Nehmen Sie Leergut mit?", a: "Ja, Leergut aus unserem Sortiment nehmen wir bei der Lieferung mit." },
     { q: "Wie kann ich bezahlen?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },

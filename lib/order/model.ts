@@ -28,6 +28,14 @@ export const LIMITS = {
   maxBody: 24_000,
 } as const;
 
+/** Zahlungsart, die die Kundin bzw. der Kunde wählt – Pflichtangabe, keine Vorauswahl */
+export const PAYMENT_METHODS = {
+  bar: { label: "Barzahlung bei Lieferung", short: "Bar bei Lieferung" },
+  rechnung: { label: "Auf Rechnung", short: "Rechnung" },
+} as const;
+export type PaymentMethod = keyof typeof PAYMENT_METHODS;
+export const isPaymentMethod = (v: unknown): v is PaymentMethod => typeof v === "string" && Object.hasOwn(PAYMENT_METHODS, v);
+
 export interface OrderCustomer {
   name: string;
   company: string;
@@ -37,6 +45,8 @@ export interface OrderCustomer {
   phone: string;
   email: string;
   message: string;
+  /** Leer, bis eine Zahlungsart gewählt ist */
+  payment: PaymentMethod | "";
 }
 
 export interface OrderRequest {
@@ -70,6 +80,7 @@ export function normalizeCustomer(raw: unknown): OrderCustomer {
     phone: cleanLine(r.phone, LIMITS.phone),
     email: cleanLine(r.email, LIMITS.email).toLowerCase(),
     message: cleanBlock(r.message, LIMITS.message),
+    payment: isPaymentMethod(r.payment) ? r.payment : "",
   };
 }
 
@@ -81,6 +92,7 @@ export function validateCustomer(c: OrderCustomer): FieldErrors {
   if (c.city.length < 2) e.city = "Bitte geben Sie den Ort an.";
   if (!PHONE.test(c.phone)) e.phone = "Bitte geben Sie eine Telefonnummer für Rückfragen an.";
   if (c.email && !EMAIL.test(c.email)) e.email = "Diese E-Mail-Adresse sieht nicht vollständig aus.";
+  if (!c.payment) e.payment = "Bitte wählen Sie, ob Sie bar oder auf Rechnung zahlen möchten.";
   return e;
 }
 

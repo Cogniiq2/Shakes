@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, MapPin, Phone, Route } from "lucide-react";
 import { useId, useState } from "react";
 import { site } from "@/lib/site";
-import { checkPostcode, cityFeeLabel, deliveryTerms, leadTimeText, nearFeeLabel, nearKmLabel, placeTier, type Place, type PostcodeResult } from "@/lib/delivery";
+import { checkPostcode, cityFeeLabel, deliveryTerms, leadTimeText, scheduleText, nearFeeLabel, nearKmLabel, placeTier, type Place, type PostcodeResult } from "@/lib/delivery";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/format";
 
@@ -118,7 +118,7 @@ function ResultCard({ result, dark }: { result: PostcodeResult; dark?: boolean }
         <div>
           <p className="text-[1.05rem] font-semibold">Bayreuth: Liefergebühr {cityFeeLabel}, ab {t.minCrates} Kästen.</p>
           <p className={sub}>
-            Wir liefern {t.days}, {t.window.from}–{t.window.to} Uhr, in der Regel {leadTimeText()}, und tragen die Kästen bis an Ihren Wunschort.
+            Wir liefern {scheduleText}, in der Regel {leadTimeText()}, und tragen die Kästen bis an Ihren Wunschort.
           </p>
           <Link href="/sortiment" className={cn("mt-3 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold", dark ? "text-bottle" : "text-amber")}>
             Sortiment entdecken <ArrowRight className="size-4" aria-hidden />

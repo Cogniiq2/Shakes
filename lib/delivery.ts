@@ -6,7 +6,10 @@
  *   „Bei Leergutabholung ohne Lieferung neuer Ware … Gebühr von 5 €“ · „Lieferzeit 1–2 Werktage“ ·
  *   Liefergebiet Mo–Fr: Bayreuth, Bindlach, Heinersreuth; alle 4 Wochen mittwochs: Creußen.
  *
- * Vom Kunden bestätigt (Dezember 2026), von der Preisliste nicht berührt: Lieferung Mo–Fr 7:30–16:00 Uhr ·
+ * Lieferzeiten (vom Projektverantwortlichen für Schake & Volz bestätigt, 31.12.2026; ersetzt 7:30–16:00 Uhr aus 12/2026
+ * und „8–16 Uhr“ aus der Preisliste): Montag bis Donnerstag 8:00–16:00 Uhr, Freitag 8:00–14:00 Uhr.
+ *
+ * Vom Kunden bestätigt (Dezember 2026), von der Preisliste nicht berührt:
  * Umkreis „ca. 15 km“ · Tragen bis zum Wunschort · Leergut aus dem Sortiment wird mitgenommen ·
  * Selbstabholung nach Absprache · Barzahlung und Rechnung/Lieferschein.
  *
@@ -28,7 +31,11 @@ export const deliveryTerms = {
   leadTime: { min: 1, max: 2, unit: "workdays" as LeadTimeUnit },
   days: "Montag bis Freitag",
   daysShort: "Mo–Fr",
-  window: { from: "7:30", to: "16:00" },
+  /** Wöchentliche Lieferzeiten – einzige Quelle für alle Seiten, Formular und E-Mail */
+  schedule: [
+    { days: "Montag bis Donnerstag", short: "Mo–Do", from: "8:00", to: "16:00" },
+    { days: "Freitag", short: "Fr", from: "8:00", to: "14:00" },
+  ],
   radius: { km: 15, approximate: true, basis: "unspecified" as "unspecified" | "straight-line" | "driving", centre: "Bayreuth" },
   /** Laut Preisliste: alle vier Wochen mittwochs */
   periodic: [{ place: "Creußen", rhythm: "alle vier Wochen mittwochs" }],
@@ -50,7 +57,12 @@ export const nearKmLabel = `${t.feeTable[0].upToKm} km`;
 export const emptiesFeeLabel = euro(t.emptiesPickupOnlyFeeCents);
 /** „drei“ */
 export const minCratesWord = (["null", "einem", "zwei", "drei", "vier", "fünf"] as const)[t.minCrates] ?? String(t.minCrates);
-export const windowLabel = `${t.daysShort}, ${t.window.from}–${t.window.to} Uhr`;
+/** „Montag bis Donnerstag 8:00–16:00 Uhr, Freitag 8:00–14:00 Uhr“ */
+export const scheduleText = t.schedule.map((s) => `${s.days} ${s.from}–${s.to} Uhr`).join(", ");
+/** ["Mo–Do 8:00–16:00 Uhr", "Fr 8:00–14:00 Uhr"] – eine Zeile je Liefertag-Gruppe */
+export const scheduleLines = t.schedule.map((s) => `${s.short} ${s.from}–${s.to} Uhr`);
+/** „Mo–Do 8:00–16:00 · Fr 8:00–14:00 Uhr“ – für knappe Stellen (Fußzeile, Menü) */
+export const windowLabel = `${t.schedule.map((s) => `${s.short} ${s.from}–${s.to}`).join(" · ")} Uhr`;
 /** „Bayreuth 2,50 € · bis 10 km 5 € · darüber auf Anfrage“ */
 export const feeLine = `${t.city.name} ${cityFeeLabel} · bis ${nearKmLabel} ${nearFeeLabel} · darüber ${t.beyondTable}`;
 
@@ -61,7 +73,7 @@ export function leadTimeText(): string {
 
 /** Ein Satz für FAQ, Produktseiten und Merkliste */
 export function deliverySummary(): string {
-  return `Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Die Liefergebühr beträgt in ${t.city.name} ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}, darüber ${t.beyondTable}. Geliefert wird ${t.days} zwischen ${t.window.from} und ${t.window.to} Uhr, in der Regel ${leadTimeText()}.`;
+  return `Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Die Liefergebühr beträgt in ${t.city.name} ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}, darüber ${t.beyondTable}. Liefertage: ${scheduleText}, in der Regel ${leadTimeText()}.`;
 }
 
 /** Kennzahlen für die prominente Darstellung */

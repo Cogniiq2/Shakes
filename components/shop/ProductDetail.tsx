@@ -12,6 +12,7 @@ import { unitPriceCents } from "@/lib/catalogue/format";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
 import { mailto, site } from "@/lib/site";
+import { windowLabel } from "@/lib/delivery";
 
 export function enquiryMailto(v: Variant) {
   return mailto(
@@ -116,7 +117,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
               <Button href={site.phone.href} variant="amber" icon={<Phone />} className="w-full tabular-nums sm:w-auto">Telefonisch bestellen</Button>
               <Button href={enquiryMailto(product)} variant="outline-light" icon={<Mail />} className="w-full sm:w-auto">Per E-Mail anfragen</Button>
             </div>
-            <p className="mt-4 text-[0.8rem] tabular-nums text-ivory/55">{site.phone.display} · Lieferung Mo–Fr 7:30–16:00 Uhr</p>
+            <p className="mt-4 text-[0.8rem] tabular-nums text-ivory/55">{site.phone.display} · Lieferung {windowLabel}</p>
           </div>
 
           <ul className="mt-6 space-y-3 text-[0.9rem] leading-relaxed">

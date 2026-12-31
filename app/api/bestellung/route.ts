@@ -8,9 +8,9 @@
  * Phase 1 „E-Mail direkt“: genau EIN Aufruf des n8n-Workflows je Absenden, keine automatische Wiederholung,
  * keine Warteschlange. Erfolg nur, wenn n8n die SMTP-Annahme mit 2xx bestätigt.
  */
-import { catalogue, packLabel, toSummary } from "@/lib/catalogue";
+import { catalogue, materialLabel, packLabel, toSummary } from "@/lib/catalogue";
 import { isProduction, site } from "@/lib/site";
-import { buildOrder, LIMITS, orderId, validateRequest } from "@/lib/order/model";
+import { buildOrder, LIMITS, orderId, PAYMENT_METHODS, validateRequest } from "@/lib/order/model";
 import { orderSubject, renderOrderHtml, renderOrderText } from "@/lib/order/email";
 import { classify, deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
 
@@ -67,11 +67,17 @@ export async function POST(request: Request): Promise<Response> {
     email: { subject: orderSubject(order), html: renderOrderHtml(order, { environment }), text: renderOrderText(order, { environment }), replyTo: order.customer.email || null },
     order: {
       customer: order.customer,
+      payment: { method: order.customer.payment, label: order.customer.payment ? PAYMENT_METHODS[order.customer.payment].label : "nicht angegeben" },
       items: order.summary.lines.map((l) => ({
         id: l.variant.id,
         articleNumber: l.variant.articleNumber,
         name: l.variant.name,
+        brand: l.variant.brand,
         pack: packLabel(l.variant).replace(/\u00a0/g, " "),
+        packaging: materialLabel(l.variant),
+        unitType: l.variant.unitType,
+        bottlesPerUnit: l.variant.quantity,
+        volumeMl: l.variant.volumeMl,
         quantity: l.qty,
         unitPriceCents: l.variant.priceCents,
         unitDepositCents: l.variant.depositCents,

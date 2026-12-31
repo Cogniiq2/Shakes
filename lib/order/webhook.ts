@@ -23,7 +23,13 @@ export interface WebhookPayload {
   email: { subject: string; html: string; text: string; replyTo: string | null };
   order: {
     customer: Order["customer"];
-    items: Array<{ id: string; articleNumber: string; name: string; pack: string; quantity: number; unitPriceCents: number; unitDepositCents: number | null; lineCents: number; lineDepositCents: number | null }>;
+    /** Zahlungsart als Kennung und Klartext (zusätzlich in customer.payment) */
+    payment: { method: Order["customer"]["payment"]; label: string };
+    items: Array<{
+      id: string; articleNumber: string; name: string; brand: string; pack: string; packaging: string;
+      unitType: "kasten" | "gebinde" | "flasche"; bottlesPerUnit: number; volumeMl: number;
+      quantity: number; unitPriceCents: number; unitDepositCents: number | null; lineCents: number; lineDepositCents: number | null;
+    }>;
     totals: { goodsCents: number; depositCents: number; deliveryFeeCents: number | null; totalCents: number; currency: "EUR" };
     delivery: Order["delivery"] & { crates: number; belowMinimum: boolean };
     priceListValidFrom: string;

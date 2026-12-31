@@ -5,7 +5,7 @@
  */
 import { formatCents, materialLabel, packLabel } from "@/lib/catalogue/format";
 import { deliveryTerms } from "@/lib/delivery";
-import type { Order } from "./model";
+import { PAYMENT_METHODS, type Order } from "./model";
 
 const C = {
   bottle: "#102a23",
@@ -30,10 +30,13 @@ const eur = (c: number) => esc(formatCents(c));
 const berlin = (iso: string) =>
   new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "long", day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
+/** „Barzahlung bei Lieferung“ / „Auf Rechnung“ – „nicht angegeben“ kann nur bei Altanfragen auftreten */
+const paymentLabel = (o: Order) => (o.customer.payment ? PAYMENT_METHODS[o.customer.payment].label : "nicht angegeben");
+
 export function orderSubject(o: Order): string {
   const who = o.customer.company ? `${o.customer.name} (${o.customer.company})` : o.customer.name;
   const qty = o.crates ? `${o.crates} ${o.crates === 1 ? "Kasten" : "Kästen"}` : `${o.summary.units} Artikel`;
-  return `Bestellanfrage ${o.id} · ${who} · ${qty} · ${formatCents(o.totalCents).replace(/\u00a0/g, " ")}`.replace(/[\r\n]+/g, " ").slice(0, 180);
+  return `Bestellanfrage ${o.id} · ${who} · ${qty} · ${formatCents(o.totalCents).replace(/\u00a0/g, " ")}${o.customer.payment ? ` · ${PAYMENT_METHODS[o.customer.payment].short}` : ""}`.replace(/[\r\n]+/g, " ").slice(0, 180);
 }
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -120,6 +123,7 @@ ${kv("Name", esc(c.name))}
 ${c.company ? kv("Firma", esc(c.company)) : ""}
 ${kv("Adresse", `${esc(c.street)}<br>${esc(c.postalCode)} ${esc(c.city)}`)}
 ${kv("Telefon", `<a href="${esc(telHref(c.phone))}" style="color:${C.bottle};font-weight:700;text-decoration:none">${esc(c.phone)}</a>`)}
+${kv("Zahlung", `<strong style="color:${C.bottle}">${esc(paymentLabel(o))}</strong>`)}
 ${c.email ? kv("E-Mail", `<a href="mailto:${esc(c.email)}" style="color:${C.bottle};font-weight:700;text-decoration:none">${esc(c.email)}</a>`) : kv("E-Mail", `<span style="color:${C.muted}">nicht angegeben</span>`)}
 </table></td></tr>
 
@@ -167,6 +171,7 @@ export function renderOrderText(o: Order, opts: { environment: "production" | "s
     `  ${c.postalCode} ${c.city}`,
     `  Telefon: ${c.phone}`,
     `  E-Mail: ${c.email || "nicht angegeben"}`,
+    `  Zahlung: ${paymentLabel(o)}`,
     "",
     ...(c.message ? ["NACHRICHT & LIEFERHINWEISE", ...c.message.split("\n").map((l) => `  ${l}`), ""] : []),
     ...(o.belowMinimum ? [`HINWEIS: ${o.crates} Kästen – Preise gelten bei Lieferung ab ${deliveryTerms.minCrates} Kästen.`, ""] : []),

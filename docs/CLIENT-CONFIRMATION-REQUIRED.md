@@ -17,11 +17,11 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Minimum order | 2 crates | `lib/delivery.ts` |
 | Fee in Bayreuth | none (from 2 crates) | `lib/delivery.ts` |
 | Fee outside Bayreuth | 5–15 € depending on distance | `lib/delivery.ts` |
-| Delivery days and time | Mon–Fri, 7:30–16:00 | `lib/delivery.ts` |
+| Delivery days and time | Mon–Thu 8:00–16:00, Fri 8:00–14:00 (updated 2026-12-31) | `lib/delivery.ts` |
 | Lead time | at most 2 days (unit open, see Q5) | `lib/delivery.ts` |
 | Area | Bayreuth plus surrounding municipalities within about 15 km | `lib/delivery.ts` |
 | Service | crates carried to the desired place; empties from the range collected; self-collection on request | `lib/delivery.ts` |
-| Payment | cash, invoice / delivery note; card planned | `lib/delivery.ts` |
+| Payment | cash, invoice / delivery note; card planned. The order form asks for **cash on delivery or invoice** (required, no preselection, 2026-12-31) | `lib/delivery.ts`, `lib/order/model.ts` |
 | Events | individual offers; quantity discounts on request; commission only for large events; no equipment rental | `/veranstaltungen/` |
 | Range | price list 01.03.2026 is current | catalogue |
 | Special requests (corrected 2026-12-16) | Many drinks outside the regular range can be obtained through the suppliers, but **not every drink on the German market**: some are not available from the regional suppliers. The site therefore makes no procurement or availability promise; it offers to check each request | `SpecialRequest`, FAQ, search, catalogue, `/ueber-uns/`, `/veranstaltungen/` |
@@ -101,7 +101,7 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Q33 | **Coca-Cola 20 × 0,5 l (Art. 3203) costs 20,00 €** in the new list (was 26,00 €), while Coca-Cola light/zero 20 × 0,5 l cost 27,00 €. Typo? | Shown exactly as printed: 20,00 € | L |
 | Q34 | Delivery fee **beyond 10 km**: the list says "2,50 € innerhalb Bayreuth, bis 10 km 5 €" and nothing more. What applies further out (e.g. Creußen, Weidenberg, Goldkronach)? Is the 10 km straight-line or driving distance, from the town centre or from Bindlach? | "auf Anfrage"; postcode check uses straight-line distance from Bayreuth centre | L |
 | Q35 | "Preise gelten bei Lieferung ab drei Kästen": is that a hard minimum, or do smaller orders cost more? | Stated as printed; orders below 3 crates can still be requested and are flagged in the email | L |
-| Q36 | The price list names delivery **8–16 Uhr** and daily area **Bayreuth, Bindlach, Heinersreuth** (+ Creußen every 4 weeks on Wednesdays). In December you confirmed **7:30–16:00** and a ~15 km area. Which applies? | Website keeps the December confirmation (7:30, ~15 km) and adds Creußen's 4-week rhythm | L |
+| Q36 | **Delivery times resolved 2026-12-31** (confirmed via project lead): Mon–Thu 8:00–16:00, Fri 8:00–14:00 – replaces 7:30–16:00 and the price list's "8–16 Uhr". Still open: daily area Bayreuth, Bindlach, Heinersreuth (+ Creußen every 4 weeks on Wednesdays) vs. the ~15 km area confirmed in December | Times shown everywhere from `lib/delivery.ts`; area unchanged | N |
 | Q37 | Online order requests: which **email address(es)** should receive them, and which service sends them (Make, n8n, Microsoft 365, …)? Its name and a data processing agreement belong in the privacy notice | Form is live on staging but shows phone/email until `ORDER_WEBHOOK_URL` is set (`docs/ORDER-WEBHOOK.md`) | L |
 | Q38 | The new PDF still prints **info@schakesbier.de** | Website shows info@getraenkeservice-bayreuth.de | N |
 | Q39 | Order emails (Phase 1, email only): who operates the n8n instance and where (EU?), which SMTP account sends (authorised sender), which test mailbox receives **staging** requests, and which addresses (max. 5) Markus and Achim confirm for real requests? Operator and email provider must be named in the privacy notice | Website side ready and tested locally against the supplied email-only workflows; waiting for GO and the two staging secrets | L |

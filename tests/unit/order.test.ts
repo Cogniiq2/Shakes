@@ -6,10 +6,27 @@ import { esc, orderSubject, renderOrderHtml, renderOrderText } from "@/lib/order
 import { classify, deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
 
 const byId = new Map(catalogue.all().map((v) => [v.id, toSummary(v)]));
-const customer: OrderCustomer = { name: "Erika Muster", company: "", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456", email: "erika@example.de", message: "Bitte in den Keller.\nKlingel: Muster" };
+const customer: OrderCustomer = { name: "Erika Muster", company: "", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456", email: "erika@example.de", message: "Bitte in den Keller.\nKlingel: Muster", payment: "rechnung" };
 const meta = { id: "SV-270105-ABCD", createdAt: new Date("2027-01-05T09:30:00Z"), priceListValidFrom: "01.01.2027" };
 
 describe("Bestellanfrage: Eingaben", () => {
+  it("Zahlungsart ist Pflicht: nur „bar“ oder „rechnung“, keine Vorauswahl", () => {
+    expect(normalizeCustomer({ payment: "bar" }).payment).toBe("bar");
+    expect(normalizeCustomer({ payment: "rechnung" }).payment).toBe("rechnung");
+    for (const bad of [undefined, "", "karte", "BAR", "__proto__", "toString", 1]) expect(normalizeCustomer({ payment: bad }).payment, String(bad)).toBe("");
+    expect(validateCustomer({ ...customer, payment: "" }).payment).toMatch(/bar oder auf Rechnung/);
+    expect(validateCustomer({ ...customer, payment: "bar" })).toEqual({});
+  });
+
+  it("Zahlungsart steht in Betreff, HTML- und Textfassung der E-Mail", () => {
+    for (const [payment, label, short] of [["bar", "Barzahlung bei Lieferung", "Bar bei Lieferung"], ["rechnung", "Auf Rechnung", "Rechnung"]] as const) {
+      const o = buildOrder({ items: [{ id: "sb-5425", qty: 3 }], customer: { ...customer, payment } }, byId, meta);
+      expect(orderSubject(o)).toMatch(new RegExp(`· ${short}$`));
+      expect(renderOrderHtml(o, { environment: "staging" })).toContain(label);
+      expect(renderOrderText(o, { environment: "staging" })).toContain(`Zahlung: ${label}`);
+    }
+  });
+
   it("bereinigt Steuerzeichen, kürzt auf Höchstlängen und behält Zeilen nur in der Nachricht", () => {
     const c = normalizeCustomer({ name: "  Erika\u0000 \t Muster\r\nX ", postalCode: " 954 44", email: " Erika@Example.DE ", message: "a\r\n\r\n\r\n\r\nb", phone: 5, street: "x".repeat(500) });
     expect(c.name).toBe("Erika Muster X");
@@ -97,7 +114,7 @@ describe("Bestellanfrage: E-Mail an die Inhaber", () => {
   });
   it("Betreff ohne Zeilenumbrüche, Textfassung vollständig", () => {
     const subject = orderSubject(o);
-    expect(subject).toMatch(/^Bestellanfrage SV-270105-ABCD · .+ · 3 Kästen · 75,00 €$/);
+    expect(subject).toMatch(/^Bestellanfrage SV-270105-ABCD · .+ · 3 Kästen · 75,00 € · Rechnung$/);
     expect(subject).not.toMatch(/[\r\n]/);
     const text = renderOrderText(o, { environment: "production" });
     for (const s of ["2 × Bayreuther Hell", "Liefergebühr (Stadtgebiet Bayreuth): 2,50", "Gesamt, voraussichtlich: 75,00", "Zeile 2"]) expect(text, s).toContain(s);

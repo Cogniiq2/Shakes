@@ -5,7 +5,7 @@ import { catalogue, toSummary } from "@/lib/catalogue";
 import { normalize, searchVariants } from "@/lib/catalogue/search";
 import { applyFilters, defaultFilters, filtersFromParams, indexItems, paramsFromFilters, sortItems } from "@/components/shop/filters";
 import { checkPostcode, mailto, site } from "@/lib/site";
-import { centre, cityFeeLabel, cityPlace, deliveryTerms, deliverySummary, distanceKm, edgePlaces, emptiesFeeLabel, feeLine, leadTimeText, nearFeeLabel, places, surroundingPlaces } from "@/lib/delivery";
+import { centre, cityFeeLabel, cityPlace, deliveryTerms, deliverySummary, distanceKm, edgePlaces, emptiesFeeLabel, feeLine, leadTimeText, nearFeeLabel, places, scheduleText, surroundingPlaces, windowLabel } from "@/lib/delivery";
 import { company } from "@/lib/business";
 import { categories } from "@/data/categories";
 
@@ -109,7 +109,10 @@ describe("Lieferkonditionen (Preisliste 01/2027)", () => {
     expect(feeLine.replace(/\s/gu, " ")).toBe("Bayreuth 2,50 € · bis 10 km 5 € · darüber auf Anfrage");
   });
   it("übernimmt die übrigen bestätigten Werte unverändert und erfindet keine Gebühr über 10 km", () => {
-    expect(deliveryTerms.window).toEqual({ from: "7:30", to: "16:00" });
+    // Lieferzeiten bestätigt 31.12.2026: Mo–Do 8–16 Uhr, Fr 8–14 Uhr
+    expect(deliveryTerms.schedule.map((s) => [s.short, s.from, s.to])).toEqual([["Mo–Do", "8:00", "16:00"], ["Fr", "8:00", "14:00"]]);
+    expect(scheduleText).toBe("Montag bis Donnerstag 8:00–16:00 Uhr, Freitag 8:00–14:00 Uhr");
+    expect(windowLabel).toBe("Mo–Do 8:00–16:00 · Fr 8:00–14:00 Uhr");
     expect(deliveryTerms.radius.km).toBe(15);
     expect(deliveryTerms.payment.card).toBe("planned");
     expect(deliveryTerms.beyondTable).toBe("auf Anfrage");

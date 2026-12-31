@@ -6,7 +6,7 @@ import { BrandMark } from "@/components/brand/BrandSprite";
 import { mailto, site } from "@/lib/site";
 import { categories } from "@/data/categories";
 import { company } from "@/lib/business";
-import { windowLabel } from "@/lib/delivery";
+import { scheduleLines } from "@/lib/delivery";
 
 const columns = [
   {
@@ -77,7 +77,7 @@ export function Footer() {
             <div>
               <h2 className="eyebrow text-ivory/65">Lieferung</h2>
               <dl className="mt-5 space-y-3 text-[0.95rem] text-ivory/80">
-                <div><dt className="text-ivory/65">Liefertage</dt><dd className="tabular-nums">{windowLabel}</dd></div>
+                <div><dt className="text-ivory/65">Liefertage</dt><dd className="tabular-nums">{scheduleLines.map((l) => <span key={l} className="block">{l}</span>)}</dd></div>
                 <div><dt className="text-ivory/65">Liefergebühr</dt><dd>Bayreuth 2,50 € · bis 10 km 5 €</dd></div>
               </dl>
             </div>

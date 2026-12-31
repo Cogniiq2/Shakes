@@ -49,7 +49,7 @@ test.describe("Merkliste", () => {
 });
 
 test.describe("Bestellanfrage", () => {
-  const fill = async (page: import("@playwright/test").Page) => {
+  const fill = async (page: import("@playwright/test").Page, opts: { payment?: boolean } = {}) => {
     const form = page.locator("main form");
     await form.getByLabel("Vor- und Nachname").fill("Erika Muster");
     await form.getByLabel("Straße und Hausnummer").fill("Maximilianstraße 1");
@@ -58,6 +58,7 @@ test.describe("Bestellanfrage", () => {
     await form.getByLabel("Telefon").fill("0921 123456");
     await form.getByLabel("E-Mail").fill("erika@example.de");
     await form.getByLabel("Lieferhinweise und Sonderwünsche").fill("Bitte in den Keller, Klingel Muster.");
+    if (opts.payment !== false) await form.getByRole("radio", { name: /Auf Rechnung/ }).check();
   };
 
   test("Merkliste → Formular: Pflichtfelder, Liefergebühr nach PLZ, Versand ohne Preise vom Browser, Erfolg leert die Merkliste", async ({ page }) => {
@@ -83,15 +84,24 @@ test.describe("Bestellanfrage", () => {
     await expect(page.getByLabel("Vor- und Nachname")).toBeFocused();
     expect(posted).toBeNull();
 
-    await fill(page);
+    await fill(page, { payment: false });
     await expect(page.locator("main")).toContainText("Stadtgebiet Bayreuth: Liefergebühr 2,50 €");
+    // Zahlungsart ist Pflicht und nicht vorausgewählt
+    await expect(page.getByRole("radio", { name: /Barzahlung bei Lieferung/ })).not.toBeChecked();
+    await expect(page.getByRole("radio", { name: /Auf Rechnung/ })).not.toBeChecked();
+    await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
+    await expect(page.locator("main")).toContainText("Bitte wählen Sie, ob Sie bar oder auf Rechnung zahlen möchten.");
+    await expect(page.getByRole("radio", { name: /Barzahlung bei Lieferung/ })).toBeFocused();
+    expect(posted).toBeNull();
+    await page.getByRole("radio", { name: /Auf Rechnung/ }).check();
+    await expect(aside).toContainText("Rechnung");
     // 63,00 + 9,50 Pfand + 2,50 Liefergebühr
     await expect(aside).toContainText("75,00 €");
 
     await page.getByRole("button", { name: "Bestellanfrage senden" }).click();
     await expect(page.getByRole("heading", { name: "Vielen Dank, Erika." })).toBeVisible();
     await expect(page.locator("main")).toContainText("Vorgang SV-270105-TEST");
-    expect(posted).toMatchObject({ items: [{ id: "sb-5425", qty: 2 }, { id: "sb-1014", qty: 1 }], customer: { name: "Erika Muster", postalCode: "95444", phone: "0921 123456" }, website: "" });
+    expect(posted).toMatchObject({ items: [{ id: "sb-5425", qty: 2 }, { id: "sb-1014", qty: 1 }], customer: { name: "Erika Muster", postalCode: "95444", phone: "0921 123456", payment: "rechnung" }, website: "" });
     expect(JSON.stringify(posted)).not.toMatch(/priceCents|goodsCents|"p":/);
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
   });
@@ -155,13 +165,13 @@ test.describe("Bestellanfrage", () => {
   test("Schnittstelle: gleiche Herkunft, JSON, Prüfung, Honigtopf, Drosselung, nur POST", async ({ request, baseURL }, info) => {
     const origin = new URL(baseURL!).origin;
     const ip = `198.51.100.${info.project.name === "mobile" ? 2 : 1}-${Date.now()}`;
-    const ok = { items: [{ id: "sb-5425", qty: 3 }], customer: { name: "Erika Muster", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456" }, website: "", startedAt: Date.now() - 60_000 };
+    const ok = { items: [{ id: "sb-5425", qty: 3 }], customer: { name: "Erika Muster", street: "Maximilianstraße 1", postalCode: "95444", city: "Bayreuth", phone: "0921 123456", payment: "bar" }, website: "", startedAt: Date.now() - 60_000 };
     expect((await request.post("/api/bestellung/", { data: ok })).status()).toBe(403);
     expect((await request.post("/api/bestellung/", { data: ok, headers: { origin: "https://evil.example", "cf-connecting-ip": ip } })).status()).toBe(403);
     expect((await request.post("/api/bestellung/", { data: "x=1", headers: { origin, "cf-connecting-ip": ip, "content-type": "application/x-www-form-urlencoded" } })).status()).toBe(415);
-    const invalid = await request.post("/api/bestellung/", { data: { ...ok, customer: { ...ok.customer, phone: "" } }, headers: { origin, "cf-connecting-ip": ip } });
+    const invalid = await request.post("/api/bestellung/", { data: { ...ok, customer: { ...ok.customer, phone: "", payment: "karte" } }, headers: { origin, "cf-connecting-ip": ip } });
     expect(invalid.status()).toBe(422);
-    expect((await invalid.json()).fields).toHaveProperty("phone");
+    expect(Object.keys((await invalid.json()).fields).sort()).toEqual(["payment", "phone"]);
     const bot = await request.post("/api/bestellung/", { data: { ...ok, website: "spam" }, headers: { origin, "cf-connecting-ip": ip } });
     expect(await bot.json()).toEqual({ ok: true, id: null });
     expect((await request.post("/api/bestellung/", { data: { ...ok, startedAt: Date.now() }, headers: { origin, "cf-connecting-ip": ip } })).status()).toBe(400);

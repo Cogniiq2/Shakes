@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowLeft, Check, LoaderCircle, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Banknote, Check, FileText, LoaderCircle, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { VariantSummary } from "@/lib/catalogue/types";
 import { formatCents, packLabel } from "@/lib/catalogue/format";
 import { summarize } from "@/lib/shortlist/model";
-import { crateCount, deliveryQuote, LIMITS, normalizeCustomer, validateCustomer, type FieldErrors, type OrderCustomer } from "@/lib/order/model";
-import { deliveryTerms } from "@/lib/delivery";
+import { crateCount, deliveryQuote, LIMITS, normalizeCustomer, PAYMENT_METHODS, validateCustomer, type FieldErrors, type OrderCustomer, type PaymentMethod } from "@/lib/order/model";
+import { deliveryTerms, windowLabel } from "@/lib/delivery";
 import { useShortlist } from "@/components/shortlist/ShortlistProvider";
 import { ProductVisual } from "@/components/visual/ProductVisual";
 import { Field, TextArea } from "@/components/ui/Form";
@@ -20,7 +20,7 @@ import { cn } from "@/lib/format";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; id: string | null; name: string } | { kind: "error"; reason: "not-configured" | "delivery" | "not-sent" | "uncertain" | "unavailable" | "rate-limit" | "network" | "validation" | "too-fast"; id?: string | null };
 
-const EMPTY: OrderCustomer = { name: "", company: "", street: "", postalCode: "", city: "", phone: "", email: "", message: "" };
+const EMPTY: OrderCustomer = { name: "", company: "", street: "", postalCode: "", city: "", phone: "", email: "", message: "", payment: "" };
 const DRAFT_KEY = "schakes-bestellung-entwurf:v1";
 
 /** Bestellformular: Merkliste + Name, Adresse, Telefon und Nachricht → /api/bestellung (Webhook an die Inhaber). */
@@ -75,7 +75,11 @@ export function OrderForm() {
     const found = validateCustomer(customer);
     setErrors(found);
     if (Object.keys(found).length) {
-      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+      requestAnimationFrame(() => {
+        const el = formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']");
+        // Bei der Zahlungsart trägt die Gruppe den Fehler – fokussiert wird die erste Option
+        (el?.matches("input, textarea, select") ? el : el?.querySelector<HTMLElement>("input"))?.focus();
+      });
       return;
     }
     // Nach unklarem Ausgang nicht stillschweigend erneut senden: Die erste Anfrage kann bereits angekommen sein
@@ -146,8 +150,31 @@ export function OrderForm() {
           </div>
         </section>
 
+        <section aria-labelledby="h-payment" className="mt-12">
+          <h2 id="h-payment" className="flex items-center gap-3 text-[1.35rem] font-semibold tracking-[-0.02em]"><Step n={3} />Zahlungsart</h2>
+          <fieldset role="radiogroup" aria-labelledby="h-payment" aria-required="true" aria-invalid={!!errors.payment} className="mt-6" aria-describedby={errors.payment ? "payment-err" : undefined}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(Object.keys(PAYMENT_METHODS) as PaymentMethod[]).map((m) => {
+                const Icon = m === "bar" ? Banknote : FileText;
+                const checked = c.payment === m;
+                return (
+                  <label key={m} className={cn("flex min-h-[72px] cursor-pointer items-center gap-3.5 rounded-[12px] border bg-paper px-4 py-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber", checked ? "border-bottle bg-bottle/[0.05]" : errors.payment ? "border-danger/60" : "border-ink/25 hover:border-ink/50")}>
+                    <input type="radio" name="payment" value={m} checked={checked} onChange={set("payment")} required className="size-5 shrink-0 accent-[#102a23]" />
+                    <Icon className="size-5 shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{PAYMENT_METHODS[m].label}</span>
+                      <span className="block text-[0.8rem] text-muted">{m === "bar" ? "Sie zahlen bei der Lieferung an der Tür." : "Sie erhalten eine Rechnung und zahlen später."}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            {errors.payment && <p id="payment-err" className="mt-1.5 text-[0.8rem] font-medium text-danger">{errors.payment}</p>}
+          </fieldset>
+        </section>
+
         <section aria-labelledby="h-message" className="mt-12">
-          <h2 id="h-message" className="flex items-center gap-3 text-[1.35rem] font-semibold tracking-[-0.02em]"><Step n={3} />Nachricht an uns</h2>
+          <h2 id="h-message" className="flex items-center gap-3 text-[1.35rem] font-semibold tracking-[-0.02em]"><Step n={4} />Nachricht an uns</h2>
           <TextArea
             label="Lieferhinweise und Sonderwünsche"
             optional
@@ -187,6 +214,7 @@ export function OrderForm() {
           <dl className="space-y-2.5 px-6 pt-5 text-[0.95rem] tabular-nums sm:px-8">
             <Row k="Warenwert inkl. MwSt." v={formatCents(summary.goodsCents)} />
             <Row k="Pfand" v={formatCents(summary.depositCents)} />
+            <Row k="Zahlung" v={c.payment ? PAYMENT_METHODS[c.payment].short : "bitte wählen"} />
             <Row k={quote ? `Liefergebühr · ${quote.label}` : "Liefergebühr"} v={quote ? (quote.feeCents === null ? "auf Anfrage" : formatCents(quote.feeCents)) : "nach PLZ"} />
             <div className="flex items-baseline justify-between gap-4 border-t border-ivory/15 pt-3">
               <dt className="font-semibold">{quote?.feeCents === null ? "Gesamt ohne Liefergebühr" : "Gesamt, voraussichtlich"}</dt>
@@ -202,7 +230,7 @@ export function OrderForm() {
             </Button>
             <ErrorNote status={status} />
             <p id="order-legal" className="mt-4 text-[0.78rem] leading-relaxed text-ivory/70">
-              Unverbindliche Bestellanfrage: Wir bestätigen Liefertermin und Betrag telefonisch oder per E-Mail, erst dann ist die Bestellung verbindlich. Bezahlung bar bei Lieferung oder auf Rechnung nach Absprache. Ihre Angaben verwenden wir nur für diese Bestellung, siehe <Link href="/datenschutz" className="underline underline-offset-4">Datenschutz</Link>.
+              Unverbindliche Bestellanfrage: Wir bestätigen Liefertermin und Betrag telefonisch oder per E-Mail, erst dann ist die Bestellung verbindlich. Geliefert wird {windowLabel}. Ihre Angaben verwenden wir nur für diese Bestellung, siehe <Link href="/datenschutz" className="underline underline-offset-4">Datenschutz</Link>.
             </p>
             <p className="mt-3 flex items-center gap-2 text-[0.76rem] text-ivory/55"><ShieldCheck className="size-4" aria-hidden />Verschlüsselt übertragen · keine Zahlungsdaten</p>
           </div>

@@ -9,7 +9,7 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Scene } from "@/components/visual/Scene";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { pickArticles, toSummary } from "@/lib/catalogue";
-import { cityFeeLabel, deliveryTerms, emptiesFeeLabel, minCratesWord, nearFeeLabel, nearKmLabel, leadTimeText } from "@/lib/delivery";
+import { cityFeeLabel, deliveryTerms, emptiesFeeLabel, minCratesWord, nearFeeLabel, nearKmLabel, leadTimeText, scheduleText } from "@/lib/delivery";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ const benefits = [
 const process = [
   { t: "Getränke auswählen", c: "Stöbern Sie im Sortiment und setzen Sie, was Sie brauchen, auf die Merkliste. Oder rufen Sie einfach an, wir beraten Sie." },
   { t: "Bestellen", c: "Online als Bestellanfrage aus der Merkliste, telefonisch oder per E-Mail. Wir bestätigen Termin und Betrag persönlich." },
-  { t: "Lieferung erhalten", c: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Wir tragen bis an Ihren Wunschort.` },
+  { t: "Lieferung erhalten", c: `${scheduleText}, in der Regel ${leadTimeText()}. Wir tragen bis an Ihren Wunschort.` },
   { t: "Leergut mitgeben", c: "Leergut aus unserem Sortiment nehmen wir gleich wieder mit." },
 ];
 
@@ -36,7 +36,7 @@ const faq = [
   { q: "Wie kann ich bestellen?", a: <>Setzen Sie Ihre Getränke auf die Merkliste und senden Sie sie mit Ihrer Lieferadresse als Bestellanfrage. Oder telefonisch unter {site.phone.display} bzw. per E-Mail an {site.email}. Wir bestätigen jede Bestellung persönlich.</> },
   { q: "Wie viel muss ich mindestens bestellen?", a: `Unsere Preise gelten bei Lieferung ab ${minCratesWord} Kästen. Verschiedene Sorten können Sie dabei frei kombinieren, jeder Kasten ist sortenrein – Mischkästen gibt es nicht.` },
   { q: "Was kostet die Lieferung?", a: `Innerhalb von Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für weiter entfernte Orte nennen wir Ihnen den Betrag vor der Bestellung. Holen wir nur Leergut ab, ohne neue Ware zu liefern, berechnen wir ${emptiesFeeLabel}.` },
-  { q: "Wann wird geliefert?", a: `${deliveryTerms.days} zwischen ${deliveryTerms.window.from} und ${deliveryTerms.window.to} Uhr, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
+  { q: "Wann wird geliefert?", a: `${scheduleText}, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
   { q: "Kann ich auch selbst abholen?", a: "Ja, nach vorheriger Absprache am Telefon." },
   { q: "Wie bezahle ich?", a: "Bar bei Lieferung oder auf Rechnung bzw. Lieferschein nach Absprache. Kartenzahlung an der Haustür ist derzeit noch nicht möglich." },
   { q: "Liefern Sie auch regelmäßig, zum Beispiel jede Woche?", a: "Sprechen Sie uns gern darauf an. Ob und wie sich eine feste Lieferung einrichten lässt, klären wir im Gespräch." },

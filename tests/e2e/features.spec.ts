@@ -240,9 +240,9 @@ test.describe("Kontakt", () => {
     await expect(main.locator('a[href="tel:+4992180025432"]').first()).toBeVisible();
     await expect(main).toContainText("info@getraenkeservice-bayreuth.de");
     await expect(main).toContainText("Esbachgraben 3");
-    await expect(main).toContainText("7:30–16:00");
+    await expect(main).toContainText("Mo–Do 8:00–16:00 · Fr 8:00–14:00 Uhr");
     const text = await page.locator("body").innerText();
-    for (const old of ["schakesbier.de", "Teichweg", "08:00–18:00", "Instagram"]) expect(text).not.toContain(old);
+    for (const old of ["schakesbier.de", "Teichweg", "08:00–18:00", "Instagram", "7:30"]) expect(text).not.toContain(old);
   });
   test("Wunschgetränk: Entwurf ohne Versand, keine Vorrats-Zusage", async ({ page }) => {
     await page.goto("/kontakt/#wunschgetraenk");

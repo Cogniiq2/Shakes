@@ -66,16 +66,24 @@ SMTP acceptance is not proof of inbox delivery; check bounces/spam.
 {
   "type": "order.request", "version": 1, "id": "SV-270105-K7QM", "createdAt": "2027-01-05T09:30:00.000Z",
   "environment": "staging",                  // n8n rejects a mismatch with 422
-  "email": { "subject": "Bestellanfrage SV-270105-K7QM · …", "html": "<!doctype html>…", "text": "…", "replyTo": "customer@… or null" },
+  "email": { "subject": "Bestellanfrage SV-270105-K7QM · … · Rechnung", "html": "<!doctype html>…", "text": "…", "replyTo": "customer@… or null" },
   "order": {
-    "customer": { "name": "…", "company": "", "street": "…", "postalCode": "95444", "city": "Bayreuth", "phone": "…", "email": "…", "message": "…" },
-    "items": [{ "id": "sb-5425", "articleNumber": "5425", "name": "Bayreuther Hell", "pack": "20 × 0,5 L", "quantity": 2, "unitPriceCents": 2500, "unitDepositCents": 310, "lineCents": 5000, "lineDepositCents": 620 }],
+    "customer": { "name": "…", "company": "", "street": "…", "postalCode": "95444", "city": "Bayreuth", "phone": "…", "email": "…", "message": "…", "payment": "bar | rechnung" },
+    "payment": { "method": "rechnung", "label": "Auf Rechnung" },   // required in the form: "bar" | "rechnung"
+    "items": [{ "id": "sb-5425", "articleNumber": "5425", "name": "Bayreuther Hell", "brand": "Bayreuther", "pack": "20 × 0,5 L", "packaging": "Glas Mehrweg", "unitType": "kasten", "bottlesPerUnit": 20, "volumeMl": 500, "quantity": 2, "unitPriceCents": 2500, "unitDepositCents": 310, "lineCents": 5000, "lineDepositCents": 620 }],
     "totals": { "goodsCents": 14700, "depositCents": 2300, "deliveryFeeCents": 250, "totalCents": 17250, "currency": "EUR" },
     "delivery": { "zone": "city", "feeCents": 250, "label": "Stadtgebiet Bayreuth", "places": ["Bayreuth"], "crates": 7, "belowMinimum": false },
     "priceListValidFrom": "01.01.2027"
   }
 }
 ```
+
+## Verified 2026-12-31 (payment method, richer payload)
+
+Real site build against the original code nodes of `schake-volz-email-staging-v1` (local emulator, synthetic data): the
+workflow accepts the payload; subject ends with the payment method (`· Rechnung` / `· Bar bei Lieferung`); HTML and text
+email show "Zahlung: Auf Rechnung"; headers `x-sv-webhook-token`, `x-sv-signature`, `x-sv-event`, `x-sv-delivery`,
+`idempotency-key` set. The workflow only checks the envelope, so the extra fields needed no workflow change.
 
 ## Verified (2026-12-30, locally, synthetic data only)
 
