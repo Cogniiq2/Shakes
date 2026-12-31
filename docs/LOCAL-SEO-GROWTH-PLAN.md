@@ -6,7 +6,7 @@ only part of the first and third.
 ## Update 2026-12-15: rebrand confirmed
 
 The client confirmed the new identity: Getränkeservice Schake und Volz GmbH (brand "Getränkeservice Schake & Volz"),
-Esbachgraben 3, 95463 Bindlach, 0921 80025432, info@getraenkeservice-bayreuth.de, domain getraenkeservice-bayreuth.de.
+Esbachgraben 3, 95463 Bindlach, 0921 80025432, info@schakesbier.de, domain getraenkeservice-bayreuth.de.
 The old brand "Schake's Bier", the Teichweg address and the old number are discontinued. Consequences:
 
 1. **Citations:** every directory listed below shows Teichweg 14 and the old number. Update or close each one to the

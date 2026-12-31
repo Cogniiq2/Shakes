@@ -3,6 +3,8 @@ import { LegalLayout } from "@/components/sections/LegalLayout";
 import { isProduction, mailto, site } from "@/lib/site";
 import { company } from "@/lib/business";
 
+const automation = company.processors.automation;
+
 export const metadata: Metadata = {
   title: "Datenschutz",
   description: "Datenschutzhinweise der Getränkeservice Schake und Volz GmbH: keine Cookies, kein Tracking; Daten einer Bestellanfrage verwenden wir nur für Ihre Bestellung.",
@@ -41,7 +43,7 @@ export default function DatenschutzPage() {
       <ul>
         <li>Diese Website setzt keine Cookies und nutzt keine Analyse-, Werbe- oder Tracking-Dienste.</li>
         <li>Es gibt kein Kundenkonto und keine Online-Zahlung.</li>
-        <li>Übertragen werden nur die Angaben, die Sie mit einer Bestellanfrage ausdrücklich absenden (Abschnitt 4). Suche, Filter, Vergleich, Merkliste und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
+        <li>Übertragen werden nur die Angaben, die Sie mit einer Bestellanfrage ausdrücklich absenden (Abschnitt 4). Suche, Filter, Vergleich, Warenkorb und Postleitzahl-Prüfung laufen ausschließlich in Ihrem Browser.</li>
         <li>Schriften, Bilder und die Preisliste werden von derselben Domain geladen, nicht von Drittanbietern.</li>
       </ul>
 
@@ -57,17 +59,17 @@ export default function DatenschutzPage() {
       </p>
       <p>Der E-Mail-Assistent auf den Seiten Kontakt und Firmen &amp; Gastronomie erstellt lediglich einen Entwurf in Ihrem eigenen E-Mail-Programm. Ihre Eingaben werden dabei nicht an unseren Server übertragen. Erst wenn Sie die E-Mail selbst absenden, erhalten wir Ihre Nachricht.</p>
       <p>
-        <strong>Bestellanfrage über die Website.</strong> Wenn Sie auf der Seite Bestellanfrage auf „Bestellanfrage senden“ klicken, übertragen wir verschlüsselt Ihre Angaben (Name, gegebenenfalls Firma, Lieferadresse, Telefonnummer, gegebenenfalls E-Mail-Adresse, die gewählte Zahlungsart und Ihre Nachricht) zusammen mit den ausgewählten Artikeln und Mengen an unseren Server. Dieser berechnet die Beträge und übergibt die Anfrage verschlüsselt an unseren Automatisierungsdienst (n8n), der daraus unmittelbar eine E-Mail an uns erzeugt und über unseren E-Mail-Anbieter versendet. Weder auf dem Webserver noch im Automatisierungsdienst wird die Anfrage in einer Datenbank gespeichert; die Ausführungsdaten werden dort nicht aufbewahrt. Die E-Mail mit Ihren Angaben bewahren wir in unserem Postfach so lange auf, wie es für die Bearbeitung und gesetzliche Aufbewahrungspflichten erforderlich ist. Wir verwenden die Daten ausschließlich, um Ihre Bestellung zu prüfen, mit Ihnen abzustimmen und auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Angabe von Name, Adresse, Telefonnummer und Zahlungsart ist für die Lieferung erforderlich; ohne sie können wir die Anfrage nicht bearbeiten.
+        <strong>Bestellanfrage über die Website.</strong> Wenn Sie auf der Seite Bestellanfrage auf „Bestellanfrage senden“ klicken, übertragen wir verschlüsselt Ihre Angaben (Name, gegebenenfalls Firma, Lieferadresse, Telefonnummer, gegebenenfalls E-Mail-Adresse, die gewählte Zahlungsart und Ihre Nachricht) zusammen mit den ausgewählten Artikeln und Mengen an unseren Server. Dieser berechnet die Beträge und übergibt die Anfrage verschlüsselt an unseren Automatisierungsdienst ({automation.service}{automation.operator ? `, betrieben von ${automation.operator}${automation.location ? ` (Serverstandort: ${automation.location})` : ""}` : ""}), der daraus unmittelbar eine E-Mail an uns erzeugt und über unseren E-Mail-Anbieter {company.processors.email.provider} versendet. Weder auf dem Webserver noch im Automatisierungsdienst wird die Anfrage in einer Datenbank gespeichert; die Ausführungsdaten werden dort nicht aufbewahrt. Die E-Mail mit Ihren Angaben bewahren wir in unserem Postfach so lange auf, wie es für die Bearbeitung und gesetzliche Aufbewahrungspflichten erforderlich ist. Wir verwenden die Daten ausschließlich, um Ihre Bestellung zu prüfen, mit Ihnen abzustimmen und auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Angabe von Name, Adresse, Telefonnummer und Zahlungsart ist für die Lieferung erforderlich; ohne sie können wir die Anfrage nicht bearbeiten.
       </p>
       <p>Zum Schutz vor automatisiertem Missbrauch prüft der Server die Herkunft der Anfrage und begrenzt die Zahl der Anfragen je IP-Adresse für kurze Zeit; die IP-Adresse wird dafür nur im Arbeitsspeicher gehalten (Art. 6 Abs. 1 lit. f DSGVO).</p>
       <p>Damit eingegebene Angaben beim versehentlichen Neuladen nicht verloren gehen, hält Ihr Browser sie bis zum Schließen des Tabs im Sitzungsspeicher (Session Storage); nach dem Absenden werden sie gelöscht.</p>
 
-      <h2>5. Speicherung im Browser (Merkliste)</h2>
+      <h2>5. Speicherung im Browser (Warenkorb)</h2>
       <p>Die Website setzt keine Cookies. Beim bloßen Besuch wird nichts in Ihrem Browser gespeichert.</p>
       <p>
-        Nur wenn Sie selbst einen Artikel auf die Merkliste setzen, speichert Ihr Browser diese Auswahl lokal (Local Storage), damit sie beim nächsten Besuch noch vorhanden ist. Gespeichert werden ausschließlich Artikelkennung, Menge und der Preis zum Zeitpunkt des Merkens. Die Daten enthalten keine Kennung zu Ihrer Person und werden nur dann an uns übertragen, wenn Sie eine Bestellanfrage absenden. Mit „Merkliste leeren“ auf der Seite Merkliste oder über die Einstellungen Ihres Browsers löschen Sie sie jederzeit vollständig.
+        Nur wenn Sie selbst einen Artikel in den Warenkorb legen, speichert Ihr Browser diese Auswahl lokal (Local Storage), damit sie beim nächsten Besuch noch vorhanden ist. Gespeichert werden ausschließlich Artikelkennung, Menge und der Preis zum Zeitpunkt des Hinzufügens. Die Daten enthalten keine Kennung zu Ihrer Person und werden nur dann an uns übertragen, wenn Sie eine Bestellanfrage absenden. Mit „Warenkorb leeren“ auf der Seite Warenkorb oder über die Einstellungen Ihres Browsers löschen Sie sie jederzeit vollständig.
       </p>
-      <p>Diese Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Merklisten-Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligungsabfrage findet deshalb nicht statt.</p>
+      <p>Diese Speicherung ist erforderlich, um die von Ihnen ausdrücklich gewünschte Warenkorb-Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligungsabfrage findet deshalb nicht statt.</p>
 
       <h2>6. Externe Links</h2>
       <p>Links zu Google Maps sind einfache Verweise. Daten werden erst an Google übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise von Google.</p>

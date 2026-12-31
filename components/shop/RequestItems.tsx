@@ -15,7 +15,7 @@ function requestMailto(item: RequestItem) {
 
 /**
  * Anfrage-Sorten: bewusst KEINE Preislistenartikel – ohne Artikelnummer, Preis und Pfand,
- * nicht auf der Merkliste und nicht bestellbar. Nur Bild, Sorte und der Weg zur Anfrage.
+ * nicht im Warenkorb und nicht bestellbar. Nur Bild, Sorte und der Weg zur Anfrage.
  */
 export function RequestItems({ items, className }: { items: RequestItem[]; className?: string }) {
   if (!items.length) return null;
@@ -25,7 +25,7 @@ export function RequestItems({ items, className }: { items: RequestItem[]; class
       <p className="eyebrow text-amber-deep">Nur auf Anfrage</p>
       <h2 id="anfrage-sorten" className="mt-3 text-[1.2rem] font-semibold tracking-[-0.02em]">Weitere Sorten von {brands}</h2>
       <p className="mt-2 max-w-2xl text-[0.88rem] leading-relaxed text-muted">
-        Diese Sorten stehen nicht in unserer Preisliste. Gebinde, Preis und Pfand nennen wir Ihnen auf Anfrage – deshalb sind sie nicht über die Merkliste bestellbar.
+        Diese Sorten stehen nicht in unserer Preisliste. Gebinde, Preis und Pfand nennen wir Ihnen auf Anfrage – deshalb sind sie nicht über den Warenkorb bestellbar.
       </p>
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {items.map((item) => (

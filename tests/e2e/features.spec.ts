@@ -68,7 +68,7 @@ test.describe("Sortiment", () => {
 });
 
 test.describe("Produktseite", () => {
-  test("zeigt Preis, Pfand, Grundpreis, Artikelnummer und nur Kontakt-CTAs", async ({ page }) => {
+  test("zeigt Preis, Pfand, Grundpreis, Artikelnummer, Warenkorb und Kontakt-CTAs", async ({ page }) => {
     await page.goto("/sortiment/adelholzener-sanft-12x0-75l/");
     const main = page.locator("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText("Adelholzener Sanft");
@@ -78,9 +78,9 @@ test.describe("Produktseite", () => {
     await expect(main).toContainText("1014");
     await expect(main.getByRole("link", { name: "Telefonisch bestellen" })).toHaveAttribute("href", "tel:+4992180025432");
     const mail = await main.getByRole("link", { name: "Per E-Mail anfragen" }).first().getAttribute("href");
-    expect(mail).toMatch(/^mailto:info@getraenkeservice-bayreuth\.de\?subject=/);
+    expect(mail).toMatch(/^mailto:info@schakesbier\.de\?subject=/);
     expect(decodeURIComponent(mail!)).toContain("Art.-Nr. 1014");
-    await expect(page.locator('main button:has-text("Warenkorb")')).toHaveCount(0);
+    await expect(main.getByRole("button", { name: "In den Warenkorb" })).toBeVisible();
   });
   test("Wein ohne ausgewiesenes Pfand zeigt kein 0-€-Pfand", async ({ page }) => {
     await page.goto("/sortiment/?kategorie=wein-spirituosen");
@@ -238,11 +238,12 @@ test.describe("Kontakt", () => {
     await page.goto("/kontakt/");
     const main = page.locator("main");
     await expect(main.locator('a[href="tel:+4992180025432"]').first()).toBeVisible();
-    await expect(main).toContainText("info@getraenkeservice-bayreuth.de");
+    await expect(main).toContainText("info@schakesbier.de");
     await expect(main).toContainText("Esbachgraben 3");
     await expect(main).toContainText("Mo–Do 8:00–16:00 · Fr 8:00–14:00 Uhr");
     const text = await page.locator("body").innerText();
-    for (const old of ["schakesbier.de", "Teichweg", "08:00–18:00", "Instagram", "7:30"]) expect(text).not.toContain(old);
+    expect(text).not.toContain("info@getraenkeservice-bayreuth.de");
+    for (const old of ["Teichweg", "08:00–18:00", "Instagram", "7:30"]) expect(text).not.toContain(old);
   });
   test("Wunschgetränk: Entwurf ohne Versand, keine Vorrats-Zusage", async ({ page }) => {
     await page.goto("/kontakt/#wunschgetraenk");
@@ -298,7 +299,7 @@ test.describe("Logo", () => {
 });
 
 test.describe("Finale Bildfreigaben und fritz-Anfragesorten (2026-12-30)", () => {
-  test("Limonaden & Cola: drei fritz-Sorten nur auf Anfrage – ohne Preis, nicht auf die Merkliste", async ({ page }) => {
+  test("Limonaden & Cola: drei fritz-Sorten nur auf Anfrage – ohne Preis, nicht in den Warenkorb", async ({ page }) => {
     await page.goto("/sortiment/limonaden-cola/");
     const box = page.getByTestId("request-items");
     await expect(box.getByRole("heading", { name: "Weitere Sorten von fritz-kola" })).toBeVisible();

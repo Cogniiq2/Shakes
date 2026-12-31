@@ -1,0 +1,102 @@
+# Production release – runbook
+
+Target: **https://getraenkeservice-bayreuth.de** (Worker `shakes`). Prepared 2026-12-31.
+**Nothing in this file has been executed.** Production deploy and DNS changes need the project owner's explicit,
+written approval for a specific version ID.
+
+Related: `DEPLOYMENT-ARCHITECTURE.md` (Workers, versions, section 6/7), `DOMAIN-MIGRATION.md` (DNS, mail),
+`ROLLBACK-PLAN.md`, `LAUNCH-CHECKLIST.md`, `CLIENT-CONFIRMATION-REQUIRED.md`.
+
+## 0. Sign-off (gate for `npm run release:check`)
+
+Tick a line only when the confirmation is on file (e-mail or signed note). `npm run release:check` reads these
+lines and the data in `lib/business.ts`; it must be green before step 3.
+
+- [ ] Q4 Impressum and Datenschutz reviewed and released by a qualified person (name, date)
+- [ ] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € confirmed by Markus Volz, or price list corrected
+- [ ] Bildrechte written approvals on file for all photos in use (Q23, Q30, Q32, Q44)
+
+Data that `release:check` reads from `lib/business.ts` / the catalogue:
+
+| Item | Where | Status 2026-12-31 |
+| --- | --- | --- |
+| Q1 exact registered name | `company.legalName`, `legalNameConfirmed: true` | open |
+| Q39 n8n operator + server location | `company.processors.automation.operator` / `.location` | open |
+| Q39 data processing agreement with Microsoft (Outlook) | `company.processors.email.dpaConfirmed: true` | open |
+| Q42 Harfensekt (101) image identity | remove the image note in `data/catalogue/owner-corrections.json` once confirmed, or remove the image | open |
+
+Not blockers (decide, then fill in): § 36 VSBG statement (`company.consumerDisputeStatement`; obligatory only above
+10 employees, the company has none), phone hours, social profiles.
+
+## 1. Cloudflare settings (dashboard, once)
+
+| Worker | Setting | Value |
+| --- | --- | --- |
+| `shakes` | Settings → Build → Production branch | `release` |
+| `shakes` | Settings → Build → Non-production branch builds | **off** |
+| `shakes` | Build variables | `NEXT_PUBLIC_SITE_ENV=production`, `NEXT_PUBLIC_SITE_URL=https://getraenkeservice-bayreuth.de` |
+| `shakes` | Build command / deploy command | `npx opennextjs-cloudflare build` / `npx opennextjs-cloudflare upload` (uploads a version, never activates) |
+| `shakes` | Variables & Secrets (runtime) | `ORDER_WEBHOOK_URL` = production workflow URL (`…/webhook/schake-volz-email-production-v1`), `ORDER_WEBHOOK_SECRET` (secret, ≥ 32 characters, same value as the n8n Header Auth credential of the **production** workflow) |
+| `shakes-preview` | Production branch | `phase1-production`; no build variables; staging secrets only |
+
+Defence in depth, independent of the dashboard: `scripts/guard-build.mjs` runs before every `next build`
+(also inside `opennextjs-cloudflare build`). On Workers Builds it stops a production build that is not from
+`release`, any build of `release` without `NEXT_PUBLIC_SITE_ENV=production`, a production build for another URL,
+and any CI build whose branch is unknown. The failed `shakes` builds from `phase1-production` on 30/31 Dec were
+the production Worker building the staging branch; with the build variables above set on `shakes`, the guard stops
+such a build at once with a clear message. Even without it, `upload` never activates a version.
+
+## 2. Staging acceptance (`shakes-preview`)
+
+1. Push the approved state to `phase1-production`; staging builds.
+2. On the staging URL: `curl -sI <staging>/ | grep -i -E "x-robots-tag|content-security"` → `noindex` + CSP;
+   `curl -s <staging>/robots.txt` → `Disallow: /`.
+3. CPU fix: open 30+ pages in a row (or `for p in … ; do curl -s -o /dev/null -w "%{http_code}\n" …; done`);
+   expect only `200`. Workers → `shakes-preview` → Logs: no `exceededCpu`.
+4. One real order on staging (cart → address → payment → send): exactly one `[TEST]` e-mail in Outlook with
+   payment method, delivery times and all items.
+5. Owners walk through the site on a phone and sign off (`LAUNCH-CHECKLIST.md` section 3).
+
+## 3. Release
+
+1. `npm run test:all` and `npm run release:check` green on the approved commit.
+2. `git fetch origin && git push origin <approved-sha>:refs/heads/release` (fast-forward only, never force).
+3. Workers Builds builds `shakes` and uploads a **version** (not active). The build log shows
+   `✓ Build-Wächter: Produktion aus Branch „release“`.
+4. Read the version ID and commit (dashboard → `shakes` → Deployments → Versions).
+5. Record the current active version: `npx wrangler deployments status --name shakes`.
+6. Inspect the version (protected version URL, `DEPLOYMENT-ARCHITECTURE.md` section 4).
+7. **Approval by the project owner for exactly this version ID.**
+8. `npx wrangler versions deploy <version-id>@100% --name shakes --message "release <sha>" -y`
+9. DNS / custom domains: `DOMAIN-MIGRATION.md` section 3 (mail records of both domains untouched).
+
+## 4. Verification after go-live (all verified locally on the production build, 2026-12-31)
+
+```sh
+O=https://getraenkeservice-bayreuth.de
+curl -sI $O/ | grep -i -E "^HTTP|x-robots-tag|content-security-policy|strict-transport"   # 200, NO x-robots-tag
+curl -s $O/robots.txt                                       # Allow: / + Sitemap: $O/sitemap.xml
+curl -s $O/sitemap.xml | grep -c "<loc>"                    # 300 URLs, all $O/…/ (no cart, order, filters)
+curl -s $O/sortiment/bier/ | grep -o '<link rel="canonical"[^>]*>'   # $O/sortiment/bier/
+curl -sI $O/warenkorb/ | grep -i robots; curl -s $O/warenkorb/ | grep -o 'noindex'   # cart is noindex
+for h in schakesbier.de www.schakesbier.de www.getraenkeservice-bayreuth.de; do curl -sI https://$h/ | grep -i -E "^HTTP|^location"; done
+#   → 308 + location: $O/ (one hop)
+curl -sI https://schakesbier.de/kontakt-impressum/impressum-datenschutzhinweis/impressum/ | grep -i location   # $O/impressum/
+curl -sI https://schakesbier.de/merkliste/ | grep -i location      # $O/warenkorb/
+```
+
+Then: one real order (production workflow, recipients confirmed by the owners), `tel:` and `mailto:info@schakesbier.de`
+links on a phone, Search Console (sitemap, change of address), Google Business Profile.
+
+Local verification 2026-12-31 (production build in the Workers runtime, `wrangler dev`): 86/86 checks on 11 pages
+(status, security headers, no `X-Robots-Tag`, canonical, robots meta, no staging text, e-mail), robots.txt,
+sitemap (300 URLs, sample all 200), 404, API 405, PDF `noindex`; host redirects via `curl` with `Host` header:
+6/6 single-hop 308. Old Jimdo paths *without* trailing slash take two hops (Next.js adds the slash first);
+both hops are 308 and end on the right page.
+
+## 5. Rollback
+
+- Worker: `npx wrangler rollback <previous-version-id> --name shakes -m "<reason>"` (seconds).
+- DNS back to Jimdo: `ROLLBACK-PLAN.md` B (up to the TTL; mail records are never part of a rollback).
+- Order e-mails failing: unset `ORDER_WEBHOOK_URL` on `shakes` → the form shows phone and e-mail instead of
+  sending (`not-configured`), no redeploy needed.

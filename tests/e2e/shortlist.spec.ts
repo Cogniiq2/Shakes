@@ -2,47 +2,52 @@ import { expect, test } from "@playwright/test";
 
 const KEY = "schakes-merkliste:v1";
 
-test.describe("Merkliste", () => {
-  test("Besuch ohne Merken speichert nichts; Merken, Mengen, Summen, Leeren", async ({ page }) => {
+test.describe("Warenkorb", () => {
+  test("Besuch ohne Hinzufügen speichert nichts; In den Warenkorb, Bestätigung, Mengen, Summen, Leeren", async ({ page }) => {
     await page.goto("/sortiment/bayreuther-hell-20x0-5l/", { waitUntil: "networkidle" });
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
 
-    await page.getByRole("button", { name: "Auf die Merkliste" }).click();
+    await page.getByRole("button", { name: "In den Warenkorb" }).click();
+    // sichtbare Bestätigung mit direktem Weg zur Bestellung
+    await expect(page.getByText("liegt im Warenkorb")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bestellen", exact: true })).toHaveAttribute("href", "/warenkorb/");
     await page.getByRole("button", { name: "Menge erhöhen" }).click();
-    await expect(page.getByRole("link", { name: /Merkliste, 2 Gebinde/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Warenkorb, 2 Gebinde/ })).toBeVisible();
     expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY))!)).toEqual([{ id: "sb-5425", qty: 2, p: 2500 }]);
 
     await page.goto("/sortiment/adelholzener-sanft-12x0-75l/", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Auf die Merkliste" }).click();
-    await page.getByRole("main").getByRole("link", { name: "Zur Merkliste" }).click();
-    await expect(page).toHaveURL(/\/merkliste\/$/);
+    await page.getByRole("button", { name: "In den Warenkorb" }).click();
+    await page.getByRole("main").getByRole("link", { name: "Zum Warenkorb & bestellen" }).click();
+    await expect(page).toHaveURL(/\/warenkorb\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ihr Warenkorb.");
+    await expect(page.getByRole("list", { name: "Bestellung in drei Schritten" })).toContainText("Adresse & Zahlung");
 
     const main = page.locator("main");
-    await expect(main).toContainText("Ihre Auswahl ist in diesem Browser gespeichert.");
+    await expect(main).toContainText("Ihr Warenkorb ist in diesem Browser gespeichert.");
     await expect(main).toContainText("Bayreuther Hell");
     // Preisliste 01/2027: 2 × 25,00 + 1 × 13,00 = 63,00 €; Pfand 2 × 3,10 + 3,30 = 9,50 €
     const summary = page.getByRole("complementary", { name: "Zusammenfassung" });
     await expect(summary).toContainText("63,00 €");
     await expect(summary).toContainText("9,50 €");
     await expect(summary).toContainText("Bayreuth 2,50 € · bis 10 km 5 €");
-    await expect(summary.getByRole("link", { name: "Weiter zur Bestellanfrage" })).toHaveAttribute("href", "/bestellung/");
+    await expect(summary.getByRole("link", { name: "Jetzt bestellen" })).toHaveAttribute("href", "/bestellung/");
 
     page.once("dialog", (d) => void d.accept());
-    await page.getByRole("button", { name: "Merkliste leeren" }).click();
-    await expect(main).toContainText("Ihre Merkliste ist leer.");
+    await page.getByRole("button", { name: "Warenkorb leeren" }).click();
+    await expect(main).toContainText("Ihr Warenkorb ist leer.");
     expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
   });
 
   test("gespeicherte Auswahl bleibt nach dem Neuladen; unbekannte und manipulierte Einträge werden ignoriert", async ({ page }) => {
-    await page.goto("/merkliste/");
+    await page.goto("/warenkorb/");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-1014", qty: 3, p: 1100 }, { id: "sb-gibt-es-nicht", qty: 2, p: 5 }, { id: "<img src=x onerror=alert(1)>", qty: 1 }])), KEY);
     let dialog = false;
     page.on("dialog", (d) => { dialog = true; void d.dismiss(); });
     await page.reload({ waitUntil: "networkidle" });
     const main = page.locator("main");
     await expect(main).toContainText("Adelholzener Sanft");
-    await expect(main).toContainText("1 gemerkte Artikel sind nicht mehr im aktuellen Sortiment");
-    await expect(main).toContainText("Preis geändert: beim Merken 11,00 €, jetzt 13,00 €");
+    await expect(main).toContainText("1 Artikel aus Ihrem Warenkorb sind nicht mehr im aktuellen Sortiment");
+    await expect(main).toContainText("Preis geändert: beim Hinzufügen 11,00 €, jetzt 13,00 €");
     await expect(page.getByRole("complementary", { name: "Zusammenfassung" })).toContainText("39,00 €");
     expect(dialog).toBe(false);
   });
@@ -61,11 +66,11 @@ test.describe("Bestellanfrage", () => {
     if (opts.payment !== false) await form.getByRole("radio", { name: /Auf Rechnung/ }).check();
   };
 
-  test("Merkliste → Formular: Pflichtfelder, Liefergebühr nach PLZ, Versand ohne Preise vom Browser, Erfolg leert die Merkliste", async ({ page }) => {
-    await page.goto("/merkliste/");
+  test("Warenkorb → Formular: Pflichtfelder, Liefergebühr nach PLZ, Versand ohne Preise vom Browser, Erfolg leert den Warenkorb", async ({ page }) => {
+    await page.goto("/warenkorb/");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 2, p: 2500 }, { id: "sb-1014", qty: 1, p: 1300 }])), KEY);
     await page.reload({ waitUntil: "networkidle" });
-    await page.getByRole("complementary", { name: "Zusammenfassung" }).getByRole("link", { name: "Weiter zur Bestellanfrage" }).click();
+    await page.getByRole("complementary", { name: "Zusammenfassung" }).getByRole("link", { name: "Jetzt bestellen" }).click();
     await expect(page).toHaveURL(/\/bestellung\/$/);
 
     const aside = page.getByRole("complementary", { name: "Ihre Bestellung" });
@@ -107,7 +112,7 @@ test.describe("Bestellanfrage", () => {
   });
 
   test("Doppelklick sendet genau einmal; unklarer Ausgang wird ehrlich gemeldet und nicht automatisch wiederholt", async ({ page }) => {
-    await page.goto("/merkliste/");
+    await page.goto("/warenkorb/");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
     await page.goto("/bestellung/", { waitUntil: "networkidle" });
     await fill(page);
@@ -132,7 +137,7 @@ test.describe("Bestellanfrage", () => {
   });
 
   test("SMTP nicht angenommen: klare Meldung, Angaben bleiben, kein Erfolg", async ({ page }) => {
-    await page.goto("/merkliste/");
+    await page.goto("/warenkorb/");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
     await page.goto("/bestellung/", { waitUntil: "networkidle" });
     await fill(page);
@@ -146,7 +151,7 @@ test.describe("Bestellanfrage", () => {
   test("Außerhalb von 10 km: Liefergebühr auf Anfrage; ohne eingerichteten Webhook bleiben die Angaben erhalten", async ({ page }, info) => {
     // Eigene Client-IP je Test: Die Drosselung (5 Anfragen / 10 min / IP) soll Tests nicht gegenseitig beeinflussen
     await page.setExtraHTTPHeaders({ "cf-connecting-ip": `203.0.113.${10 + info.parallelIndex}-${info.project.name}` });
-    await page.goto("/merkliste/");
+    await page.goto("/warenkorb/");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ id: "sb-5425", qty: 3, p: 2500 }])), KEY);
     await page.goto("/bestellung/", { waitUntil: "networkidle" });
     await fill(page);

@@ -6,12 +6,14 @@ client's domain requires the project owner's explicit approval.
 ## 1. Client inputs (blockers)
 
 - [ ] Exact registered name, "und" or "&" (Q1)
-- [ ] § 36 VSBG statement (Q3)
+- [ ] § 36 VSBG statement (Q3) – not mandatory at ≤ 10 employees; decide whether to add a voluntary statement
 - [ ] Impressum and privacy policy reviewed by a qualified person (Q4)
 - [ ] Written image permission per manufacturer for every photo in use, or photo removed (Q23)
 - [ ] Schmitt "Harfensekt" (Art. 101): identity of the approved "Blauer Silvaner Sekt" image confirmed, or image removed (Q42); written approval for the final image package (Q44)
 - [ ] IONOS DNS access or a contact who makes the change; mail setup known (Q19)
-- [ ] Cloudflare account for the worker `shakes` (Q20)
+- [ ] Cloudflare account for the worker `shakes` (Q20); dashboard build settings per `RELEASE.md` section 1
+- [ ] Privacy notice: n8n operator + server location, Microsoft (Outlook) DPA (Q39)
+- [ ] Exact registered name confirmed (Q1); Coca-Cola 3203 price confirmed (Q33)
 - [ ] German copy and branded price list approved (Q22)
 
 Settled 2026-12: company data, delivery terms, event offer, current price list, VAT ID (none assigned yet:
@@ -36,7 +38,7 @@ not a blocker; the Impressum omits the line). References are to
 
 - [x] Staging Worker `shakes-preview` from branch `phase1-production` (16 Dec 2026, `DEPLOYMENT-ARCHITECTURE.md`)
 - [x] No build variables on staging; `noindex` and `Disallow: /` verified on the live staging URL
-- [ ] Merge the CPU-limit fix (`fix/opennext-static-assets-cache`) and re-test staging under load
+- [x] Merge the CPU-limit fix (`fix/opennext-static-assets-cache`), 2026-12-31 – [ ] re-test staging under load (`RELEASE.md` 2.3)
 - [ ] Enable Cloudflare Access for `shakes` version URLs before the first production upload
 - [ ] `curl -I https://<staging>/` shows `X-Robots-Tag: noindex` and the security headers
 - [ ] `curl https://<staging>/robots.txt` shows `Disallow: /`
@@ -52,9 +54,12 @@ Full procedure: `DOMAIN-MIGRATION.md`, section 3.
 - [ ] Export the complete IONOS zone of both domains before any change
 - [ ] Recreate MX, SPF, DKIM, DMARC, autodiscover records unchanged in Cloudflare (DNS only), compare record by record
 - [ ] Lower TTL to 300 s a day before the switch
-- [ ] Send and receive a test e-mail on info@getraenkeservice-bayreuth.de before and after; check SPF/DKIM/DMARC pass
+- [ ] Send and receive a test e-mail on **info@schakesbier.de** (the public contact address) before and after the DNS change; check SPF/DKIM/DMARC pass. Do not touch the MX records of schakesbier.de when its website is redirected
 
 ## 5. Go-live
+
+Step-by-step runbook with commands: `RELEASE.md`. Gate: `npm run release:check` green.
+
 
 - [ ] Release procedure in `DEPLOYMENT-ARCHITECTURE.md`, section 6: move `release` to the approved commit; the
       production build (variables set on Worker `shakes` only) uploads a version without activating it

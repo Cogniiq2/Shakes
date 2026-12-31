@@ -18,19 +18,21 @@ for (const route of ROUTES) {
   });
 }
 
-test.describe("Kein Warenkorb, keine Kasse, kein Kundenkonto", () => {
-  for (const [from, to] of [["/warenkorb/", "/merkliste/"], ["/bestellen/", "/bestellung/"], ["/konto/", "/"], ["/warenkorb", "/merkliste/"], ["/bestellen/danke", "/bestellung/"]]) {
+test.describe("Alte Pfade: Merkliste → Warenkorb, keine Kasse, kein Kundenkonto", () => {
+  for (const [from, to] of [["/merkliste/", "/warenkorb/"], ["/bestellen/", "/bestellung/"], ["/konto/", "/"], ["/merkliste", "/warenkorb/"], ["/bestellen/danke", "/bestellung/"]]) {
     test(`${from} leitet nach ${to} weiter`, async ({ page }) => {
       await page.goto(from);
       expect(new URL(page.url()).pathname).toBe(to);
     });
   }
   for (const route of ROUTES) {
-    test(`${route} enthält keine Warenkorb-, Checkout- oder Konto-Elemente`, async ({ page }) => {
+    // Seit 31.12.2026 heißt die Auswahl „Warenkorb“. Abgeschickt wird weiter eine unverbindliche Bestellanfrage:
+    // keine Kasse, kein Konto, kein „zahlungspflichtig bestellen“ / „jetzt kaufen“ (§ 312j BGB greift nicht).
+    test(`${route} enthält keine Checkout- oder Konto-Elemente`, async ({ page }) => {
       await page.goto(route);
       const text = (await page.locator("body").innerText()).toLowerCase();
-      for (const word of ["warenkorb", "zur kasse", "checkout", "kundenkonto anlegen", "anmelden", "in den warenkorb", "jetzt kaufen", "bestellung abgeschickt", "nachricht gesendet"]) expect(text, word).not.toContain(word);
-      await expect(page.locator('a[href*="warenkorb"], a[href*="/bestellen"], a[href*="/konto"]')).toHaveCount(0);
+      for (const word of ["zur kasse", "checkout", "kundenkonto anlegen", "anmelden", "jetzt kaufen", "zahlungspflichtig", "bestellung abgeschickt", "nachricht gesendet"]) expect(text, word).not.toContain(word);
+      await expect(page.locator('a[href*="/bestellen"], a[href*="/konto"], a[href*="/kasse"], a[href*="checkout"]')).toHaveCount(0);
     });
   }
 });
@@ -87,7 +89,7 @@ test.describe("Sicherheit und Indexierung", () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs.filter((l) => /\/sortiment\/[^/]+\/$/.test(l))).toHaveLength(276 + 7);
     expect(locs.filter((l) => /\/auswahl\/[^/]+\/$/.test(l))).toHaveLength(6);
-    expect(locs.some((l) => /merkliste|getraenkeplaner|\?/.test(l))).toBe(false);
+    expect(locs.some((l) => /merkliste|warenkorb|bestellung|getraenkeplaner|\?/.test(l))).toBe(false);
     const origin = new URL(locs[0]).origin;
     expect(locs.every((l) => l.startsWith(`${origin}/`) && l.endsWith("/"))).toBe(true);
     expect(new Set(locs).size).toBe(locs.length);
@@ -170,10 +172,10 @@ test.describe("SEO-Architektur", () => {
     expect(products.filter((p) => !found.has(p))).toEqual([]);
   });
 
-  test("Filter-URLs zeigen kanonisch auf /sortiment/, Merkliste ist noindex, alter Planer-Pfad leitet um", async ({ page, request }) => {
+  test("Filter-URLs zeigen kanonisch auf /sortiment/, Warenkorb ist noindex, alter Planer-Pfad leitet um", async ({ page, request }) => {
     await page.goto("/sortiment/?kategorie=bier&marke=Jever");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/sortiment\/$/);
-    await page.goto("/merkliste/");
+    await page.goto("/warenkorb/");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const r = await request.get("/getraenkeplaner/", { maxRedirects: 0 });
     expect(r.status()).toBe(308);

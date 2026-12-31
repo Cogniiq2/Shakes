@@ -101,10 +101,10 @@ export function Header() {
             <IconButton label="Sortiment durchsuchen" light={light} onClick={() => setSearchOpen(true)}>
               <Search className="size-[20px]" strokeWidth={1.8} />
             </IconButton>
-            <IconButton label={`Anrufen: ${site.phone.display}`} light={light} href={site.phone.href} className="lg:hidden">
+            <IconButton label={`Anrufen: ${site.phone.display}`} light={light} href={site.phone.href} className="min-[1440px]:hidden">
               <Phone className="size-[19px]" strokeWidth={1.8} />
             </IconButton>
-            <div className="ml-2 hidden lg:block">
+            <div className="ml-2 hidden min-[1440px]:block">
               <Button href={site.phone.href} variant={light ? "amber" : "primary"} size="sm" icon={<Phone />} className="h-11 px-5 text-[0.88rem] tabular-nums" magnetic>
                 {site.phone.display}
               </Button>

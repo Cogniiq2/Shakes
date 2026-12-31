@@ -13,7 +13,10 @@
 	"main": ".open-next/worker.js",
 	"name": "shakes",
 	"compatibility_date": "2026-09-25",
-	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// fetch_redirect_error: erlaubt fetch(..., { redirect: "error" }) für den Bestell-Webhook – eine Weiterleitung
+	// wird abgelehnt, ohne das Ziel aufzurufen (Token/Signatur gehen nie an eine fremde Adresse). Ab
+	// compatibility_date 2026-12-22 Standard; hier bewusst dauerhaft gesetzt. Gilt für beide Umgebungen (vererbt).
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"

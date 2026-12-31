@@ -192,7 +192,7 @@ export function validateRequest(raw: unknown, catalogue: Map<string, VariantSumm
   const customer = normalizeCustomer(r.customer);
   const items = normalizeItems(r.items).filter((i) => catalogue.has(i.id));
   const errors = validateCustomer(customer);
-  if (!items.length) errors.items = "Ihre Merkliste ist leer oder enthält keine aktuellen Artikel.";
+  if (!items.length) errors.items = "Ihr Warenkorb ist leer oder enthält keine aktuellen Artikel.";
   const startedAt = typeof r.startedAt === "number" ? r.startedAt : 0;
   const spam = typeof r.website === "string" && r.website.trim() !== "";
   const tooFast = !startedAt || now - startedAt < LIMITS.minFillMs || now - startedAt > 1000 * 60 * 60 * 24;

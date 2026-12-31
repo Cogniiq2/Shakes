@@ -134,7 +134,7 @@ describe("Unternehmensdaten", () => {
     expect(company.managingDirectors).toEqual(["Achim Schake", "Markus Volz"]);
     expect(company.register).toEqual({ court: "Amtsgericht Bayreuth", number: "HRB 8755" });
     expect(company.address.postalCode).toBe("95463");
-    expect(company.email).toBe("info@getraenkeservice-bayreuth.de");
+    expect(company.email).toBe("info@schakesbier.de");
     expect(company.phone.href).toBe("tel:+4992180025432");
   });
   it("übernimmt nichts Unbestätigtes", () => {

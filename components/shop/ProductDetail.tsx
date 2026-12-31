@@ -111,7 +111,7 @@ export function ProductDetail({ product, family }: { product: Variant; family: V
           <div className="mt-8 rounded-[12px] bg-bottle p-5 text-ivory sm:p-6">
             <h2 className="text-[1.12rem] font-semibold tracking-[-0.015em]">So bestellen Sie diesen Artikel</h2>
             <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ivory/70">
-              Setzen Sie den Artikel auf die Merkliste und senden Sie eine Bestellanfrage – oder bestellen Sie telefonisch bzw. per E-Mail mit der Artikelnummer <span className="font-semibold tabular-nums text-ivory">{product.articleNumber}</span>.
+              Legen Sie den Artikel in den Warenkorb und bestellen Sie dort – oder bestellen Sie telefonisch bzw. per E-Mail mit der Artikelnummer <span className="font-semibold tabular-nums text-ivory">{product.articleNumber}</span>.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Button href={site.phone.href} variant="amber" icon={<Phone />} className="w-full tabular-nums sm:w-auto">Telefonisch bestellen</Button>

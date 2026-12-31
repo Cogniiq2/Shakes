@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 export const dynamic = "force-static";
 
 /**
- * Nur kanonische, indexierbare Seiten. Bewusst nicht enthalten: /merkliste/ (noindex), Filter- und Such-URLs,
+ * Nur kanonische, indexierbare Seiten. Bewusst nicht enthalten: /warenkorb/ (noindex), Filter- und Such-URLs,
  * Weiterleitungen, deaktivierte Funktionen. `priority` und `changefreq` fehlen absichtlich – Google ignoriert sie.
  * `lastModified` wird nur gesetzt, wo ein belegbares Datum existiert: beim Katalog das Gültigkeitsdatum der Preisliste.
  */

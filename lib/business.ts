@@ -26,12 +26,28 @@ export const company = {
   economicId: null as string | null,
   address: { street: "Esbachgraben 3", postalCode: "95463", city: "Bindlach", region: "Bayern", country: "DE" },
   phone: { display: "0921 80025432", href: "tel:+4992180025432", international: "+49 921 80025432" },
-  email: "info@getraenkeservice-bayreuth.de",
+  /** Offizielle Kontaktadresse für Fragen, Rückfragen und Fehler (festgelegt 31.12.2026; Postfach der bisherigen Domain) */
+  email: "info@schakesbier.de",
   /** Telefonische Erreichbarkeit: noch nicht bestätigt. Solange null, werden keine Zeiten genannt. */
   phoneHours: null as null | Array<{ days: string; label: string; open: string; close: string }>,
   /** Offizielles Logo: noch nicht geliefert – bis dahin typografische Wortmarke */
   /** Offizielles Logo (Reinzeichnung des Kunden, 2026-12); PNG für strukturierte Daten */
   logo: "/brand/schake-volz-logo.png" as null | string,
+  /**
+   * Dienstleister für Bestellanfragen (Datenschutzerklärung nennt sie namentlich). Nur bestätigte Angaben;
+   * `null` = noch offen → blockiert die Freigabe (npm run release:check).
+   */
+  processors: {
+    /** n8n-Instanz, die aus der Anfrage die E-Mail erzeugt (n8n.cogniiq.co). Betreiber und Serverstandort bestätigen. */
+    automation: { service: "n8n", operator: null as string | null, location: null as string | null },
+    /** Versand der Bestell-E-Mail über Microsoft Outlook (in n8n eingerichtet, bestätigt 31.12.2026) */
+    email: { provider: "Microsoft (Outlook)", dpaConfirmed: false },
+  },
+  /**
+   * Erklärung zur Verbraucherstreitbeilegung (§ 36 VSBG). Pflicht erst ab mehr als 10 Beschäftigten; der Betrieb hat
+   * keine festen Angestellten. Eine freiwillige Erklärung ist üblich – Wortlaut vom Kunden/Anwalt freigeben lassen.
+   */
+  consumerDisputeStatement: null as string | null,
   /** Social-Media-Kanäle sind geplant, aber noch nicht eingerichtet */
   social: [] as Array<{ name: string; href: string }>,
   /** Geschichte – nur bestätigte Angaben */

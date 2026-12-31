@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-export const ROUTES = ["/", "/sortiment/", "/sortiment/bier/", "/sortiment/wein-spirituosen/", "/sortiment/bayreuther-hell-20x0-5l/", "/auswahl/", "/auswahl/fraenkische-klassiker/", "/merkliste/", "/bestellung/", "/privatkunden/", "/firmen-gastronomie/", "/veranstaltungen/", "/liefergebiet/", "/ueber-uns/", "/kontakt/", "/impressum/", "/datenschutz/"];
+export const ROUTES = ["/", "/sortiment/", "/sortiment/bier/", "/sortiment/wein-spirituosen/", "/sortiment/bayreuther-hell-20x0-5l/", "/auswahl/", "/auswahl/fraenkische-klassiker/", "/warenkorb/", "/bestellung/", "/privatkunden/", "/firmen-gastronomie/", "/veranstaltungen/", "/liefergebiet/", "/ueber-uns/", "/kontakt/", "/impressum/", "/datenschutz/"];
 
 /** Sammelt Konsolenfehler und fehlgeschlagene Anfragen einer Seite */
 export function watchErrors(page: Page) {

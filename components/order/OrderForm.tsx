@@ -120,8 +120,8 @@ export function OrderForm() {
   if (summary.lines.length === 0) {
     return (
       <div className="rounded-[14px] border border-dashed border-line bg-paper px-6 py-16 text-center">
-        <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">Ihre Merkliste ist leer.</h2>
-        <p className="mx-auto mt-3 max-w-md text-[0.98rem] leading-relaxed text-muted">Merken Sie sich im Sortiment die Getränke, die Sie bestellen möchten. Danach können Sie hier Ihre Bestellanfrage senden.</p>
+        <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">Ihr Warenkorb ist leer.</h2>
+        <p className="mx-auto mt-3 max-w-md text-[0.98rem] leading-relaxed text-muted">Legen Sie im Sortiment die Getränke, die Sie bestellen möchten, in den Warenkorb. Danach können Sie hier Ihre Bestellanfrage senden.</p>
         <div className="mt-8 flex justify-center"><Button href="/sortiment" arrow>Sortiment entdecken</Button></div>
       </div>
     );
@@ -197,7 +197,7 @@ export function OrderForm() {
         <div className="rounded-[16px] bg-bottle text-ivory lg:sticky lg:top-28">
           <div className="flex items-baseline justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
             <h2 className="text-[1.3rem] font-semibold tracking-[-0.02em]">Ihre Bestellung</h2>
-            <Link href="/merkliste" className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-ivory/75 underline-offset-4 hover:text-ivory hover:underline"><ArrowLeft className="size-3.5" aria-hidden />Auswahl ändern</Link>
+            <Link href="/warenkorb" className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-ivory/75 underline-offset-4 hover:text-ivory hover:underline"><ArrowLeft className="size-3.5" aria-hidden />Auswahl ändern</Link>
           </div>
           <ul className="mt-5 max-h-[22rem] divide-y divide-ivory/10 overflow-y-auto border-y border-ivory/10 px-6 sm:px-8">
             {summary.lines.map((l) => (
@@ -297,6 +297,7 @@ function Success({ id, name }: { id: string | null; name: string }) {
       <ul className="mx-auto mt-10 grid max-w-md gap-3 text-left text-[0.92rem] text-muted">
         <li className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-amber-deep" aria-hidden />Wir rufen Sie zur Bestätigung an – {deliveryTerms.days}, in der Regel innerhalb von {deliveryTerms.leadTime.min}–{deliveryTerms.leadTime.max} Werktagen geliefert.</li>
         <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-amber-deep" aria-hidden />Wir tragen die Kästen bis an Ihren Wunschort und nehmen Leergut aus unserem Sortiment mit.</li>
+        <li className="flex gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-amber-deep" aria-hidden /><span>Fragen oder ein Fehler in Ihrer Anfrage? Schreiben Sie uns an <a href={mailto(id ? `Rückfrage zu Vorgang ${id}` : "Rückfrage zur Bestellanfrage")} className="font-semibold text-ink underline underline-offset-4">{site.email}</a> – gern mit Ihrer Vorgangsnummer.</span></li>
       </ul>
       <div className={cn("mt-10 flex flex-col justify-center gap-3 sm:flex-row")}>
         <Button href="/sortiment" arrow>Weiter stöbern</Button>

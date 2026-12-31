@@ -275,7 +275,7 @@ export function CollectionsSection() {
   return (
     <section className="py-24 md:py-32">
       <div className="container-x">
-        <SectionHeading eyebrow="Unsere Auswahl" title={<>Zusammengestellt <span className="serif-accent text-bottle">für den Anlass.</span></>} lede="Anregungen aus dem Sortiment. Sie merken sich, was passt, und schicken uns die Liste als Anfrage." action={<ArrowLink href="/auswahl">Alle Zusammenstellungen</ArrowLink>} />
+        <SectionHeading eyebrow="Unsere Auswahl" title={<>Zusammengestellt <span className="serif-accent text-bottle">für den Anlass.</span></>} lede="Anregungen aus dem Sortiment. Legen Sie in den Warenkorb, was passt, und bestellen Sie direkt online." action={<ArrowLink href="/auswahl">Alle Zusammenstellungen</ArrowLink>} />
         <Stagger as="ul" className="mt-12 grid gap-4 md:grid-cols-6" gap={0.06}>
           <StaggerItem as="li" className="md:col-span-6 lg:col-span-4"><CollectionCard collection={first} wide className="h-full md:min-h-[340px]" /></StaggerItem>
           {rest.slice(0, 4).map((c, i) => (
@@ -324,7 +324,7 @@ export function ReasonsSection() {
 /* ——— Häufige Fragen (nur bestätigte Antworten) ——— */
 export function HomeFaqSection() {
   const faq = [
-    { q: "Wie bestelle ich?", a: <>Stellen Sie Ihre Auswahl auf der Merkliste zusammen und senden Sie sie mit Lieferadresse als Bestellanfrage – wir bestätigen Termin und Betrag persönlich. Oder ganz klassisch telefonisch unter {site.phone.display} oder per E-Mail.</> },
+    { q: "Wie bestelle ich?", a: <>Legen Sie Ihre Getränke in den Warenkorb und senden Sie die Bestellung mit Lieferadresse und Zahlungsart ab – wir bestätigen Termin und Betrag persönlich. Oder ganz klassisch telefonisch unter {site.phone.display} oder per E-Mail.</> },
     { q: "Was kostet die Lieferung?", a: `In Bayreuth ${cityFeeLabel}, bis ${nearKmLabel} Entfernung ${nearFeeLabel}. Für Orte weiter draußen nennen wir Ihnen den Betrag vor der Bestellung. Die Preise gelten bei Lieferung ab ${deliveryTerms.minCrates} Kästen.` },
     { q: "Wie schnell kommt meine Lieferung?", a: `Wir liefern ${scheduleText}, in der Regel ${leadTimeText()}. Den Termin stimmen wir mit Ihnen ab.` },
     { q: "Stellen Sie die Kästen nur vor die Tür?", a: "Nein. Wir tragen die Getränke an den Ort, den Sie uns nennen, zum Beispiel in den Keller, die Garage oder die Speisekammer." },

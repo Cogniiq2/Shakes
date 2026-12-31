@@ -62,7 +62,7 @@ footer { margin-top: 14px; font-size: 7.5pt; color: #6b7a74; }
 <div class="wm">ENTWURF</div>
 <header>
   <div class="logo">${logoSvg}</div>
-  <div class="nap">Esbachgraben 3 · 95463 Bindlach<br>Telefon 0921 80025432<br>info@getraenkeservice-bayreuth.de · getraenkeservice-bayreuth.de</div>
+  <div class="nap">Esbachgraben 3 · 95463 Bindlach<br>Telefon 0921 80025432<br>info@schakesbier.de · getraenkeservice-bayreuth.de</div>
 </header>
 <p class="draft">ENTWURF zur Freigabe durch die Geschäftsführung – nicht veröffentlicht. Preise unverändert aus der Preisliste gültig ab 01.03.2026.</p>
 <div class="terms"><strong>Preisliste gültig ab 01.03.2026.</strong> Alle Preise inkl. MwSt., zzgl. Pfand.

@@ -132,6 +132,18 @@ const SECRET = "a".repeat(64);
 const hook = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
 
 describe("Bestellanfrage: n8n „E-Mail direkt“ (Phase 1)", () => {
+  it("Weiterleitung des Webhooks wird nicht verfolgt und gilt als Konfigurationsfehler, nicht als unklar", async () => {
+    const cfg = { url: "https://n8n.example.org/webhook/x", secret: "s".repeat(40) };
+    const p = { type: "order.request", version: 1, id: "SV-270105-ABCD", createdAt: "2027-01-05T09:30:00.000Z", environment: "staging", email: { subject: "x", html: "x", text: "x", replyTo: null }, order: {} } as unknown as WebhookPayload;
+    let seen: RequestInit | undefined;
+    const redirecting = (async (_u: unknown, init?: RequestInit) => { seen = init; throw new TypeError("Fetch API cannot load: redirect mode is set to error"); }) as typeof fetch;
+    const r = await deliver(cfg, p, redirecting);
+    expect(seen?.redirect).toBe("error");
+    expect(r).toEqual({ status: 0, reason: "redirect", ok: false });
+    expect(classify(r)).toBe("config");
+    const timeout = (async () => { throw new DOMException("timed out", "TimeoutError"); }) as typeof fetch;
+    expect(classify(await deliver(cfg, p, timeout))).toBe("uncertain");
+  });
   it("fail closed: URL UND starkes Geheimnis (≥ 32 Zeichen) sind Pflicht, nur https, keine Zugangsdaten in der URL", () => {
     expect(webhookConfig({})).toBeNull();
     expect(webhookConfig({ ORDER_WEBHOOK_URL: "https://n8n.example.com/webhook/x" })).toBeNull();

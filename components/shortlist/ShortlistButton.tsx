@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, BookmarkCheck, Minus, Plus } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import type { VariantSummary } from "@/lib/catalogue/types";
 import { unitLabel } from "@/lib/catalogue/format";
 import { MAX_QTY } from "@/lib/shortlist/model";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/format";
 
 type V = Pick<VariantSummary, "id" | "priceCents" | "name" | "unitType">;
 
-/** Kompakter Merken-Schalter für Karten und Listenzeilen */
+/** Kompakter Warenkorb-Schalter für Karten und Listenzeilen */
 export function ShortlistToggle({ product, className, label = false }: { product: V; className?: string; label?: boolean }) {
   const { has, add, remove, ready } = useShortlist();
   const saved = ready && has(product.id);
@@ -17,7 +17,7 @@ export function ShortlistToggle({ product, className, label = false }: { product
     <button
       type="button"
       aria-pressed={saved}
-      aria-label={saved ? `${product.name} von der Merkliste entfernen` : `${product.name} merken`}
+      aria-label={saved ? `${product.name} aus dem Warenkorb entfernen` : `${product.name} in den Warenkorb legen`}
       onClick={() => (saved ? remove(product.id) : add(product))}
       className={cn(
         "relative z-10 inline-flex shrink-0 items-center justify-center gap-2 rounded-full border text-[0.84rem] font-semibold transition-[background-color,border-color,color,transform] duration-300 active:scale-90",
@@ -26,8 +26,8 @@ export function ShortlistToggle({ product, className, label = false }: { product
         className,
       )}
     >
-      {saved ? <BookmarkCheck className="size-[18px]" strokeWidth={1.8} aria-hidden /> : <Bookmark className="size-[18px]" strokeWidth={1.8} aria-hidden />}
-      {label && <span>{saved ? "Gemerkt" : "Merken"}</span>}
+      {saved ? <Check className="size-[18px]" strokeWidth={2.2} aria-hidden /> : <ShoppingCart className="size-[18px]" strokeWidth={1.8} aria-hidden />}
+      {label && <span>{saved ? "Im Warenkorb" : "In den Warenkorb"}</span>}
     </button>
   );
 }
@@ -43,7 +43,7 @@ export function QtyStepper({ value, onChange, label, size = "md" }: { value: num
   );
 }
 
-/** Produktseite: Menge wählen und merken */
+/** Produktseite: Menge wählen und in den Warenkorb legen */
 export function ShortlistPanel({ product }: { product: V }) {
   const { has, qtyOf, add, setQty, remove, ready } = useShortlist();
   const saved = ready && has(product.id);
@@ -52,12 +52,12 @@ export function ShortlistPanel({ product }: { product: V }) {
       {saved ? (
         <>
           <QtyStepper value={qtyOf(product.id)} onChange={(n) => setQty(product.id, n)} label={`Menge ${product.name} in ${unitLabel(product, 2)}`} />
-          <a href="/merkliste/" className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-bottle px-5 text-[0.92rem] font-semibold text-ivory"><BookmarkCheck className="size-[18px]" aria-hidden />Zur Merkliste</a>
+          <a href="/warenkorb/" className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-bottle px-5 text-[0.92rem] font-semibold text-ivory">Zum Warenkorb & bestellen<ArrowRight className="size-[18px]" aria-hidden /></a>
           <button type="button" onClick={() => remove(product.id)} className="h-11 px-2 text-[0.85rem] font-semibold text-muted underline underline-offset-4">Entfernen</button>
         </>
       ) : (
-        <button type="button" onClick={() => add(product)} className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-ink/25 bg-paper px-5 text-[0.92rem] font-semibold transition-colors hover:border-ink/60 active:scale-[0.98]">
-          <Bookmark className="size-[18px]" strokeWidth={1.8} aria-hidden />Auf die Merkliste
+        <button type="button" onClick={() => add(product)} className="inline-flex h-12 items-center gap-2.5 rounded-[10px] bg-bottle px-6 text-[0.95rem] font-semibold text-ivory shadow-[0_8px_24px_-12px_rgba(16,42,35,0.6)] transition-[background-color,transform] hover:bg-bottle-700 active:scale-[0.98]">
+          <ShoppingCart className="size-[18px]" strokeWidth={1.8} aria-hidden />In den Warenkorb
         </button>
       )}
     </div>

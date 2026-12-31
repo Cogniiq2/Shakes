@@ -67,8 +67,15 @@ export default function ImpressumPage() {
 
       <h2>Preisangaben</h2>
       <p>
-        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Die Preise gelten bei Lieferung ab drei Kästen. Hinzu kommt eine Liefergebühr von 2,50 Euro innerhalb Bayreuths und von 5 Euro bis 10 Kilometer Entfernung; für weiter entfernte Orte nennen wir sie vor der Bestellung. Für die Abholung von Leergut ohne Lieferung neuer Ware berechnen wir 5 Euro. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch die telefonische oder schriftliche Bestellung und deren Annahme zustande.
+        Alle genannten Preise sind Endpreise inklusive der gesetzlichen Mehrwertsteuer, zuzüglich des jeweils ausgewiesenen Pfands. Grundpreise beziehen sich auf einen Liter ohne Pfand. Die Preise entsprechen der Preisliste, gültig ab {site.priceList.validFromLabel}. Die Preise gelten bei Lieferung ab drei Kästen. Hinzu kommt eine Liefergebühr von 2,50 Euro innerhalb Bayreuths und von 5 Euro bis 10 Kilometer Entfernung; für weiter entfernte Orte nennen wir sie vor der Bestellung. Für die Abholung von Leergut ohne Lieferung neuer Ware berechnen wir 5 Euro. Irrtümer, Lieferengpässe und Auslistungen vorbehalten. Diese Website dient der Information, ein Vertrag kommt erst durch Ihre Bestellung (telefonisch, per E-Mail oder als Bestellanfrage über den Warenkorb) und deren Bestätigung durch uns zustande.
       </p>
+
+      {company.consumerDisputeStatement && (
+        <>
+          <h2>Verbraucherstreitbeilegung</h2>
+          <p>{company.consumerDisputeStatement}</p>
+        </>
+      )}
 
       <h2>Jugendschutz</h2>
       <p>Kein Verkauf alkoholischer Getränke an Minderjährige. Bier, Wein und Sekt geben wir nicht an Personen unter 16 Jahren ab, Spirituosen nicht an Personen unter 18 Jahren.</p>

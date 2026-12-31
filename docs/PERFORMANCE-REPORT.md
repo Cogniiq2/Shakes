@@ -207,3 +207,11 @@ incremental cache with cache interception serves the prerendered HTML and RSC da
 No R2, no KV, no cost. Locally (`wrangler dev`) the response time per page drops from about 75–150 ms to about
 17–25 ms; `noindex` and `robots.txt` are unchanged. To be verified on `shakes-preview` under the real CPU limit
 before it goes into a release. The alternative is the Workers Paid plan (higher CPU limit), which costs money.
+
+**Merged 2026-12-31** into `phase1-production` (`open-next.config.ts`). Verified locally in the Workers runtime with
+the production build: pages are served from the cache (no render, no "Failed to set" errors), response time per
+page about 7–16 ms instead of 23–82 ms without the cache; security headers, canonical, robots and redirects
+unchanged (`RELEASE.md` section 4). Note: the cache files are copied into the assets by OpenNext's
+`populateCache` step, which `opennextjs-cloudflare deploy`/`upload` run automatically – a bare `wrangler deploy`
+after `build` would skip it and fall back to rendering. Real CPU time can only be measured on Cloudflare:
+check the staging logs for `exceededCpu` before the release. No paid plan needed.

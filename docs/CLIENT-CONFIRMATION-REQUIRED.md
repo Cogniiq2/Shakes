@@ -13,7 +13,7 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Company | Getränkeservice Schake und Volz GmbH, Amtsgericht Bayreuth HRB 8755 | `lib/business.ts` |
 | Managing directors | Achim Schake, Markus Volz | `lib/business.ts` |
 | Address | Esbachgraben 3, 95463 Bindlach | `lib/business.ts` |
-| Phone / e-mail | 0921 80025432 · info@getraenkeservice-bayreuth.de | `lib/business.ts` |
+| Phone / e-mail | 0921 80025432 · info@schakesbier.de (changed 2026-12-31) | `lib/business.ts` |
 | Minimum order | 2 crates | `lib/delivery.ts` |
 | Fee in Bayreuth | none (from 2 crates) | `lib/delivery.ts` |
 | Fee outside Bayreuth | 5–15 € depending on distance | `lib/delivery.ts` |
@@ -103,6 +103,6 @@ Answers go into `lib/business.ts` (company data) and `lib/delivery.ts` (delivery
 | Q35 | "Preise gelten bei Lieferung ab drei Kästen": is that a hard minimum, or do smaller orders cost more? | Stated as printed; orders below 3 crates can still be requested and are flagged in the email | L |
 | Q36 | **Delivery times resolved 2026-12-31** (confirmed via project lead): Mon–Thu 8:00–16:00, Fri 8:00–14:00 – replaces 7:30–16:00 and the price list's "8–16 Uhr". Still open: daily area Bayreuth, Bindlach, Heinersreuth (+ Creußen every 4 weeks on Wednesdays) vs. the ~15 km area confirmed in December | Times shown everywhere from `lib/delivery.ts`; area unchanged | N |
 | Q37 | Online order requests: which **email address(es)** should receive them, and which service sends them (Make, n8n, Microsoft 365, …)? Its name and a data processing agreement belong in the privacy notice | Form is live on staging but shows phone/email until `ORDER_WEBHOOK_URL` is set (`docs/ORDER-WEBHOOK.md`) | L |
-| Q38 | The new PDF still prints **info@schakesbier.de** | Website shows info@getraenkeservice-bayreuth.de | N |
+| Q38 | **Resolved 2026-12-31:** the official customer contact email is **info@schakesbier.de** (as printed in the price list). The website shows it everywhere (contact, Impressum, Datenschutz, footer, structured data, order confirmation). The MX/SPF/DKIM/DMARC of schakesbier.de must stay intact when the old website domain is redirected | Done | – |
 | Q39 | Order emails (Phase 1, email only): who operates the n8n instance and where (EU?), which SMTP account sends (authorised sender), which test mailbox receives **staging** requests, and which addresses (max. 5) Markus and Achim confirm for real requests? Operator and email provider must be named in the privacy notice | Website side ready and tested locally against the supplied email-only workflows; waiting for GO and the two staging secrets | L |
 

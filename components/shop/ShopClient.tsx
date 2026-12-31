@@ -381,7 +381,7 @@ function ShopNote({ className }: { className?: string }) {
         <Info className="mt-0.5 size-3.5 shrink-0 text-amber-deep" strokeWidth={2.2} aria-hidden />
         <span>Alle Preise inkl. MwSt., zzgl. Pfand. Grundpreis je Liter ohne Pfand. Stand: Preisliste gültig ab {site.priceList.validFromLabel}.</span>
       </p>
-      <p className="mt-2 pl-[1.35rem]">Nur sortenreine Kästen. Gastro-Flaschen nur auf Vorbestellung. Bestellung über die Merkliste, telefonisch oder per E-Mail.</p>
+      <p className="mt-2 pl-[1.35rem]">Nur sortenreine Kästen. Gastro-Flaschen nur auf Vorbestellung. Bestellung über den Warenkorb, telefonisch oder per E-Mail.</p>
     </div>
   );
 }

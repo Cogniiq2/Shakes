@@ -12,13 +12,13 @@ import { mailto, mapsHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kontakt & Bestellung",
-  description: "Getränkeservice Schake & Volz, Esbachgraben 3, 95463 Bindlach. Telefon 0921 80025432, E-Mail info@getraenkeservice-bayreuth.de. Bestellung und Beratung für Bayreuth und Umgebung.",
+  description: "Getränkeservice Schake & Volz, Esbachgraben 3, 95463 Bindlach. Telefon 0921 80025432, E-Mail info@schakesbier.de. Bestellung und Beratung für Bayreuth und Umgebung.",
   alternates: { canonical: "/kontakt/" },
 };
 
 const cards = [
   { icon: Phone, label: "Anrufen", title: site.phone.display, copy: `Bestellen und beraten lassen – direkt bei ${company.managingDirectors.join(" oder ")}.`, href: site.phone.href, dark: true },
-  { icon: Mail, label: "E-Mail", title: site.email, copy: "Für Bestellung, Anfrage oder Rückfrage.", href: mailto("Anfrage") },
+  { icon: Mail, label: "E-Mail", title: site.email, copy: "Für Fragen, Rückfragen und Hinweise zu Ihrer Bestellung.", href: mailto("Anfrage") },
   { icon: MapPin, label: "Firmensitz", title: `${site.address.street}, ${site.address.city}`, copy: `Selbstabholung ${deliveryTerms.selfCollection} · in Google Maps öffnen`, href: mapsHref, external: true },
 ];
 

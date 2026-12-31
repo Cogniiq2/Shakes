@@ -94,8 +94,11 @@ export async function deliver(cfg: WebhookConfig, payload: WebhookPayload, fetch
     const reason = typeof data.status === "string" ? data.status.slice(0, 40) : null;
     const ok = res.status >= 200 && res.status < 300 && data.ok === true && (data.id === undefined || data.id === payload.id);
     return { status: res.status, reason, ok };
-  } catch {
-    return { status: 0, reason: null, ok: false };
+  } catch (e) {
+    // redirect: "error" (Flag fetch_redirect_error): Das Ziel hat umgeleitet, der Workflow lief nicht –
+    // Konfigurationsfehler, kein unklarer Ausgang. Zeitüberschreitung und Abbruch bleiben „unklar“.
+    const redirect = e instanceof TypeError && /redirect/i.test(e.message);
+    return { status: 0, reason: redirect ? "redirect" : null, ok: false };
   }
 }
 
@@ -104,6 +107,7 @@ export type DeliveryOutcome = "sent" | "not-sent" | "uncertain" | "busy" | "unav
 
 export function classify(r: DeliveryResult): DeliveryOutcome {
   if (r.ok) return "sent";
+  if (r.status === 0 && r.reason === "redirect") return "config";
   // 2xx ohne ok:true für diese Nummer: Annahme nicht nachweisbar
   if (r.status >= 200 && r.status < 300) return "uncertain";
   if (r.status === 0 || r.status === 504 || r.status === 524) return "uncertain";

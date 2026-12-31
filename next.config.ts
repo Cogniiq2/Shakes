@@ -58,8 +58,8 @@ const priceList = "/downloads/schake-volz-preisliste-2027-01.pdf";
 
 /** Pfad-Weiterleitungen, die auf jedem Host gelten (alte Jimdo-Adressen, Prototyp-Routen). */
 const pathRedirects = [
-  // Frühere Prototyp-Routen: Bestellt wird über Merkliste → /bestellung/
-  { source: "/warenkorb/:path*", destination: "/merkliste/", permanent: true },
+  // Bestellt wird über den Warenkorb → /bestellung/ (bis 31.12.2026 hieß er „Merkliste“)
+  { source: "/merkliste/:path*", destination: "/warenkorb/", permanent: true },
   { source: "/bestellen/:path*", destination: "/bestellung/", permanent: true },
   { source: "/konto/:path*", destination: "/", permanent: true },
   { source: "/getraenkeplaner/:path*", destination: "/veranstaltungen/#planer", permanent: true },

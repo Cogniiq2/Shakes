@@ -97,6 +97,12 @@ Do not use "All traffic" for production: it would also lock the public domain af
 
 `release` must be protected on GitHub; not yet done (section 9 lists the required settings).
 
+Enforced in the repository as well (2026-12-31): `scripts/guard-build.mjs` runs before every `next build`, also inside
+`opennextjs-cloudflare build`, and reads the Workers Builds variables `WORKERS_CI` / `WORKERS_CI_BRANCH`:
+a production build (`NEXT_PUBLIC_SITE_ENV=production`) only from `release` and only for
+`https://getraenkeservice-bayreuth.de`; `release` never as a non-production build; unknown branch → stop.
+The dashboard settings in `RELEASE.md` section 1 remain required; the guard makes a misconfiguration fail loudly.
+
 ## 6. Release procedure
 
 1. Finish the work on `phase1-production`; run `npm run test:all`.
@@ -161,8 +167,8 @@ Recommended (requires the owner's approval, as it creates new credentials):
 - Enable Zero Trust and Access for `shakes` version URLs (section 4) before any production-configured upload.
 - Protect `release` on GitHub: Settings → Rules → Rulesets → New branch ruleset, target `release`:
   restrict deletions, block force pushes, require linear history. Bypass: repository admins.
-- Runtime CPU limit: see `PERFORMANCE-REPORT.md` → Worker CPU limit. Without an incremental cache the Worker
-  renders every page on every request and intermittently exceeds the Workers Free CPU limit
-  (503 "exceeded resource limits", then 500). A fix is prepared on branch `fix/opennext-static-assets-cache`
-  and is not merged.
+- Runtime CPU limit: **fixed 2026-12-31** (static-assets incremental cache merged, see `PERFORMANCE-REPORT.md`).
+  Confirm on `shakes-preview` under the real Free-plan limit (`RELEASE.md` section 2, step 3).
+- Compatibility flag `fetch_redirect_error` is set permanently in `wrangler.jsonc` (both environments): the order
+  webhook uses `redirect: "error"`, so a redirect from the n8n URL is rejected without contacting the target.
 - Dedicated build token (section 8).
