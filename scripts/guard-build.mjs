@@ -10,6 +10,8 @@
  * Cloudflare setzt WORKERS_CI=1 und WORKERS_CI_BRANCH automatisch:
  * https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
  */
+import { writeFileSync } from "node:fs";
+
 const PROD_BRANCH = "release";
 const PROD_URL = "https://getraenkeservice-bayreuth.de";
 
@@ -29,4 +31,6 @@ if (ci) {
   if (production && branch !== PROD_BRANCH) stop(`Produktion („shakes“) baut nur aus „${PROD_BRANCH}“, nicht aus „${branch}“. Im Dashboard: Worker shakes → Settings → Build → Production branch = ${PROD_BRANCH}, Non-production branch builds aus.`);
   if (!production && branch === PROD_BRANCH) stop(`Branch „${PROD_BRANCH}“ ist nur für den Produktions-Worker (NEXT_PUBLIC_SITE_ENV=production).`);
 }
+// Für den eigenen Worker-Einstieg (worker/index.ts): NEXT_PUBLIC_* gibt es nur zur Build-Zeit
+writeFileSync(new URL("../worker/build-env.generated.json", import.meta.url), JSON.stringify({ siteEnv: production ? "production" : "staging", siteUrl: env.NEXT_PUBLIC_SITE_URL ?? null, builtFrom: branch || null }, null, 2) + "\n");
 console.log(`✓ Build-Wächter: ${production ? "Produktion" : "Staging/Entwicklung"}${ci ? ` aus Branch „${branch}“` : " (lokal)"}`);

@@ -17,3 +17,6 @@ next-env.d.ts
 
 # Launch: DNS-Momentaufnahmen (nicht einchecken)
 dns-*.json
+
+# Build-Ausgabe für worker/index.ts
+worker/*.generated.json

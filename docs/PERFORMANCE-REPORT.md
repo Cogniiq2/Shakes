@@ -215,3 +215,27 @@ unchanged (`RELEASE.md` section 4). Note: the cache files are copied into the as
 `populateCache` step, which `opennextjs-cloudflare deploy`/`upload` run automatically – a bare `wrangler deploy`
 after `build` would skip it and fall back to rendering. Real CPU time can only be measured on Cloudflare:
 check the staging logs for `exceededCpu` before the release. No paid plan needed.
+
+## Cold starts and the order API (2026-12-31, after the staging metrics)
+
+Staging (version `6a35443b`, 102 invocations): 0 % errors, CPU P99 19 ms. The cache fix covers pages, client
+navigation data and prefetch segments. What still loaded the 4.5 MB Next server bundle was the **order API** and
+**unknown URLs (404)**; the first such request in a fresh isolate cost 140–300 ms (order) and 260 ms (404) locally,
+about 25× the documented 10 ms. On a low-traffic site the order is usually the first request in its isolate that
+needs the server, so the checkout was the most exposed request – and production also gets constant bot probes
+(404s).
+
+Fix without a paid plan: own Worker entry `worker/index.ts` (wraps OpenNext's entry). `POST /api/bestellung/`
+runs `lib/order/handler.ts` directly (same function as the Next route); unknown URLs get the prerendered 404 page
+after OpenNext's routing (redirects and cache keep priority). Measured locally in the Workers runtime:
+
+| Request | Before (cold isolate) | After (cold isolate) | Warm |
+| --- | --- | --- | --- |
+| Order (incl. webhook round trip) | 140–300 ms | 40 ms | 13 ms |
+| Unknown URL (404) | 260 ms | 12 ms | 8–10 ms |
+| Cached page | 7–20 ms | unchanged | unchanged |
+
+Parsing a cache entry costs ≤ 2.2 ms even for the 1 MB catalogue entry; redirect matching (163 rules in
+production) is cached by OpenNext and negligible. Remaining risk: a cold isolate's first cached page; observe
+`exceededCpu` in Workers → Metrics after launch. Next lever if needed (not done, larger change): serve the
+prerendered HTML as static assets so the Worker is not invoked at all for pages.

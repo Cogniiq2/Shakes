@@ -36,7 +36,7 @@ Not blockers (decide, then fill in): § 36 VSBG statement (`company.consumerDisp
 | `shakes` | Settings → Build → Non-production branch builds | **off** |
 | `shakes` | Build variables | `NEXT_PUBLIC_SITE_ENV=production`, `NEXT_PUBLIC_SITE_URL=https://getraenkeservice-bayreuth.de` |
 | `shakes` | Build command / deploy command | `npx opennextjs-cloudflare build` / `npx opennextjs-cloudflare upload` (uploads a version, never activates) |
-| `shakes` | Variables & Secrets (runtime) | `ORDER_WEBHOOK_URL` = production workflow URL (`…/webhook/schake-volz-email-production-v1`), `ORDER_WEBHOOK_SECRET` (secret, ≥ 32 characters, same value as the n8n Header Auth credential of the **production** workflow) |
+| `shakes` | Variables & Secrets (runtime), see `N8N-PRODUCTION.md` | `ORDER_WEBHOOK_URL` = production workflow URL (`…/webhook/schake-volz-email-production-v1`), `ORDER_WEBHOOK_SECRET` (secret, ≥ 32 characters, same value as the n8n Header Auth credential of the **production** workflow) |
 | `shakes-preview` | Production branch | `phase1-production`; no build variables; staging secrets only |
 
 Defence in depth, independent of the dashboard: `scripts/guard-build.mjs` runs before every `next build`

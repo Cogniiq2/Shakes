@@ -169,6 +169,10 @@ Recommended (requires the owner's approval, as it creates new credentials):
   restrict deletions, block force pushes, require linear history. Bypass: repository admins.
 - Runtime CPU limit: **fixed 2026-12-31** (static-assets incremental cache merged, see `PERFORMANCE-REPORT.md`).
   Confirm on `shakes-preview` under the real Free-plan limit (`RELEASE.md` section 2, step 3).
+- Own Worker entry `worker/index.ts` (`wrangler.jsonc` → `main`): order API and 404 without loading the Next
+  server (CPU limit, see `PERFORMANCE-REPORT.md`). It mirrors `.open-next/worker.js`; `@opennextjs/cloudflare` is
+  pinned (1.21.2) – compare both files on every OpenNext update. The build writes
+  `worker/build-env.generated.json` (production/staging), because `NEXT_PUBLIC_*` exist only at build time.
 - Compatibility flag `fetch_redirect_error` is set permanently in `wrangler.jsonc` (both environments): the order
   webhook uses `redirect: "error"`, so a redirect from the n8n URL is rejected without contacting the target.
 - Dedicated build token (section 8).

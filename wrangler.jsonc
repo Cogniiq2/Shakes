@@ -10,7 +10,10 @@
 	// "services" wird von Umgebungen NICHT geerbt: jede Umgebung braucht ihre eigene Selbstreferenz,
 	// sonst ruft Staging den Produktions-Worker auf.
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	// Eigener Einstieg: Bestell-API und 404 ohne Next-Server (CPU-Limit Free-Plan), sonst unverändert OpenNext
+	"main": "worker/index.ts",
+	// Vorgerenderte 404-Seite als Text in den Worker bündeln
+	"rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
 	"name": "shakes",
 	"compatibility_date": "2026-09-25",
 	// fetch_redirect_error: erlaubt fetch(..., { redirect: "error" }) für den Bestell-Webhook – eine Weiterleitung
