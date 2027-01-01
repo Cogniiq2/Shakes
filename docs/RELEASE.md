@@ -40,6 +40,12 @@ Not blockers (decide, then fill in): § 36 VSBG statement (`company.consumerDisp
 | `shakes` | Variables & Secrets (runtime), see `N8N-PRODUCTION.md` | `ORDER_WEBHOOK_URL` = production workflow URL (`…/webhook/schake-volz-email-production-v1`), `ORDER_WEBHOOK_SECRET` (secret, ≥ 32 characters, same value as the n8n Header Auth credential of the **production** workflow) |
 | `shakes-preview` | Production branch | `phase1-production`; no build variables; staging secrets only |
 
+Variables survive deployments: `wrangler.jsonc` sets `keep_vars: true` (2027-01-02). Without it, every
+`deploy`/`versions upload` deletes dashboard **text** variables that are not in the file – `ORDER_WEBHOOK_URL` would
+vanish and the order form would fall back to "phone/email". Secrets (`ORDER_WEBHOOK_SECRET`) are always kept.
+Recommended anyway: store `ORDER_WEBHOOK_URL` as type **Secret** too. After the first production upload, check
+`shakes` → Settings → Variables and Secrets: both names still listed.
+
 Defence in depth, independent of the dashboard: `scripts/guard-build.mjs` runs before every `next build`
 (also inside `opennextjs-cloudflare build`). On Workers Builds it stops a production build that is not from
 `release`, any build of `release` without `NEXT_PUBLIC_SITE_ENV=production`, a production build for another URL,

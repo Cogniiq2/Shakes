@@ -40,6 +40,10 @@
 	"observability": {
 		"enabled": true
 	},
+	// Im Dashboard gesetzte Variablen (ORDER_WEBHOOK_URL) bei jedem deploy/upload behalten. Ohne diese Zeile
+	// löscht Wrangler Text-Variablen, die nicht in dieser Datei stehen; Secrets bleiben ohnehin erhalten.
+	// Gilt für beide Umgebungen (Wrangler liest den Wert nur auf oberster Ebene).
+	"keep_vars": true,
 	"env": {
 		"preview": {
 			"name": "shakes-preview",
