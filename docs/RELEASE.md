@@ -12,6 +12,10 @@ Related: `DEPLOYMENT-ARCHITECTURE.md` (Workers, versions, section 6/7), `DOMAIN-
 Tick a line only when the confirmation is on file (e-mail or signed note). `npm run release:check` reads these
 lines and the data in `lib/business.ts`; it must be green before step 3.
 
+**Owner decision 2027-01-02:** the project lead instructed the production upload (step 3, **not** activation) while
+two gates are still open: the Art. 28 AVV between the GmbH and Cogniiq, and Q4 (legal review). Both stay unticked and
+documented here; `npm run release:check` is red on exactly these two. Activation (step 3.8) is a separate decision.
+
 - [ ] Q4 Impressum and Datenschutz reviewed and released by a qualified person (name, date)
 - [x] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € – confirmed by Markus Volz as part of "product prices correct" (relayed by the project lead, 01.01.2027)
 - [x] Bildrechte image permissions for all photos in use (Q23, Q30, Q32, Q44) – confirmed by Markus Volz (relayed by the project lead, 01.01.2027). Keep his written statement (e-mail/message) with the project files
