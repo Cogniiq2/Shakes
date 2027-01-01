@@ -9,10 +9,10 @@ client's domain requires the project owner's explicit approval.
 - [ ] § 36 VSBG statement (Q3) – not mandatory at ≤ 10 employees; decide whether to add a voluntary statement
 - [ ] Impressum and privacy policy reviewed by a qualified person (Q4)
 - [ ] Written image permission per manufacturer for every photo in use, or photo removed (Q23)
-- [ ] Schmitt "Harfensekt" (Art. 101): identity of the approved "Blauer Silvaner Sekt" image confirmed, or image removed (Q42); written approval for the final image package (Q44)
+- [x] Schmitt "Harfensekt" (Art. 101) image (Q42) and image permissions (Q23/Q44) – confirmed by Markus Volz 01.01.2027
 - [ ] IONOS DNS access or a contact who makes the change; mail setup known (Q19)
 - [ ] Cloudflare account for the worker `shakes` (Q20); dashboard build settings per `RELEASE.md` section 1
-- [ ] Privacy notice: n8n operator + server location, Microsoft (Outlook) DPA (Q39)
+- [ ] Privacy notice: n8n operator + server location, data processing agreement with IONOS for email (Q39)
 - [ ] Exact registered name confirmed (Q1); Coca-Cola 3203 price confirmed (Q33)
 - [ ] German copy and branded price list approved (Q22)
 

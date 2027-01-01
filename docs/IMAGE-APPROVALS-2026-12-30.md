@@ -25,7 +25,7 @@ no image was upscaled (the pipeline never enlarges; small originals are also cap
 | 30 | Gewürztraminer 0,75 BB | Wine motif approved | as 22 | Q41 |
 | 71 | Bacchus 0,25 Henkelbocksbeutel | Wine motif approved | Image shows a small Schlegel bottle; "Henkelbocksbeutel" no longer stated in the shop | Q41 |
 | 72 | Spätburgunder trocken 0,25 Henkel-BB | Wine motif approved | as 71 | Q41 |
-| 101 | Schmitt Harfensekt 0,75 | Collective approval of remaining wine motifs | Image source and label read **"Blauer Silvaner Sekt extra brut"** (label: "extra trocken"), the price list says "Harfensekt". Name and price **not** changed; image note on the product page states the deviation | **Release blocker Q42** – confirm identity before public release |
+| 101 | Schmitt Harfensekt 0,75 | Collective approval of remaining wine motifs | Image source and label read **"Blauer Silvaner Sekt extra brut"** (label: "extra trocken"), the price list says "Harfensekt". Name and price **not** changed; image note on the product page states the deviation | **Confirmed 01.01.2027** by Markus Volz; image note removed |
 | 606 | Perle 0,75 | stays without photo | Typographic placeholder (unchanged) | – |
 
 ## Owner corrections (display only)

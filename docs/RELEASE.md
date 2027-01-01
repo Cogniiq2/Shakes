@@ -13,18 +13,18 @@ Tick a line only when the confirmation is on file (e-mail or signed note). `npm 
 lines and the data in `lib/business.ts`; it must be green before step 3.
 
 - [ ] Q4 Impressum and Datenschutz reviewed and released by a qualified person (name, date)
-- [ ] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € confirmed by Markus Volz, or price list corrected
-- [ ] Bildrechte written approvals on file for all photos in use (Q23, Q30, Q32, Q44)
-- [ ] Q45 production n8n workflow active with the recipients Markus/Achim confirmed; one test order received (`N8N-PRODUCTION.md`)
+- [x] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € – confirmed by Markus Volz as part of "product prices correct" (relayed by the project lead, 01.01.2027)
+- [x] Bildrechte image permissions for all photos in use (Q23, Q30, Q32, Q44) – confirmed by Markus Volz (relayed by the project lead, 01.01.2027). Keep his written statement (e-mail/message) with the project files
+- [ ] Q45 production n8n workflow active with the recipients Markus/Achim confirmed; one test order received (`N8N-PRODUCTION.md`). Sending settled and tested 01.01.2027 (IONOS SMTP, both email types); **open: recipient address(es)**
 
 Data that `release:check` reads from `lib/business.ts` / the catalogue:
 
-| Item | Where | Status 2026-12-31 |
+| Item | Where | Status 2027-01-01 |
 | --- | --- | --- |
 | Q1 exact registered name | `company.legalName`, `legalNameConfirmed: true` | open |
 | Q39 n8n operator + server location | `company.processors.automation.operator` / `.location` | open |
-| Q39 data processing agreement with Microsoft (Outlook) | `company.processors.email.dpaConfirmed: true` | open |
-| Q42 Harfensekt (101) image identity | remove the image note in `data/catalogue/owner-corrections.json` once confirmed, or remove the image | open |
+| Q39 data processing agreement (AVV) with IONOS for order emails | `company.processors.email.dpaConfirmed: true` | open |
+| Q42 Harfensekt (101) image identity | image note removed from `data/catalogue/owner-corrections.json` | **done** – Markus Volz confirmed the image (01.01.2027) |
 
 Not blockers (decide, then fill in): § 36 VSBG statement (`company.consumerDisputeStatement`; obligatory only above
 10 employees, the company has none), phone hours, social profiles.
@@ -54,7 +54,7 @@ such a build at once with a clear message. Even without it, `upload` never activ
    `curl -s <staging>/robots.txt` → `Disallow: /`.
 3. CPU fix: open 30+ pages in a row (or `for p in … ; do curl -s -o /dev/null -w "%{http_code}\n" …; done`);
    expect only `200`. Workers → `shakes-preview` → Logs: no `exceededCpu`.
-4. One real order on staging (cart → address → payment → send): exactly one `[TEST]` e-mail in Outlook with
+4. One real order on staging (cart → address → payment → send): exactly one `[TEST]` owner e-mail (and a `[TEST]` receipt if an address was entered) with
    payment method, delivery times and all items.
 5. Owners walk through the site on a phone and sign off (`LAUNCH-CHECKLIST.md` section 3).
 
@@ -115,6 +115,13 @@ both hops are 308 and end on the right page.
 separate, later decision (IONOS forwarding keeps mail untouched; moving its zone to Cloudflare enables the path
 mapping).
 
+**Mail on this domain is live (01.01.2027):** every order email and customer receipt is sent by IONOS SMTP as
+`info@getraenkeservice-bayreuth.de`. Whatever MX, SPF (`TXT v=spf1 …`), DKIM (`…._domainkey` CNAME/TXT), DMARC and
+autodiscover records IONOS has today must exist **identically** in the Cloudflare zone, grey cloud, before the
+nameservers change. A missing SPF/DKIM record would push order emails into spam or get them rejected; a missing MX
+would stop incoming mail for that address. Copy every value from IONOS → Domains → getraenkeservice-bayreuth.de →
+DNS, never from memory.
+
 **Before (record the answers – they are the backup if the IONOS export is not available on the phone):**
 open each link, screenshot the JSON:
 - https://dns.google/resolve?name=getraenkeservice-bayreuth.de&type=NS
@@ -136,6 +143,15 @@ Wait until Cloudflare shows the zone **Active** (minutes to hours).
 **Cloudflare → Workers → shakes → Settings → Domains & Routes → Add custom domain:**
 `getraenkeservice-bayreuth.de` and `www.getraenkeservice-bayreuth.de`. Cloudflare creates DNS + certificate.
 SSL/TLS → Full (strict), Always Use HTTPS on, minimum TLS 1.2.
+
+**Mail test right after the switch:** place one staging order with your own address as the customer (owner
+email + receipt both arrive), open the receipt → "show original"/"Quelltext": `spf=pass`, `dkim=pass`,
+`dmarc=pass`. Send one email from outside to info@getraenkeservice-bayreuth.de if that mailbox receives mail.
+
+**DNS rollback (if web or mail breaks):** IONOS → Domains → getraenkeservice-bayreuth.de → Nameserver → back to
+"IONOS nameservers" (the default; the exact names are in the NS screenshot taken before). The IONOS zone is untouched by
+the switch, so web and mail return to today's state within the TTL. Worker-only problems: `wrangler rollback` (section 5)
+– no DNS change needed.
 
 **After:** open `https://getraenkeservice-bayreuth.de/` and `http://www.getraenkeservice-bayreuth.de/` (→ apex,
 https), the MX link again (unchanged), send one email to and from any address on that domain if one exists, place one

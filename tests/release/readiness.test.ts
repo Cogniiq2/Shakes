@@ -14,7 +14,7 @@ describe("Rechtliches", () => {
     expect(company.processors.automation.operator).toBeTruthy();
     expect(company.processors.automation.location).toBeTruthy();
   });
-  it("Q39: Auftragsverarbeitung mit dem E-Mail-Anbieter (Microsoft) bestätigt", () => expect(company.processors.email.dpaConfirmed).toBe(true));
+  it("Q39: Auftragsverarbeitung mit dem E-Mail-Anbieter (IONOS) bestätigt", () => expect(company.processors.email.dpaConfirmed).toBe(true));
   it("Q4: Impressum und Datenschutz von einer Fachperson freigegeben (Vermerk in docs/RELEASE.md)", () => {
     expect(readFileSync("docs/RELEASE.md", "utf8")).toMatch(/^- \[x\] Q4 /m);
   });

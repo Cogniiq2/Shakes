@@ -218,10 +218,11 @@ describe("Katalog: Zugriffsschicht und Formatierung", () => {
     expect(Math.round(img.w / img.aspect)).toBeLessThanOrEqual(350);
   });
 
-  it("Bildhinweise: Gruppenmotiv 2046, Etikett 1325 und Harfensekt-Abweichung 101 werden angezeigt", () => {
+  it("Bildhinweise: Gruppenmotiv 2046 und Etikett 1325 werden angezeigt, Harfensekt (101) bestätigt", () => {
     expect(catalogue.byArticleNumber("2046")[0].image?.note).toMatch(/rechte 0,7-l-Glasflasche/);
     expect(catalogue.byArticleNumber("1325")[0].image?.note).toMatch(/Extrastill/);
-    expect(catalogue.byArticleNumber("101")[0].image?.note).toMatch(/Blauer Silvaner/);
+    // Q42: Inhaber bestätigt 01.01.2027, dass das Bild den Harfensekt zeigt → kein Abweichungshinweis mehr
+    expect(catalogue.byArticleNumber("101")[0].image?.note).toBeUndefined();
   });
 
     it("Artikelnummer 4912: beide Plassenburg-Artikel tragen jeweils ihr eigenes Bild", () => {

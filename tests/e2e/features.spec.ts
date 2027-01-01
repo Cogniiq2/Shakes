@@ -335,11 +335,11 @@ test.describe("Finale Bildfreigaben und fritz-Anfragesorten (2026-12-30)", () =>
     await expect(page.getByTestId("request-items")).toHaveCount(0);
   });
 
-  test("Bildhinweise: Gruppenmotiv 2046 und Harfensekt-Abweichung 101", async ({ page }) => {
+  test("Bildhinweise: Gruppenmotiv 2046; Harfensekt 101 ohne Abweichungshinweis (bestätigt)", async ({ page }) => {
     await page.goto("/sortiment/bad-brambacher-plus-lemon-12x0-7l/");
     await expect(page.getByText(/Dieser Artikel ist die rechte 0,7-l-Glasflasche/)).toBeVisible();
     await page.goto("/sortiment/schmitt-harfensekt-0-75l/");
-    await expect(page.getByText(/Blauer Silvaner Sekt extra brut/)).toBeVisible();
+    await expect(page.getByText(/Blauer Silvaner Sekt extra brut/)).toHaveCount(0);
     await page.goto("/sortiment/schmitt-scheurebe-kabinett-halbtrocken-0-75l/");
     await expect(page.getByText(/Flaschenform laut Preisliste \(„Bocksbeutel“\) wird noch geprüft/)).toBeVisible();
   });

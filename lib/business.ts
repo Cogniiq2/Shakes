@@ -40,8 +40,12 @@ export const company = {
   processors: {
     /** n8n-Instanz, die aus der Anfrage die E-Mail erzeugt (n8n.cogniiq.co). Betreiber und Serverstandort bestätigen. */
     automation: { service: "n8n", operator: null as string | null, location: null as string | null },
-    /** Versand der Bestell-E-Mail über Microsoft Outlook (in n8n eingerichtet, bestätigt 31.12.2026) */
-    email: { provider: "Microsoft (Outlook)", dpaConfirmed: false },
+    /**
+     * Versand der Bestell- und Bestätigungs-E-Mails per SMTP über IONOS (smtp.ionos.de, Absender
+     * info@getraenkeservice-bayreuth.de) – in Staging getestet, für Produktion bestätigt 01.01.2027.
+     * Auftragsverarbeitung (AVV mit IONOS) noch zu bestätigen.
+     */
+    email: { provider: "IONOS", dpaConfirmed: false },
   },
   /**
    * Erklärung zur Verbraucherstreitbeilegung (§ 36 VSBG). Pflicht erst ab mehr als 10 Beschäftigten; der Betrieb hat

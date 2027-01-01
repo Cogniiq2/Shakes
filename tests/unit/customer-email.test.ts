@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalogue, toSummary } from "@/lib/catalogue";
 import { buildOrder, type OrderCustomer } from "@/lib/order/model";
 import { customerSubject, looksLikeLink, renderCustomerHtml, renderCustomerText } from "@/lib/order/customer-email";
-import { renderOrderHtml } from "@/lib/order/email";
+import { renderOrderHtml, renderOrderText } from "@/lib/order/email";
 import { handleOrderPost } from "@/lib/order/handler";
 
 const byId = new Map(catalogue.all().map((v) => [v.id, toSummary(v)]));
@@ -49,6 +49,13 @@ describe("Eingangsbestätigung an die Kundin/den Kunden", () => {
     expect(renderCustomerHtml(x, { environment: "production" })).toContain("&lt;b&gt;Eri&lt;/b&gt;");
     expect(renderCustomerHtml(order, { environment: "staging" })).toContain("TESTSYSTEM");
     expect(html).not.toContain("TESTSYSTEM");
+  });
+
+  it("Produktion: keine Testkennzeichnung in Inhaber-E-Mail und Bestätigung (Staging schon)", () => {
+    const prod = [renderOrderHtml(order, { environment: "production" }), renderOrderText(order, { environment: "production" }), html, text, customerSubject(order)];
+    for (const t of prod) expect(t).not.toMatch(/testsystem|\[test\]/i);
+    expect(renderOrderHtml(order, { environment: "staging" })).toMatch(/Testsystem/);
+    expect(renderOrderText(order, { environment: "staging" })).toMatch(/TESTSYSTEM/);
   });
 
   it("Inhaber-E-Mail bleibt unverändert (keine Kundentexte darin)", () => {

@@ -51,6 +51,14 @@ Precondition: the Jimdo contract and site are still active. Keep them for at lea
 3. Wait for the TTL (300 s if lowered as planned), then check the site and send a test e-mail.
 4. In Search Console, expect the old URLs to return; the redirects only exist on the new site.
 
+## B2. Undo the nameserver switch of getraenkeservice-bayreuth.de (fastest full DNS rollback)
+
+The IONOS zone stays intact while Cloudflare is authoritative. Switching the domain back to the IONOS nameservers
+(IONOS → Domains → Nameserver → "IONOS nameservers"; names recorded in the NS lookup before the switch) restores the
+previous web and mail resolution within the TTL. Mail records are never edited as part of a rollback. Order emails are
+sent via IONOS SMTP (`smtp.ionos.de`) and do not depend on which nameservers are active, only on SPF/DKIM being
+published identically on both sides.
+
 ## C. Roll back in the repository
 
 - Single change: `git revert <sha>` and push. Never rewrite published history.
