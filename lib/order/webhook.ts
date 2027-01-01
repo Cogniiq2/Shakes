@@ -21,6 +21,11 @@ export interface WebhookPayload {
   createdAt: string;
   environment: "production" | "staging" | "development";
   email: { subject: string; html: string; text: string; replyTo: string | null };
+  /**
+   * Eingangsbestätigung an die Kundin/den Kunden – nur mit angegebener E-Mail-Adresse, sonst null.
+   * n8n sendet sie erst NACH der bestätigten Inhaber-E-Mail; ein Fehler dabei ändert die Antwort an die Website nicht.
+   */
+  customerEmail: { to: string; subject: string; html: string; text: string; replyTo: string } | null;
   order: {
     customer: Order["customer"];
     /** Zahlungsart als Kennung und Klartext (zusätzlich in customer.payment) */

@@ -1,0 +1,261 @@
+{
+  "name": "Schake & Volz | Produktion | E-Mail direkt + Eingangsbestätigung (ohne Datenbank)",
+  "nodes": [
+    {
+      "name": "Bestellanfrage empfangen",
+      "id": "cdea9e3b-e570-49a0-b035-c7ef8b1cabd6",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "schake-volz-email-production-v1",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a0e99333-86e7-4e60-89a9-1e6245ca76c8"
+    },
+    {
+      "name": "E-Mail vorbereiten",
+      "id": "d7281084-8e7e-4641-935d-e8dbea790ea3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Nur diese Adressen bearbeiten. Keine Passwörter hier!\nconst FROM = 'info@getraenkeservice-bayreuth.de';\nconst TO = 'EMPFANG_FREIGEGEBEN@example.invalid'; // Empfänger mit Komma trennen\nconst ENV = 'production';\nconst mail = s => typeof s === 'string' && s.length <= 254 && /^[^\\s@<>(),;:\\x00-\\x1f\\x7f]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\\.[A-Za-z]{2,}$/.test(s) && !s.toLowerCase().endsWith('.invalid');\nfunction fail() { throw new Error('Bestellanfrage ungueltig oder Workflow nicht konfiguriert.'); }\nconst recipients = TO.split(',').map(s=>s.trim());\nif (!mail(FROM) || !recipients.length || recipients.length > 5 || recipients.some(s => !mail(s)) || new Set(recipients.map(s=>s.toLowerCase())).size !== recipients.length) fail();\nconst input = $input.first().json;\nconst p = input.body;\nconst headers = Object.fromEntries(Object.entries(input.headers ?? {}).map(([k,v])=>[k.toLowerCase(),v]));\nif (!p || typeof p !== 'object' || Array.isArray(p) || p.type !== 'order.request' || p.version !== 1 || p.environment !== ENV || typeof p.id !== 'string' || !/^SV-[0-9]{6}-[A-HJ-NP-Z2-9]{4}$/.test(p.id)) fail();\nif (headers['x-sv-event'] !== p.type || headers['x-sv-delivery'] !== p.id || headers['idempotency-key'] !== p.id) fail();\nconst ts = Date.parse(p.createdAt);\nif (!Number.isFinite(ts) || ts > Date.now()+60000 || ts < Date.now()-600000) fail();\nconst e=p.email;\nif (!e || typeof e !== 'object' || typeof e.subject !== 'string' || !e.subject.length || e.subject.length > 300 || /[\\x00-\\x1f\\x7f]/.test(e.subject) || typeof e.html !== 'string' || !e.html.length || e.html.length > 350000 || typeof e.text !== 'string' || !e.text.length || e.text.length > 120000) fail();\nif (!p.order || !p.order.customer || !Array.isArray(p.order.items) || p.order.items.length<1 || p.order.items.length>60) fail();\nconst replyTo=e.replyTo ?? '';\nif (replyTo !== '' && (!mail(replyTo) || replyTo !== p.order.customer.email)) fail();\n// Eingangsbestätigung an die Kundin/den Kunden (optional). Ungültig → nur die Bestätigung entfällt,\n// die Inhaber-E-Mail wird davon NIE blockiert.\nconst ce = p.customerEmail ?? null;\nlet customer = null;\nif (ce && typeof ce === 'object' && !Array.isArray(ce)\n  && mail(ce.to) && ce.to === p.order.customer.email && mail(ce.replyTo)\n  && typeof ce.subject === 'string' && ce.subject.length > 0 && ce.subject.length <= 300 && !/[\\x00-\\x1f\\x7f]/.test(ce.subject)\n  && typeof ce.html === 'string' && ce.html.length > 0 && ce.html.length <= 350000\n  && typeof ce.text === 'string' && ce.text.length > 0 && ce.text.length <= 120000) {\n  customer = { from: FROM, to: ce.to, subject: (ENV==='staging'?'[TEST] ':'') + ce.subject, html: ce.html, text: ce.text, replyTo: ce.replyTo };\n}\nreturn [{json:{id:p.id,from:FROM,to:recipients.join(', '),expected:recipients.map(s=>s.toLowerCase()),subject:(ENV==='staging'?'[TEST] ':'')+e.subject,html:e.html,text:e.text,replyTo,customer}}];"
+      },
+      "position": [
+        240,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Bestellanfrage senden",
+      "id": "89d1f5d6-fc54-4291-a18d-6890066e23ef",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.replyTo || \"\" }}",
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "position": [
+        500,
+        -60
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "name": "SMTP-Ergebnis pruefen",
+      "id": "8ef8a1b4-d964-4130-87da-d5ed438f11ec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const r=$input.first().json;\nconst prepared=$('E-Mail vorbereiten').first().json;\nconst accepted=Array.isArray(r.accepted)?r.accepted.map(x=>typeof x==='string'?x.toLowerCase():''):[];\nconst rejected=Array.isArray(r.rejected)?r.rejected:[null];\nconst ok=!r.error && rejected.length===0 && accepted.length===prepared.expected.length && prepared.expected.every(to=>accepted.includes(to));\nreturn [{json:{ok,code:ok?200:502,status:ok?'smtp_accepted':'smtp_failed_or_uncertain',id:prepared.id}}];"
+      },
+      "position": [
+        740,
+        -60
+      ]
+    },
+    {
+      "name": "Antwort an Website",
+      "id": "f6fd8c78-0d27-4a85-9adb-8b7eab6e8f4c",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: $json.ok, status: $json.status, id: $json.id } }}",
+        "options": {
+          "responseCode": "={{ $json.code }}",
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "position": [
+        980,
+        -60
+      ]
+    },
+    {
+      "name": "Anfrage abgelehnt",
+      "id": "7014bea5-79e2-48a8-a59a-31fc8dd0c8e3",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, status: \"invalid_request_or_configuration\" } }}",
+        "options": {
+          "responseCode": 422,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "position": [
+        500,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Läuft erst NACH der Antwort an die Website und nur, wenn die Inhaber-E-Mail bestätigt ist.\n// Gibt dieselben Felder aus wie „E-Mail vorbereiten“ (from, to, subject, html, text, replyTo), damit eine Kopie\n// des Inhaber-Sendeknotens die Bestätigung unverändert versenden kann. Keine Ausgabe → nichts wird gesendet.\nconst ok = $input.first().json.ok === true;\nconst c = $('E-Mail vorbereiten').first().json.customer;\nreturn ok && c ? [{ json: c }] : [];"
+      },
+      "id": "c1f4a7e0-0000-4000-8000-00000000c001",
+      "name": "Eingangsbestätigung vorbereiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        -60
+      ]
+    },
+    {
+      "name": "Eingangsbestätigung senden",
+      "id": "c1f4a7e0-0000-4000-8000-00000000c002",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.replyTo || \"\" }}",
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "position": [
+        1460,
+        -60
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Bestellanfrage empfangen": {
+      "main": [
+        [
+          {
+            "node": "E-Mail vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-Mail vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Bestellanfrage senden",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Anfrage abgelehnt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestellanfrage senden": {
+      "main": [
+        [
+          {
+            "node": "SMTP-Ergebnis pruefen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SMTP-Ergebnis pruefen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SMTP-Ergebnis pruefen": {
+      "main": [
+        [
+          {
+            "node": "Antwort an Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Antwort an Website": {
+      "main": [
+        [
+          {
+            "node": "Eingangsbestätigung vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eingangsbestätigung vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Eingangsbestätigung senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 30
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -23,6 +23,37 @@ JSON: the Outlook send step and its result check are then exactly what was teste
    in n8n), Timeout **30 s** (the website waits 25 s and then reports "uncertain" honestly).
 7. **Activate** the workflow. Copy the **Production URL** of the webhook node.
 
+## Customer receipt (Eingangsbestätigung) – add to staging AND production
+
+The website now also sends a ready-made receipt email in the same call (`customerEmail`, only when the customer
+entered an address). Reference versions of both workflows with the receipt branch: `n8n/schake-volz-email-staging.json`
+and `n8n/schake-volz-email-production.json` (SMTP send nodes as in the originals; recipients are placeholders).
+In your **Outlook** workflows, do this in each (staging first, test, then production):
+
+1. Node **E-Mail vorbereiten**: replace the **last line** (`return [{json:{id:p.id, …}}];`) with the block that starts at
+   `// Eingangsbestätigung an die Kundin/den Kunden` in the reference JSON of the same environment (copy the node's code
+   from that file and keep your own `FROM`, `TO` and `ENV` lines). An invalid or tampered receipt only drops the
+   receipt; the owner email is never blocked by it.
+2. After **Antwort an Website**, add a **Code** node named `Eingangsbestätigung vorbereiten` with:
+   ```js
+   const ok = $input.first().json.ok === true;
+   const c = $('E-Mail vorbereiten').first().json.customer;
+   return ok && c ? [{ json: c }] : [];
+   ```
+   It runs only after the website already has its answer and only if the owner email was confirmed.
+3. **Duplicate your Outlook send node** (the one that sends the owner email), rename it `Eingangsbestätigung senden`,
+   connect it after the new Code node. In the copy, make sure every field reads from the **current item**:
+   To `{{ $json.to }}`, Subject `{{ $json.subject }}`, Body `{{ $json.html }}` (HTML), Reply-To `{{ $json.replyTo }}`
+   if the node offers it. If a field refers to `$('E-Mail vorbereiten')…`, change it to `$json…` – otherwise the copy
+   would send the owner email a second time.
+4. In the copy: Settings → **On Error: Continue** and **Retry On Fail: off**. Also check Retry On Fail is **off** on the
+   original owner send node (an automatic retry could send the owner email twice).
+5. Save. Test on staging: one order with an email address (owner email + `[TEST]` receipt), one without (owner email
+   only).
+
+What happens if the receipt fails: nothing for the owners or the website – the owner email was already sent and the
+website already answered. The failed receipt is not retried and does not appear in n8n (execution data is not saved).
+
 ## In Cloudflare (Worker `shakes`, not `shakes-preview`)
 
 Settings → Variables and Secrets → add:

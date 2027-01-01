@@ -7,7 +7,7 @@ import { formatCents, materialLabel, packLabel } from "@/lib/catalogue/format";
 import { deliveryTerms } from "@/lib/delivery";
 import { PAYMENT_METHODS, type Order } from "./model";
 
-const C = {
+export const C = {
   bottle: "#102a23",
   bottle700: "#1d4538",
   ink: "#151917",
@@ -20,8 +20,8 @@ const C = {
   amberDeep: "#8a5918",
   amberSoft: "#f1e2c8",
 };
-const SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif";
-const SERIF = "Georgia,'Times New Roman',serif";
+export const SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+export const SERIF = "Georgia,'Times New Roman',serif";
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 /** Geldbeträge ohne geschütztes Leerzeichen-Problem in alten Clients */

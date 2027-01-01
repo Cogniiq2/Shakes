@@ -67,6 +67,7 @@ SMTP acceptance is not proof of inbox delivery; check bounces/spam.
   "type": "order.request", "version": 1, "id": "SV-270105-K7QM", "createdAt": "2027-01-05T09:30:00.000Z",
   "environment": "staging",                  // n8n rejects a mismatch with 422
   "email": { "subject": "Bestellanfrage SV-270105-K7QM · … · Rechnung", "html": "<!doctype html>…", "text": "…", "replyTo": "customer@… or null" },
+  "customerEmail": { "to": "customer@…", "subject": "Ihre Bestellanfrage SV-… – noch unverbindlich", "html": "…", "text": "…", "replyTo": "info@schakesbier.de" },   // or null without an address
   "order": {
     "customer": { "name": "…", "company": "", "street": "…", "postalCode": "95444", "city": "Bayreuth", "phone": "…", "email": "…", "message": "…", "payment": "bar | rechnung" },
     "payment": { "method": "rechnung", "label": "Auf Rechnung" },   // required in the form: "bar" | "rechnung"
@@ -77,6 +78,14 @@ SMTP acceptance is not proof of inbox delivery; check bounces/spam.
   }
 }
 ```
+
+## Verified 2027-01-01 (customer receipt)
+
+Website (own Worker entry, staging build) against the new staging workflow (`n8n/`, local emulator, synthetic data):
+with address → 1 owner email + 1 `[TEST]` receipt; without address → owner email only; receipt send fails → website
+still 200, exactly one owner email; owner send fails → 502 and no receipt; link in the name → neutral greeting,
+no free-text message in the receipt. Workflow code: tampered `to`, header injection in the subject, oversized HTML
+or invalid Reply-To drop only the receipt.
 
 ## Verified 2026-12-31 (payment method, richer payload)
 

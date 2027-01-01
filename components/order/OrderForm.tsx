@@ -18,7 +18,7 @@ import { site, mailto } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/format";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; id: string | null; name: string } | { kind: "error"; reason: "not-configured" | "delivery" | "not-sent" | "uncertain" | "unavailable" | "rate-limit" | "network" | "validation" | "too-fast"; id?: string | null };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; id: string | null; name: string; email: string } | { kind: "error"; reason: "not-configured" | "delivery" | "not-sent" | "uncertain" | "unavailable" | "rate-limit" | "network" | "validation" | "too-fast"; id?: string | null };
 
 const EMPTY: OrderCustomer = { name: "", company: "", street: "", postalCode: "", city: "", phone: "", email: "", message: "", payment: "" };
 const DRAFT_KEY = "schakes-bestellung-entwurf:v1";
@@ -96,7 +96,7 @@ export function OrderForm() {
       inFlight.current = false;
       if (res.ok && data.ok) {
         track("order_request_sent");
-        setStatus({ kind: "sent", id: data.id ?? null, name: customer.name });
+        setStatus({ kind: "sent", id: data.id ?? null, name: customer.name, email: customer.email });
         clear();
         try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignorieren */ }
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -114,7 +114,7 @@ export function OrderForm() {
     }
   }
 
-  if (status.kind === "sent") return <Success id={status.id} name={status.name} />;
+  if (status.kind === "sent") return <Success id={status.id} name={status.name} email={status.email} />;
   if (failed) return <p className="rounded-[12px] border border-line bg-paper p-6 text-muted">Die Katalogdaten konnten nicht geladen werden. Bitte laden Sie die Seite neu oder rufen Sie uns an: <a className="font-semibold text-ink underline underline-offset-4" href={site.phone.href}>{site.phone.display}</a></p>;
   if (!ready || !summary) return <p className="grid min-h-[22rem] place-items-center text-center text-muted" role="status">Bestellung wird vorbereitet …</p>;
   if (summary.lines.length === 0) {
@@ -146,7 +146,7 @@ export function OrderForm() {
           <h2 id="h-contact" className="flex items-center gap-3 text-[1.35rem] font-semibold tracking-[-0.02em]"><Step n={2} />Kontakt für die Bestätigung</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <Field label="Telefon" type="tel" autoComplete="tel" required value={c.phone} onChange={set("phone")} maxLength={LIMITS.phone} error={errors.phone} hint="Wir rufen kurz an, um Termin und Betrag zu bestätigen." />
-            <Field label="E-Mail" optional type="email" autoComplete="email" value={c.email} onChange={set("email")} maxLength={LIMITS.email} error={errors.email} hint="Für eine schriftliche Bestätigung." />
+            <Field label="E-Mail" optional type="email" autoComplete="email" value={c.email} onChange={set("email")} maxLength={LIMITS.email} error={errors.email} hint="Sie erhalten eine Eingangsbestätigung mit allen Angaben." />
           </div>
         </section>
 
@@ -285,7 +285,7 @@ function ErrorNote({ status }: { status: Status }) {
   );
 }
 
-function Success({ id, name }: { id: string | null; name: string }) {
+function Success({ id, name, email }: { id: string | null; name: string; email: string }) {
   return (
     <div className="mx-auto max-w-2xl rounded-[18px] border border-line bg-paper px-6 py-14 text-center sm:px-12">
       <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 18 }} className="mx-auto grid size-16 place-items-center rounded-full bg-bottle text-ivory">
@@ -294,6 +294,7 @@ function Success({ id, name }: { id: string | null; name: string }) {
       <h2 className="display-3 mt-8" tabIndex={-1} ref={(el) => el?.focus()}>Vielen Dank{name ? `, ${name.split(" ")[0]}` : ""}.</h2>
       <p className="lede mx-auto mt-4 max-w-md text-muted">Ihre Bestellanfrage ist bei uns angekommen. Wir melden uns in Kürze, um Liefertermin und Betrag zu bestätigen.</p>
       {id && <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-stone px-4 py-2 text-[0.88rem] font-semibold tabular-nums">Vorgang {id}</p>}
+      {id && email && <p className="mx-auto mt-4 max-w-md text-[0.9rem] text-muted">Eine Eingangsbestätigung mit allen Angaben senden wir an <span className="font-semibold text-ink">{email}</span>. Sie ist noch keine verbindliche Bestellung.</p>}
       <ul className="mx-auto mt-10 grid max-w-md gap-3 text-left text-[0.92rem] text-muted">
         <li className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-amber-deep" aria-hidden />Wir rufen Sie zur Bestätigung an – {deliveryTerms.days}, in der Regel innerhalb von {deliveryTerms.leadTime.min}–{deliveryTerms.leadTime.max} Werktagen geliefert.</li>
         <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-amber-deep" aria-hidden />Wir tragen die Kästen bis an Ihren Wunschort und nehmen Leergut aus unserem Sortiment mit.</li>

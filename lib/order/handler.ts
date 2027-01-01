@@ -15,6 +15,7 @@ import { catalogue, materialLabel, packLabel, toSummary } from "@/lib/catalogue"
 import { site } from "@/lib/site";
 import { buildOrder, LIMITS, orderId, PAYMENT_METHODS, validateRequest } from "@/lib/order/model";
 import { orderSubject, renderOrderHtml, renderOrderText } from "@/lib/order/email";
+import { customerSubject, renderCustomerHtml, renderCustomerText } from "@/lib/order/customer-email";
 import { classify, deliver, webhookConfig, type WebhookPayload } from "@/lib/order/webhook";
 
 const byId = new Map(catalogue.all().map((v) => [v.id, toSummary(v)]));
@@ -79,6 +80,9 @@ export async function handleOrderPost(request: Request, opts: OrderHandlerOption
     createdAt: order.createdAt,
     environment,
     email: { subject: orderSubject(order), html: renderOrderHtml(order, { environment }), text: renderOrderText(order, { environment }), replyTo: order.customer.email || null },
+    customerEmail: order.customer.email
+      ? { to: order.customer.email, subject: customerSubject(order), html: renderCustomerHtml(order, { environment }), text: renderCustomerText(order, { environment }), replyTo: site.email }
+      : null,
     order: {
       customer: order.customer,
       payment: { method: order.customer.payment, label: order.customer.payment ? PAYMENT_METHODS[order.customer.payment].label : "nicht angegeben" },
