@@ -140,7 +140,8 @@ describe("Unternehmensdaten", () => {
   it("übernimmt nichts Unbestätigtes", () => {
     expect(company.vatId).toBeNull(); // bestätigt: noch nicht zugeteilt
     expect(company.economicId).toBeNull();
-    expect(company.legalNameConfirmed).toBe(false);
+    // Firmierung am 01.01.2027 von Markus Volz bestätigt
+    expect([company.legalName, company.legalNameConfirmed]).toEqual(["Getränke Service Schake & Volz GmbH", true]);
     expect(company.social).toEqual([]);
     expect(company.logo).toBe("/brand/schake-volz-logo.png"); // offizielles Logo geliefert 2026-12-18
   });

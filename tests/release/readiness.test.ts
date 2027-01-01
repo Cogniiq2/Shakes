@@ -14,7 +14,14 @@ describe("Rechtliches", () => {
     expect(company.processors.automation.operator).toBeTruthy();
     expect(company.processors.automation.location).toBeTruthy();
   });
-  it("Q39: Auftragsverarbeitung mit dem E-Mail-Anbieter (IONOS) bestätigt", () => expect(company.processors.email.dpaConfirmed).toBe(true));
+  it("Q39: Auftragsverarbeitung mit dem E-Mail-Anbieter (IONOS) beauftragt oder abgeschlossen, mit Datum", () => {
+    const dpa = company.processors.email.dpa;
+    expect(dpa?.status).toMatch(/^(ordered|concluded)$/);
+    expect(dpa?.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+  it("Art. 28 DSGVO: AVV zwischen der GmbH und dem Betreiber von n8n/Hosting (Cogniiq) abgeschlossen", () => {
+    expect(company.processors.automation.dpa?.status).toBe("concluded");
+  });
   it("Q4: Impressum und Datenschutz von einer Fachperson freigegeben (Vermerk in docs/RELEASE.md)", () => {
     expect(readFileSync("docs/RELEASE.md", "utf8")).toMatch(/^- \[x\] Q4 /m);
   });

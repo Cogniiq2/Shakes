@@ -15,15 +15,16 @@ lines and the data in `lib/business.ts`; it must be green before step 3.
 - [ ] Q4 Impressum and Datenschutz reviewed and released by a qualified person (name, date)
 - [x] Q33 Coca-Cola 20 × 0,5 l (Art. 3203) at 20,00 € – confirmed by Markus Volz as part of "product prices correct" (relayed by the project lead, 01.01.2027)
 - [x] Bildrechte image permissions for all photos in use (Q23, Q30, Q32, Q44) – confirmed by Markus Volz (relayed by the project lead, 01.01.2027). Keep his written statement (e-mail/message) with the project files
-- [ ] Q45 production n8n workflow active with the recipients Markus/Achim confirmed; one test order received (`N8N-PRODUCTION.md`). Sending settled and tested 01.01.2027 (IONOS SMTP, both email types); **open: recipient address(es)**
+- [x] Q45 production n8n workflow: owner emails to **info@schakesbier.de**, receipt separately to the customer; sending tested successfully (IONOS SMTP, both email types) – confirmed by the project lead 01.01.2027
 
 Data that `release:check` reads from `lib/business.ts` / the catalogue:
 
 | Item | Where | Status 2027-01-01 |
 | --- | --- | --- |
-| Q1 exact registered name | `company.legalName`, `legalNameConfirmed: true` | open |
-| Q39 n8n operator + server location | `company.processors.automation.operator` / `.location` | open |
-| Q39 data processing agreement (AVV) with IONOS for order emails | `company.processors.email.dpaConfirmed: true` | open |
+| Q1 exact registered name | `company.legalName`, `legalNameConfirmed: true` | **done** – "Getränke Service Schake & Volz GmbH" (Markus Volz, 01.01.2027) |
+| Q39 n8n operator + server location | `company.processors.automation.operator` / `.location` | **done** – Cogniiq – Lazar Popovic (Einzelunternehmen), Hetzner, Nürnberg |
+| Art. 28 AVV GmbH ↔ Cogniiq (n8n; website hosting if the Cloudflare account is Cogniiq's) | `company.processors.automation.dpa: { status: "concluded", date }` | **open** |
+| Q39 data processing agreement (AVV) with IONOS for order emails | `company.processors.email.dpa` | **done** – ordered electronically 01.01.2027; follow-up: file IONOS's written confirmation when it arrives |
 | Q42 Harfensekt (101) image identity | image note removed from `data/catalogue/owner-corrections.json` | **done** – Markus Volz confirmed the image (01.01.2027) |
 
 Not blockers (decide, then fill in): § 36 VSBG statement (`company.consumerDisputeStatement`; obligatory only above

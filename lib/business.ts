@@ -8,9 +8,9 @@ export const company = {
   brand: "Getränkeservice Schake & Volz",
   /** Kurzform für enge Stellen (Seitentitel, mobile Kopfzeile) */
   shortBrand: "Schake & Volz",
-  /** Firmierung wie vom Kunden genannt. Exakte Schreibweise laut Handelsregister noch zu bestätigen. */
-  legalName: "Getränkeservice Schake und Volz GmbH",
-  legalNameConfirmed: false,
+  /** Firmierung laut Handelsregister – von Markus Volz bestätigt (01.01.2027, übermittelt durch die Projektleitung) */
+  legalName: "Getränke Service Schake & Volz GmbH",
+  legalNameConfirmed: true,
   managingDirectors: ["Achim Schake", "Markus Volz"] as const,
   register: { court: "Amtsgericht Bayreuth", number: "HRB 8755" },
   /**
@@ -38,14 +38,22 @@ export const company = {
    * `null` = noch offen → blockiert die Freigabe (npm run release:check).
    */
   processors: {
-    /** n8n-Instanz, die aus der Anfrage die E-Mail erzeugt (n8n.cogniiq.co). Betreiber und Serverstandort bestätigen. */
-    automation: { service: "n8n", operator: null as string | null, location: null as string | null },
+    /**
+     * n8n-Instanz, die aus der Anfrage die E-Mail erzeugt (n8n.cogniiq.co). Angaben bestätigt 01.01.2027.
+     * Cogniiq ist damit Auftragsverarbeiter der GmbH: AVV zwischen GmbH und Cogniiq (`dpa`) noch abzuschließen.
+     */
+    automation: {
+      service: "n8n",
+      operator: "Cogniiq – Lazar Popovic (Einzelunternehmen)" as string | null,
+      location: "Hetzner, Nürnberg, Deutschland" as string | null,
+      dpa: null as null | { status: "concluded"; date: string },
+    },
     /**
      * Versand der Bestell- und Bestätigungs-E-Mails per SMTP über IONOS (smtp.ionos.de, Absender
      * info@getraenkeservice-bayreuth.de) – in Staging getestet, für Produktion bestätigt 01.01.2027.
-     * Auftragsverarbeitung (AVV mit IONOS) noch zu bestätigen.
+     * AVV mit IONOS am 01.01.2027 elektronisch im Kundenkonto beauftragt; schriftliche Vertragsbestätigung steht aus.
      */
-    email: { provider: "IONOS", dpaConfirmed: false },
+    email: { provider: "IONOS", dpa: { status: "ordered", date: "2027-01-01", confirmationPending: true } as { status: "ordered" | "concluded"; date: string; confirmationPending: boolean } | null },
   },
   /**
    * Erklärung zur Verbraucherstreitbeilegung (§ 36 VSBG). Pflicht erst ab mehr als 10 Beschäftigten; der Betrieb hat

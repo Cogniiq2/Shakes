@@ -5,7 +5,7 @@ import { company } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum der Getränkeservice Schake und Volz GmbH, Esbachgraben 3, 95463 Bindlach. Amtsgericht Bayreuth, HRB 8755.",
+  description: `Impressum der ${company.legalName}, Esbachgraben 3, 95463 Bindlach. Amtsgericht Bayreuth, HRB 8755.`,
   alternates: { canonical: "/impressum/" },
 };
 

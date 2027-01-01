@@ -7,7 +7,7 @@ const automation = company.processors.automation;
 
 export const metadata: Metadata = {
   title: "Datenschutz",
-  description: "Datenschutzhinweise der Getränkeservice Schake und Volz GmbH: keine Cookies, kein Tracking; Daten einer Bestellanfrage verwenden wir nur für Ihre Bestellung.",
+  description: `Datenschutzhinweise der ${company.legalName}: keine Cookies, kein Tracking; Daten einer Bestellanfrage verwenden wir nur für Ihre Bestellung.`,
   alternates: { canonical: "/datenschutz/" },
 };
 
@@ -73,6 +73,8 @@ export default function DatenschutzPage() {
 
       <h2>6. Externe Links</h2>
       <p>Links zu Google Maps sind einfache Verweise. Daten werden erst an Google übertragen, wenn Sie einen solchen Link anklicken. Es gelten dann die Datenschutzhinweise von Google.</p>
+
+      <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.</p>
 
       <h2>7. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zu widersprechen (Art. 15 bis 21 DSGVO).</p>

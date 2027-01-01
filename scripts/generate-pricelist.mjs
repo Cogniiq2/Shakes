@@ -70,7 +70,7 @@ Lieferung ab 2 Kästen: in Bayreuth ohne Liefergebühr, im Umland (ca. 15 km) 5�
 Montag bis Freitag, 7:30–16:00 Uhr, in der Regel innerhalb von maximal zwei Tagen. Wir tragen die Kästen an den Wunschort
 und nehmen Leergut aus unserem Sortiment mit. Zahlung bar oder auf Rechnung. Weitere Getränke auf Anfrage: Wir prüfen gerne, ob wir Ihr Wunschgetränk über unsere Lieferanten beziehen können.</div>
 ${rows}
-<footer>Getränkeservice Schake und Volz GmbH · Amtsgericht Bayreuth HRB 8755 · Geschäftsführer: Achim Schake, Markus Volz.
+<footer>Getränke Service Schake &amp; Volz GmbH · Amtsgericht Bayreuth HRB 8755 · Geschäftsführer: Achim Schake, Markus Volz.
 Irrtümer, Preisänderungen und Lieferengpässe vorbehalten. Kein Verkauf alkoholischer Getränke an Minderjährige.
 ${variants.length} Artikel.</footer>
 </body></html>`;
